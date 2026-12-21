@@ -38,7 +38,7 @@
   {
     "id": "REQ-008",
     "title": "独立构建",
-    "status": "review",
+    "status": "done",
     "acceptance": "执行 pnpm run reproduce，检查 success 和解压运行结果。"
   },
   {

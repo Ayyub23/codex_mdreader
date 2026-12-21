@@ -20,8 +20,7 @@
     ],
     "testPaths": [
       "tests/e2e/run.mjs",
-      "tests/unit",
-      "tests/integration"
+      "tests/unit/parser.test.ts"
     ]
   },
   {
@@ -43,8 +42,7 @@
     ],
     "testPaths": [
       "tests/e2e/run.mjs",
-      "tests/unit",
-      "tests/integration"
+      "tests/unit/parser.test.ts"
     ]
   },
   {
@@ -108,8 +106,7 @@
     ],
     "testPaths": [
       "tests/e2e/run.mjs",
-      "tests/unit",
-      "tests/integration"
+      "tests/integration/files.test.ts"
     ]
   },
   {
@@ -144,7 +141,7 @@
     "log": "LOG-20261221-009",
     "adr": "ADR-008",
     "release": "REL-001",
-    "status": "review",
+    "status": "done",
     "acceptance": "执行 pnpm run reproduce，检查 success 和解压运行结果。",
     "sources": [
       "scripts/reproduce.mjs"
@@ -192,9 +189,7 @@
       "src/renderer/app.tsx"
     ],
     "testPaths": [
-      "tests/e2e/run.mjs",
-      "tests/unit",
-      "tests/integration"
+      "tests/e2e/run.mjs"
     ]
   },
   {
@@ -214,9 +209,7 @@
       "src/styles/app.css"
     ],
     "testPaths": [
-      "tests/e2e/run.mjs",
-      "tests/unit",
-      "tests/integration"
+      "tests/e2e/run.mjs"
     ]
   },
   {
@@ -239,8 +232,7 @@
     ],
     "testPaths": [
       "tests/e2e/run.mjs",
-      "tests/unit",
-      "tests/integration"
+      "tests/unit/parser.test.ts"
     ]
   },
   {

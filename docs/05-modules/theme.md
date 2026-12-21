@@ -9,14 +9,14 @@ updated: "2026-12-21"
 related_requirements: ["REQ-010"]
 related_modules: []
 source_paths: ["src/styles/app.css"]
-test_paths: ["tests/e2e/run.mjs","tests/unit","tests/integration"]
+test_paths: ["tests/e2e/run.mjs"]
 tags: ["module"]
 ---
 # 主题与缩放
 
 ## 1. 职责
 
-主题与缩放。连续点两次主题按钮并确认深色界面。
+统一工具栏、侧栏和编辑区的颜色与缩放。
 
 ## 2. 源码
 
@@ -32,7 +32,7 @@ tags: ["module"]
 
 ## 5. 调用关系
 
-入口 App / Bridge → src/styles/app.css → 界面或本地输出。关联 REQ-010，详见 [架构](../02-architecture/ARCHITECTURE.md)。
+init 返回 theme，App 合并 prefers-color-scheme 与手动偏好，在 shell 上添加 dark。article.css 的 night 用于分栏正文，独立 HTML 保留原色。主题通过 IPC 保存，缩放仅作用于 work。关联 REQ-010，详见 [架构](../02-architecture/ARCHITECTURE.md)。
 
 ## 6. 默认配置
 

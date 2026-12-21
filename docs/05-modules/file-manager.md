@@ -9,14 +9,14 @@ updated: "2026-12-21"
 related_requirements: ["REQ-006"]
 related_modules: []
 source_paths: ["src/services/files.ts"]
-test_paths: ["tests/e2e/run.mjs","tests/unit","tests/integration"]
+test_paths: ["tests/e2e/run.mjs","tests/integration/files.test.ts"]
 tags: ["module"]
 ---
 # 本地文件
 
 ## 1. 职责
 
-本地文件。将含中文和 BOM 的文件另存，比较字节。
+提供 UTF-8 文本读取、同目录写入替换和静态资源解析。
 
 ## 2. 源码
 
@@ -32,7 +32,7 @@ tags: ["module"]
 
 ## 5. 调用关系
 
-入口 App / Bridge → src/services/files.ts → 界面或本地输出。关联 REQ-006，详见 [架构](../02-architecture/ARCHITECTURE.md)。
+file IPC 确定路径后调用 load。保存时先比对 lastSource，再调用 write 以 wx 建立随机临时文件，renameSync 替换，finally 清理残留文件。resource 用 realpathSync 解析根和目标，path.relative 排除外部路径。关联 REQ-006，详见 [架构](../02-architecture/ARCHITECTURE.md)。
 
 ## 6. 默认配置
 

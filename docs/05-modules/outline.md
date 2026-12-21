@@ -9,14 +9,14 @@ updated: "2026-12-21"
 related_requirements: ["REQ-011"]
 related_modules: []
 source_paths: ["src/renderer/app.tsx"]
-test_paths: ["tests/e2e/run.mjs","tests/unit","tests/integration"]
+test_paths: ["tests/e2e/run.mjs","tests/unit/parser.test.ts"]
 tags: ["module"]
 ---
 # 文档大纲
 
 ## 1. 职责
 
-文档大纲。点击欢迎文档中的流程图标题，应定位到对应行。
+建立可点击的章节列表并将跳转同步到编辑器。
 
 ## 2. 源码
 
@@ -32,7 +32,7 @@ Markdown 读取 heading_open 的行号，HTML 读取 h1 到 h6，点击后派发
 
 ## 5. 调用关系
 
-入口 App / Bridge → src/renderer/app.tsx → 界面或本地输出。关联 REQ-011，详见 [架构](../02-architecture/ARCHITECTURE.md)。
+Markdown 调用 headings，HTML 由 DOMParser 提取 h1 至 h6，按源码标签出现位置估计行号。jump 取目标行首，派发 selection 和 scrollIntoView，再将焦点还给编辑器。关联 REQ-011，详见 [架构](../02-architecture/ARCHITECTURE.md)。
 
 ## 6. 默认配置
 

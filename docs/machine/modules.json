@@ -21,7 +21,7 @@
       "module"
     ],
     "path": "docs/05-modules/editor.md",
-    "sha256": "6553b4d289cab275dd977fec4bf87c1f7ec063f0e8679286c1ae3a98dcfb05d4"
+    "sha256": "0e2e61b972832acefe1bcfe7b73f64ebba3fa303326c19ca0774721be483cd0e"
   },
   {
     "id": "MOD-012",
@@ -45,7 +45,7 @@
       "module"
     ],
     "path": "docs/05-modules/export.md",
-    "sha256": "f8d145202c164a9fcfb9d05a9691a1d11357aff5537f140964a313a87f3e654f"
+    "sha256": "8bf23072b3cf0fae92634eb115fb41ca6534f6445b4ef21dc1aeaabba6d77545"
   },
   {
     "id": "MOD-005",
@@ -64,14 +64,13 @@
     ],
     "test_paths": [
       "tests/e2e/run.mjs",
-      "tests/unit",
-      "tests/integration"
+      "tests/integration/files.test.ts"
     ],
     "tags": [
       "module"
     ],
     "path": "docs/05-modules/file-manager.md",
-    "sha256": "dc075dc2f8abd73dfe68a5002f2c3b23960c868c0e8fe214c16b651ba658f8ee"
+    "sha256": "e2254545fb9653cb986ac5a9b6bf151703bf9fc901d75d98ea1362fc20e5f61c"
   },
   {
     "id": "MOD-004",
@@ -95,7 +94,7 @@
       "module"
     ],
     "path": "docs/05-modules/html-preview.md",
-    "sha256": "ba69bf2cec5ea048a6c896b2d983de0c1fb594bc1a4550a8f1376259767cbd68"
+    "sha256": "149385df3e17b81a3cec5880b2821185d00f0c787b0f3fcab3225aa4e0f808ff"
   },
   {
     "id": "MOD-002",
@@ -117,14 +116,13 @@
     ],
     "test_paths": [
       "tests/e2e/run.mjs",
-      "tests/unit",
-      "tests/integration"
+      "tests/unit/parser.test.ts"
     ],
     "tags": [
       "module"
     ],
     "path": "docs/05-modules/live-rendering.md",
-    "sha256": "620fcfb1cf5e5e040048ba8215efee669e494e68ff761aae716434c1a34707c1"
+    "sha256": "b5b0fe81dc6a1730bb02f976e02eb97bad957e1c13c3932b0e3501e4108e4bf8"
   },
   {
     "id": "MOD-001",
@@ -143,14 +141,13 @@
     ],
     "test_paths": [
       "tests/e2e/run.mjs",
-      "tests/unit",
-      "tests/integration"
+      "tests/unit/parser.test.ts"
     ],
     "tags": [
       "module"
     ],
     "path": "docs/05-modules/markdown-parser.md",
-    "sha256": "9714b672f47e1c596af9555f64f87f91d9687a049c7b319f150449e23f12a7a0"
+    "sha256": "4df9aa446500a399bc80e55ce413b48310aefc4d12309b485af6f7dd3721fa49"
   },
   {
     "id": "MOD-011",
@@ -169,14 +166,13 @@
     ],
     "test_paths": [
       "tests/e2e/run.mjs",
-      "tests/unit",
-      "tests/integration"
+      "tests/unit/parser.test.ts"
     ],
     "tags": [
       "module"
     ],
     "path": "docs/05-modules/outline.md",
-    "sha256": "aa76b52bef7b58fba44b1d2486cdf28a76c7337a49825438a444c1ddd6bc96ee"
+    "sha256": "559bcb2e24bd9b90bd6c05921954f8c61b28e7617d340d61fd5b1a04d27b9e16"
   },
   {
     "id": "MOD-006",
@@ -200,7 +196,7 @@
       "module"
     ],
     "path": "docs/05-modules/recovery.md",
-    "sha256": "d233a841989e095fd5173ac23aad1d5ff0ca3c77c6efe2b84e0a22760de162e9"
+    "sha256": "4d3b8def93d96dbab9c596a4552e765f33140bee1a2ffe70b8d442a2e9f9f401"
   },
   {
     "id": "MOD-007",
@@ -224,7 +220,7 @@
       "module"
     ],
     "path": "docs/05-modules/reproduction.md",
-    "sha256": "a84d5d94faee7820ddbfdf7a0e727cf0aa2f66a896c3021774e867e0786c27da"
+    "sha256": "3330e20e626b9964095a97abc24809d599e1e3676822edfa133fe79f67436498"
   },
   {
     "id": "MOD-009",
@@ -242,15 +238,13 @@
       "src/renderer/app.tsx"
     ],
     "test_paths": [
-      "tests/e2e/run.mjs",
-      "tests/unit",
-      "tests/integration"
+      "tests/e2e/run.mjs"
     ],
     "tags": [
       "module"
     ],
     "path": "docs/05-modules/shortcuts.md",
-    "sha256": "dd5e508bd24805b0ce1bc5a9bfcd30b8c5c89633a0423df305e281b4bd5f4c5d"
+    "sha256": "74580b0d175bdb12757ec8cbad9baffcae6a6eab03790ad36e226ad3bf3d457b"
   },
   {
     "id": "MOD-008",
@@ -274,7 +268,7 @@
       "module"
     ],
     "path": "docs/05-modules/split.md",
-    "sha256": "3698f4e59e57382b7eeb33f48d9fdef713808cc8384497168469fac52fbcbc59"
+    "sha256": "ae28d9672acfd23047808344840690300023b43f4aa06cd1b4871537c165d7ed"
   },
   {
     "id": "MOD-010",
@@ -292,14 +286,12 @@
       "src/styles/app.css"
     ],
     "test_paths": [
-      "tests/e2e/run.mjs",
-      "tests/unit",
-      "tests/integration"
+      "tests/e2e/run.mjs"
     ],
     "tags": [
       "module"
     ],
     "path": "docs/05-modules/theme.md",
-    "sha256": "2b37625ef55c33749e1e11b077639375f1b3e3242ef808c5419d5840dc5eb169"
+    "sha256": "437f41733307780fc8f4203ce2c6012131520e012654d167a667896b156f2086"
   }
 ]

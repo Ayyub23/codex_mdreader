@@ -16,7 +16,7 @@ tags: ["module"]
 
 ## 1. 职责
 
-实时分栏。输入标题，停顿后确认右侧更新。拖动分隔条测试宽度。
+将每次编辑的最新快照映射到可滚动的独立预览区域。
 
 ## 2. 源码
 
@@ -32,7 +32,7 @@ tags: ["module"]
 
 ## 5. 调用关系
 
-入口 App / Bridge → src/renderer/app.tsx → 界面或本地输出。关联 REQ-HTML-002，详见 [架构](../02-architecture/ARCHITECTURE.md)。
+useEffect 以文本、路径、模式和明暗为依赖，延时执行 page。清理钩子设置 stale 并取消计时。loaded 读取 scrollingElement，sync 按 scrollTop 与可滚动高度的比值设置另一边位置。关联 REQ-HTML-002，详见 [架构](../02-architecture/ARCHITECTURE.md)。
 
 ## 6. 默认配置
 

@@ -9,14 +9,14 @@ updated: "2026-12-21"
 related_requirements: ["REQ-001"]
 related_modules: []
 source_paths: ["src/markdown/parser.ts"]
-test_paths: ["tests/e2e/run.mjs","tests/unit","tests/integration"]
+test_paths: ["tests/e2e/run.mjs","tests/unit/parser.test.ts"]
 tags: ["module"]
 ---
 # Markdown 阅读
 
 ## 1. 职责
 
-Markdown 阅读。打开欢迎.md，分栏下核对表格、公式、脚注、复选框。
+按同一套语法生成即时块、全文预览和大纲，避免章节与渲染结果脱节。
 
 ## 2. 源码
 
@@ -32,7 +32,7 @@ Markdown 阅读。打开欢迎.md，分栏下核对表格、公式、脚注、�
 
 ## 5. 调用关系
 
-入口 App / Bridge → src/markdown/parser.ts → 界面或本地输出。关联 REQ-001，详见 [架构](../02-architecture/ARCHITECTURE.md)。
+headings(text) 筛选 heading_open，取 map[0] + 1 得编辑器行号。blocks(text) 在同一次 parse 产生的环境里匹配顶层开始与结束 token，返回 {start,end,html}。page 直接使用 md.render 输出整页。关联 REQ-001，详见 [架构](../02-architecture/ARCHITECTURE.md)。
 
 ## 6. 默认配置
 

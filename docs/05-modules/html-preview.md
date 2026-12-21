@@ -16,7 +16,7 @@ tags: ["module"]
 
 ## 1. 职责
 
-HTML 兼容。打开网页.html，检查绿色背景及叶片图标。
+将文档转为受限静态页面，并支持图表和本地资源。
 
 ## 2. 源码
 
@@ -32,7 +32,7 @@ DOMPurify 清理整页后合并样式、正文和图表。
 
 ## 5. 调用关系
 
-入口 App / Bridge → src/preview/render.ts → 界面或本地输出。关联 REQ-HTML-001，详见 [架构](../02-architecture/ARCHITECTURE.md)。
+page 选择原始 HTML 或 md.render，再调用 clean 和 diagrams。clean 重写资源地址；diagrams 延迟加载 Mermaid。iframe 加载后 interact 绑定代码复制与链接，导出复用静态字符串。关联 REQ-HTML-001，详见 [架构](../02-architecture/ARCHITECTURE.md)。
 
 ## 6. 默认配置
 

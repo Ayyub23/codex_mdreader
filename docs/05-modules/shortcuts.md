@@ -9,14 +9,14 @@ updated: "2026-12-21"
 related_requirements: ["REQ-009"]
 related_modules: []
 source_paths: ["src/renderer/app.tsx"]
-test_paths: ["tests/e2e/run.mjs","tests/unit","tests/integration"]
+test_paths: ["tests/e2e/run.mjs"]
 tags: ["module"]
 ---
 # 快捷键与搜索
 
 ## 1. 职责
 
-快捷键与搜索。Ctrl+F 输入标题，再使用替换框。
+在编辑区与预览区提供统一命令入口，避免浏览器快捷键抢占。
 
 ## 2. 源码
 
@@ -32,7 +32,7 @@ Ctrl+/ 记忆上一次非源码视图。查找切换源码以显示全部匹配�
 
 ## 5. 调用关系
 
-入口 App / Bridge → src/renderer/app.tsx → 界面或本地输出。关联 REQ-009，详见 [架构](../02-architecture/ARCHITECTURE.md)。
+press 处理 F11、Esc 和带 Ctrl 的组合，处理前阻止默认行为。frame 加载后将按键转发到当前 keyHandler。格式快捷键在选区前后插入成对标记；查找使用 CodeMirror 的 openSearchPanel。关联 REQ-009，详见 [架构](../02-architecture/ARCHITECTURE.md)。
 
 ## 6. 默认配置
 

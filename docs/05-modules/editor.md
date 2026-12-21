@@ -16,7 +16,7 @@ tags: ["module"]
 
 ## 1. 职责
 
-模式与原文。编辑后跨模式按 Ctrl+Z，核对原文和修改标志。
+协调 CodeMirror 的文档、语言、选区、视口和撤销栈。
 
 ## 2. 源码
 
@@ -32,7 +32,7 @@ Compartment 只替换语言与即时插件。
 
 ## 5. 调用关系
 
-入口 App / Bridge → src/editor/create.ts → 界面或本地输出。关联 REQ-003，详见 [架构](../02-architecture/ARCHITECTURE.md)。
+App.accept 在打开时调用 create，updateListener 只在 docChanged 时回传 sliceDoc。模式变化调用 configure，使用 mode.reconfigure 和 scrollSnapshot 同一事务派发。新文件重新创建视图，另存同类型不清除历史。关联 REQ-003，详见 [架构](../02-architecture/ARCHITECTURE.md)。
 
 ## 6. 默认配置
 

@@ -51,7 +51,7 @@
       "status"
     ],
     "path": "PROJECT_STATUS.md",
-    "sha256": "311aeaf0cb1a2d99c2d85194aaa11b4962c7a531f6932374230f3aeadd41d9be"
+    "sha256": "46dd0a1a1a9b1f4625c4cf1a33a20369c4556773d6b62b54beb05f756706696c"
   },
   {
     "id": "DOC-README",
@@ -108,8 +108,7 @@
         ],
         "testPaths": [
           "tests/e2e/run.mjs",
-          "tests/unit",
-          "tests/integration"
+          "tests/unit/parser.test.ts"
         ]
       },
       {
@@ -131,8 +130,7 @@
         ],
         "testPaths": [
           "tests/e2e/run.mjs",
-          "tests/unit",
-          "tests/integration"
+          "tests/unit/parser.test.ts"
         ]
       },
       {
@@ -196,8 +194,7 @@
         ],
         "testPaths": [
           "tests/e2e/run.mjs",
-          "tests/unit",
-          "tests/integration"
+          "tests/integration/files.test.ts"
         ]
       },
       {
@@ -232,7 +229,7 @@
         "log": "LOG-20261221-009",
         "adr": "ADR-008",
         "release": "REL-001",
-        "status": "review",
+        "status": "done",
         "acceptance": "执行 pnpm run reproduce，检查 success 和解压运行结果。",
         "sources": [
           "scripts/reproduce.mjs"
@@ -280,9 +277,7 @@
           "src/renderer/app.tsx"
         ],
         "testPaths": [
-          "tests/e2e/run.mjs",
-          "tests/unit",
-          "tests/integration"
+          "tests/e2e/run.mjs"
         ]
       },
       {
@@ -302,9 +297,7 @@
           "src/styles/app.css"
         ],
         "testPaths": [
-          "tests/e2e/run.mjs",
-          "tests/unit",
-          "tests/integration"
+          "tests/e2e/run.mjs"
         ]
       },
       {
@@ -327,8 +320,7 @@
         ],
         "testPaths": [
           "tests/e2e/run.mjs",
-          "tests/unit",
-          "tests/integration"
+          "tests/unit/parser.test.ts"
         ]
       },
       {
@@ -353,7 +345,7 @@
       }
     ],
     "path": "docs/01-requirements/REQUIREMENTS.md",
-    "sha256": "1fea0662f9f73ebfdd8a805006c34efbd21fcb9dbce2502a1f981c36bb76a0db"
+    "sha256": "1660d3d7db89d8fb0ac6880ec29159f4cce9b0b395c26496e2c95d4b156e79dd"
   },
   {
     "id": "DOC-ARCH",
@@ -390,6 +382,24 @@
     ],
     "path": "docs/03-environment/ENVIRONMENT.md",
     "sha256": "c85a3f5ae5e852d2849c5c48c435321016013238b7f37fa5c6215cdcc4adc2c8"
+  },
+  {
+    "id": "DOC-DATA",
+    "title": "机器索引与维护流程",
+    "type": "guide",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [],
+    "related_modules": [],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "guide"
+    ],
+    "path": "docs/04-development/DATA.md",
+    "sha256": "4497e60c682b3ecd56baba1e236e120e841e04cb5fd5b35af0108111367c38b6"
   },
   {
     "id": "DOC-ROAD",
@@ -431,7 +441,7 @@
       "module"
     ],
     "path": "docs/05-modules/editor.md",
-    "sha256": "6553b4d289cab275dd977fec4bf87c1f7ec063f0e8679286c1ae3a98dcfb05d4"
+    "sha256": "0e2e61b972832acefe1bcfe7b73f64ebba3fa303326c19ca0774721be483cd0e"
   },
   {
     "id": "MOD-012",
@@ -455,7 +465,7 @@
       "module"
     ],
     "path": "docs/05-modules/export.md",
-    "sha256": "f8d145202c164a9fcfb9d05a9691a1d11357aff5537f140964a313a87f3e654f"
+    "sha256": "8bf23072b3cf0fae92634eb115fb41ca6534f6445b4ef21dc1aeaabba6d77545"
   },
   {
     "id": "MOD-005",
@@ -474,14 +484,13 @@
     ],
     "test_paths": [
       "tests/e2e/run.mjs",
-      "tests/unit",
-      "tests/integration"
+      "tests/integration/files.test.ts"
     ],
     "tags": [
       "module"
     ],
     "path": "docs/05-modules/file-manager.md",
-    "sha256": "dc075dc2f8abd73dfe68a5002f2c3b23960c868c0e8fe214c16b651ba658f8ee"
+    "sha256": "e2254545fb9653cb986ac5a9b6bf151703bf9fc901d75d98ea1362fc20e5f61c"
   },
   {
     "id": "MOD-004",
@@ -505,7 +514,7 @@
       "module"
     ],
     "path": "docs/05-modules/html-preview.md",
-    "sha256": "ba69bf2cec5ea048a6c896b2d983de0c1fb594bc1a4550a8f1376259767cbd68"
+    "sha256": "149385df3e17b81a3cec5880b2821185d00f0c787b0f3fcab3225aa4e0f808ff"
   },
   {
     "id": "MOD-002",
@@ -527,14 +536,13 @@
     ],
     "test_paths": [
       "tests/e2e/run.mjs",
-      "tests/unit",
-      "tests/integration"
+      "tests/unit/parser.test.ts"
     ],
     "tags": [
       "module"
     ],
     "path": "docs/05-modules/live-rendering.md",
-    "sha256": "620fcfb1cf5e5e040048ba8215efee669e494e68ff761aae716434c1a34707c1"
+    "sha256": "b5b0fe81dc6a1730bb02f976e02eb97bad957e1c13c3932b0e3501e4108e4bf8"
   },
   {
     "id": "MOD-001",
@@ -553,14 +561,13 @@
     ],
     "test_paths": [
       "tests/e2e/run.mjs",
-      "tests/unit",
-      "tests/integration"
+      "tests/unit/parser.test.ts"
     ],
     "tags": [
       "module"
     ],
     "path": "docs/05-modules/markdown-parser.md",
-    "sha256": "9714b672f47e1c596af9555f64f87f91d9687a049c7b319f150449e23f12a7a0"
+    "sha256": "4df9aa446500a399bc80e55ce413b48310aefc4d12309b485af6f7dd3721fa49"
   },
   {
     "id": "MOD-011",
@@ -579,14 +586,13 @@
     ],
     "test_paths": [
       "tests/e2e/run.mjs",
-      "tests/unit",
-      "tests/integration"
+      "tests/unit/parser.test.ts"
     ],
     "tags": [
       "module"
     ],
     "path": "docs/05-modules/outline.md",
-    "sha256": "aa76b52bef7b58fba44b1d2486cdf28a76c7337a49825438a444c1ddd6bc96ee"
+    "sha256": "559bcb2e24bd9b90bd6c05921954f8c61b28e7617d340d61fd5b1a04d27b9e16"
   },
   {
     "id": "MOD-006",
@@ -610,7 +616,7 @@
       "module"
     ],
     "path": "docs/05-modules/recovery.md",
-    "sha256": "d233a841989e095fd5173ac23aad1d5ff0ca3c77c6efe2b84e0a22760de162e9"
+    "sha256": "4d3b8def93d96dbab9c596a4552e765f33140bee1a2ffe70b8d442a2e9f9f401"
   },
   {
     "id": "MOD-007",
@@ -634,7 +640,7 @@
       "module"
     ],
     "path": "docs/05-modules/reproduction.md",
-    "sha256": "a84d5d94faee7820ddbfdf7a0e727cf0aa2f66a896c3021774e867e0786c27da"
+    "sha256": "3330e20e626b9964095a97abc24809d599e1e3676822edfa133fe79f67436498"
   },
   {
     "id": "MOD-009",
@@ -652,15 +658,13 @@
       "src/renderer/app.tsx"
     ],
     "test_paths": [
-      "tests/e2e/run.mjs",
-      "tests/unit",
-      "tests/integration"
+      "tests/e2e/run.mjs"
     ],
     "tags": [
       "module"
     ],
     "path": "docs/05-modules/shortcuts.md",
-    "sha256": "dd5e508bd24805b0ce1bc5a9bfcd30b8c5c89633a0423df305e281b4bd5f4c5d"
+    "sha256": "74580b0d175bdb12757ec8cbad9baffcae6a6eab03790ad36e226ad3bf3d457b"
   },
   {
     "id": "MOD-008",
@@ -684,7 +688,7 @@
       "module"
     ],
     "path": "docs/05-modules/split.md",
-    "sha256": "3698f4e59e57382b7eeb33f48d9fdef713808cc8384497168469fac52fbcbc59"
+    "sha256": "ae28d9672acfd23047808344840690300023b43f4aa06cd1b4871537c165d7ed"
   },
   {
     "id": "MOD-010",
@@ -702,15 +706,13 @@
       "src/styles/app.css"
     ],
     "test_paths": [
-      "tests/e2e/run.mjs",
-      "tests/unit",
-      "tests/integration"
+      "tests/e2e/run.mjs"
     ],
     "tags": [
       "module"
     ],
     "path": "docs/05-modules/theme.md",
-    "sha256": "2b37625ef55c33749e1e11b077639375f1b3e3242ef808c5419d5840dc5eb169"
+    "sha256": "437f41733307780fc8f4203ce2c6012131520e012654d167a667896b156f2086"
   },
   {
     "id": "DOC-API",
@@ -1172,6 +1174,51 @@
     "sha256": "9b71fb864c0d34f6d1066357da8c54b2d650e7ddbda9be970a121892942233d4"
   },
   {
+    "id": "LOG-20261221-010",
+    "title": "交付验收与文档复核",
+    "type": "log",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-008"
+    ],
+    "related_modules": [
+      "MOD-007"
+    ],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "log"
+    ],
+    "path": "docs/devlog/2026-12/2026-12-21-010-acceptance.md",
+    "sha256": "43b8781f619e8c901f3d653d6f5b93c3e4856f3e597558822bc4e0c36250994f"
+  },
+  {
+    "id": "RPT-001",
+    "title": "v0.1.0 独立复现报告",
+    "type": "report",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-008"
+    ],
+    "related_modules": [],
+    "source_paths": [
+      "scripts/reproduce.mjs",
+      "vitest.config.mjs"
+    ],
+    "test_paths": [],
+    "tags": [
+      "report"
+    ],
+    "path": "docs/releases/REPRODUCTION.md",
+    "sha256": "5e79a9ecc9968927b388d96300746a74d8751533ff13a86b25af89d880fba7bc"
+  },
+  {
     "id": "REL-001",
     "title": "v0.1.0 Windows x64",
     "type": "release",
@@ -1200,6 +1247,42 @@
       "release"
     ],
     "path": "docs/releases/v0.1.0.md",
-    "sha256": "099d490c2c3a707f7aea1b49659943769bef841a7589e435bf901ba9cca6ddeb"
+    "sha256": "26bfd09bba0492546301e2de36570f282fddc622d8943e0ac6f7032b79de7fab"
+  },
+  {
+    "id": "TPL-DEV",
+    "title": "开发记录模板",
+    "type": "template",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [],
+    "related_modules": [],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "template"
+    ],
+    "path": "docs/templates/DEVELOPMENT.md",
+    "sha256": "918d917d61a7f7b082065213489efb66bc84b02e428c6f8c60d9363bcc46b470"
+  },
+  {
+    "id": "TPL-RECORD",
+    "title": "模块、决策与缺陷模板",
+    "type": "template",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [],
+    "related_modules": [],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "template"
+    ],
+    "path": "docs/templates/RECORDS.md",
+    "sha256": "0754a58f1503ef7cd3b2f0620dda73c357b997351e67d6fb963a5753f8ebf224"
   }
 ]

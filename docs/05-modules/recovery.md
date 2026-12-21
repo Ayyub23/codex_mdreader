@@ -16,7 +16,7 @@ tags: ["module"]
 
 ## 1. 职责
 
-异常恢复。临时配置中编辑，退出进程后重开，选择恢复并核对未保存标记。
+异常中断时保留最后一次已落盘编辑，防止自动覆盖原文件。
 
 ## 2. 源码
 
@@ -32,7 +32,7 @@ tags: ["module"]
 
 ## 5. 调用关系
 
-入口 App / Bridge → src/main/index.ts → 界面或本地输出。关联 REQ-007，详见 [架构](../02-architecture/ARCHITECTURE.md)。
+renderer 通过文档状态变化安排 draft 定时器，主进程 retain 判断 dirty。init 读取草稿优先于命令行和示例。恢复后将比较基线置空，直至主动保存；正常关闭由 closing 与 close 完成确认。关联 REQ-007，详见 [架构](../02-architecture/ARCHITECTURE.md)。
 
 ## 6. 默认配置
 

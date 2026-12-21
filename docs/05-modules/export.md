@@ -16,7 +16,7 @@ tags: ["module"]
 
 ## 1. 职责
 
-HTML 与 PDF 导出。更多菜单依次导出 HTML、PDF，检查文件存在并打开核对。
+把当前内容生成静态网页或可打印文件，不改变源文档保存状态。
 
 ## 2. 源码
 
@@ -32,7 +32,7 @@ HTML 改写本地资源引用，PDF 经隐藏窗口 printToPDF。
 
 ## 5. 调用关系
 
-入口 App / Bridge → src/main/index.ts → 界面或本地输出。关联 REQ-012，详见 [架构](../02-architecture/ARCHITECTURE.md)。
+output 使用 page(text, web, false)，再调用 Bridge.export。HTML 移除内部 base 标签并换算输出目录相对路径。PDF 加载临时网页，用 printToPDF 获得 Buffer 后写盘。关联 REQ-012，详见 [架构](../02-architecture/ARCHITECTURE.md)。
 
 ## 6. 默认配置
 

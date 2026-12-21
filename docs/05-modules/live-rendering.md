@@ -9,14 +9,14 @@ updated: "2026-12-21"
 related_requirements: ["REQ-002"]
 related_modules: ["MOD-001","MOD-003"]
 source_paths: ["src/editor/live.ts"]
-test_paths: ["tests/e2e/run.mjs","tests/unit","tests/integration"]
+test_paths: ["tests/e2e/run.mjs","tests/unit/parser.test.ts"]
 tags: ["module"]
 ---
 # 即时编辑
 
 ## 1. 职责
 
-即时编辑。点击第二个标题后看到 ##，点击另一段后标题恢复。
+让选区以外的 Markdown 块显示排版结果，保留原文和光标操作。
 
 ## 2. 源码
 
@@ -32,7 +32,7 @@ tags: ["module"]
 
 ## 5. 调用关系
 
-入口 App / Bridge → src/editor/live.ts → 界面或本地输出。关联 REQ-002，详见 [架构](../02-architecture/ARCHITECTURE.md)。
+create 注册 live，StateField 根据文档变化或选区变化调用 decorate。markdown-it 行区间转成 CodeMirror 的 from、to 后，Decoration.replace 创建 Rendered。eq 用 HTML 和位置判断复用，图表加载后 requestMeasure 触发布局测量。关联 REQ-002，详见 [架构](../02-architecture/ARCHITECTURE.md)。
 
 ## 6. 默认配置
 
