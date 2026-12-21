@@ -1,0 +1,16 @@
+.article{font:16px/1.85 'Segoe UI','Microsoft YaHei',sans-serif;color:#333932;overflow-wrap:anywhere}
+body.article{max-width:790px;margin:auto;padding:38px 7% 100px}
+.article h1,.article h2,.article h3{line-height:1.4;letter-spacing:-.025em;margin:1.15em 0 .45em;font-weight:650}
+.article h1{font-size:2.1em}.article h2{font-size:1.48em}
+.article p{margin:.55em 0}.article a{color:#14826b;text-underline-offset:3px}
+.article blockquote{border-left:3px solid #46a88c;margin:16px 0;background:#82bfa317;padding:6px 18px}
+.article img,.article svg{max-width:100%}.article table{border-collapse:collapse;display:block;overflow:auto;margin:14px 0}
+.article td,.article th{padding:7px 16px;border:1px solid #899b983f}.article th{background:#83988314}
+.article pre{position:relative;padding:18px;background:#eff2ef;color:#313937;border-radius:9px;overflow:auto;font-size:.9em;line-height:1.6}
+.article :not(pre)>code{color:#ad563e;background:#cb885415;padding:2px 5px;border-radius:4px}
+.article hr{border:0;border-top:1px solid #88998840}
+.copy{position:absolute;right:8px;top:8px;font:12px sans-serif;border:1px solid #8884;border-radius:5px;padding:4px 8px;cursor:pointer;background:white;color:#546257}
+.night.article,.dark .article{color:#dee5e0}.night.article{background:#202523}.night.article a,.dark .article a{color:#69c6aa}
+.article .katex-display{overflow:auto hidden;padding:5px}
+.diagram{text-align:center;background:white;color:#333;border-radius:8px}
+@media print{pre,blockquote,tr{break-inside:avoid}.article pre{white-space:pre-wrap}}
