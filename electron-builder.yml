@@ -11,3 +11,4 @@ win:
   signAndEditExecutable: false
 artifactName: MDReader-Windows-x64.zip
 npmRebuild: false
+electronDist: node_modules/electron/dist
