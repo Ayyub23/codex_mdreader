@@ -1,0 +1,74 @@
+[
+  {
+    "id": "TASK-001",
+    "title": "Markdown 阅读",
+    "status": "done",
+    "requirement": "REQ-001"
+  },
+  {
+    "id": "TASK-002",
+    "title": "即时编辑",
+    "status": "done",
+    "requirement": "REQ-002"
+  },
+  {
+    "id": "TASK-003",
+    "title": "模式与原文",
+    "status": "done",
+    "requirement": "REQ-003"
+  },
+  {
+    "id": "TASK-004",
+    "title": "HTML 兼容",
+    "status": "done",
+    "requirement": "REQ-HTML-001"
+  },
+  {
+    "id": "TASK-005",
+    "title": "本地文件",
+    "status": "done",
+    "requirement": "REQ-006"
+  },
+  {
+    "id": "TASK-006",
+    "title": "异常恢复",
+    "status": "done",
+    "requirement": "REQ-007"
+  },
+  {
+    "id": "TASK-007",
+    "title": "独立构建",
+    "status": "review",
+    "requirement": "REQ-008"
+  },
+  {
+    "id": "TASK-008",
+    "title": "实时分栏",
+    "status": "done",
+    "requirement": "REQ-HTML-002"
+  },
+  {
+    "id": "TASK-009",
+    "title": "快捷键与搜索",
+    "status": "done",
+    "requirement": "REQ-009"
+  },
+  {
+    "id": "TASK-010",
+    "title": "主题与缩放",
+    "status": "done",
+    "requirement": "REQ-010"
+  },
+  {
+    "id": "TASK-011",
+    "title": "文档大纲",
+    "status": "done",
+    "requirement": "REQ-011"
+  },
+  {
+    "id": "TASK-012",
+    "title": "HTML 与 PDF 导出",
+    "status": "done",
+    "requirement": "REQ-012"
+  }
+]

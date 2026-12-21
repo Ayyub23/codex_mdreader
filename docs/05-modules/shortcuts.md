@@ -1,0 +1,63 @@
+---
+id: "MOD-009"
+title: "快捷键与搜索"
+type: "module"
+status: "active"
+version: "0.1.0"
+created: "2026-12-21"
+updated: "2026-12-21"
+related_requirements: ["REQ-009"]
+related_modules: []
+source_paths: ["src/renderer/app.tsx"]
+test_paths: ["tests/e2e/run.mjs","tests/unit","tests/integration"]
+tags: ["module"]
+---
+# 快捷键与搜索
+
+## 1. 职责
+
+快捷键与搜索。Ctrl+F 输入标题，再使用替换框。
+
+## 2. 源码
+
+[src/renderer/app.tsx](../../src/renderer/app.tsx)
+
+## 3. 输入与输出
+
+捕获键盘事件，映射到 change、file、find 和全文操作。
+
+## 4. 原理
+
+Ctrl+/ 记忆上一次非源码视图。查找切换源码以显示全部匹配项。
+
+## 5. 调用关系
+
+入口 App / Bridge → src/renderer/app.tsx → 界面或本地输出。关联 REQ-009，详见 [架构](../02-architecture/ARCHITECTURE.md)。
+
+## 6. 默认配置
+
+Ctrl+/ 记忆上一次非源码视图。查找切换源码以显示全部匹配项。
+
+## 7. 异常
+
+Esc 退出专注，HTML 不启用即时 Markdown。
+
+## 8. 安全边界
+
+只调用受限 Bridge，路径来自系统对话框或拖入文件。
+
+## 9. 使用示例
+
+Ctrl+F 输入标题，再使用替换框。
+
+## 10. 验证
+
+TEST-003、TEST-010。执行 pnpm run test 和 pnpm run test:e2e，另人工复核示例。
+
+## 11. 限制
+
+使用 Windows Ctrl 键位，暂未提供重映射。
+
+## 12. 修改历史
+
+2026-12-21 · v0.1.0 · ADR-005 · LOG-20261221-003，首版实现。

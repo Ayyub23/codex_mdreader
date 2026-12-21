@@ -1,0 +1,305 @@
+[
+  {
+    "id": "MOD-003",
+    "title": "模式与原文",
+    "type": "module",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-003"
+    ],
+    "related_modules": [],
+    "source_paths": [
+      "src/editor/create.ts"
+    ],
+    "test_paths": [
+      "tests/e2e/run.mjs"
+    ],
+    "tags": [
+      "module"
+    ],
+    "path": "docs/05-modules/editor.md",
+    "sha256": "6553b4d289cab275dd977fec4bf87c1f7ec063f0e8679286c1ae3a98dcfb05d4"
+  },
+  {
+    "id": "MOD-012",
+    "title": "HTML 与 PDF 导出",
+    "type": "module",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-012"
+    ],
+    "related_modules": [],
+    "source_paths": [
+      "src/main/index.ts"
+    ],
+    "test_paths": [
+      "tests/e2e/run.mjs"
+    ],
+    "tags": [
+      "module"
+    ],
+    "path": "docs/05-modules/export.md",
+    "sha256": "f8d145202c164a9fcfb9d05a9691a1d11357aff5537f140964a313a87f3e654f"
+  },
+  {
+    "id": "MOD-005",
+    "title": "本地文件",
+    "type": "module",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-006"
+    ],
+    "related_modules": [],
+    "source_paths": [
+      "src/services/files.ts"
+    ],
+    "test_paths": [
+      "tests/e2e/run.mjs",
+      "tests/unit",
+      "tests/integration"
+    ],
+    "tags": [
+      "module"
+    ],
+    "path": "docs/05-modules/file-manager.md",
+    "sha256": "dc075dc2f8abd73dfe68a5002f2c3b23960c868c0e8fe214c16b651ba658f8ee"
+  },
+  {
+    "id": "MOD-004",
+    "title": "HTML 兼容",
+    "type": "module",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-HTML-001"
+    ],
+    "related_modules": [],
+    "source_paths": [
+      "src/preview/render.ts"
+    ],
+    "test_paths": [
+      "tests/e2e/run.mjs"
+    ],
+    "tags": [
+      "module"
+    ],
+    "path": "docs/05-modules/html-preview.md",
+    "sha256": "ba69bf2cec5ea048a6c896b2d983de0c1fb594bc1a4550a8f1376259767cbd68"
+  },
+  {
+    "id": "MOD-002",
+    "title": "即时编辑",
+    "type": "module",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-002"
+    ],
+    "related_modules": [
+      "MOD-001",
+      "MOD-003"
+    ],
+    "source_paths": [
+      "src/editor/live.ts"
+    ],
+    "test_paths": [
+      "tests/e2e/run.mjs",
+      "tests/unit",
+      "tests/integration"
+    ],
+    "tags": [
+      "module"
+    ],
+    "path": "docs/05-modules/live-rendering.md",
+    "sha256": "620fcfb1cf5e5e040048ba8215efee669e494e68ff761aae716434c1a34707c1"
+  },
+  {
+    "id": "MOD-001",
+    "title": "Markdown 阅读",
+    "type": "module",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-001"
+    ],
+    "related_modules": [],
+    "source_paths": [
+      "src/markdown/parser.ts"
+    ],
+    "test_paths": [
+      "tests/e2e/run.mjs",
+      "tests/unit",
+      "tests/integration"
+    ],
+    "tags": [
+      "module"
+    ],
+    "path": "docs/05-modules/markdown-parser.md",
+    "sha256": "9714b672f47e1c596af9555f64f87f91d9687a049c7b319f150449e23f12a7a0"
+  },
+  {
+    "id": "MOD-011",
+    "title": "文档大纲",
+    "type": "module",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-011"
+    ],
+    "related_modules": [],
+    "source_paths": [
+      "src/renderer/app.tsx"
+    ],
+    "test_paths": [
+      "tests/e2e/run.mjs",
+      "tests/unit",
+      "tests/integration"
+    ],
+    "tags": [
+      "module"
+    ],
+    "path": "docs/05-modules/outline.md",
+    "sha256": "aa76b52bef7b58fba44b1d2486cdf28a76c7337a49825438a444c1ddd6bc96ee"
+  },
+  {
+    "id": "MOD-006",
+    "title": "异常恢复",
+    "type": "module",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-007"
+    ],
+    "related_modules": [],
+    "source_paths": [
+      "src/main/index.ts"
+    ],
+    "test_paths": [
+      "tests/e2e/run.mjs"
+    ],
+    "tags": [
+      "module"
+    ],
+    "path": "docs/05-modules/recovery.md",
+    "sha256": "d233a841989e095fd5173ac23aad1d5ff0ca3c77c6efe2b84e0a22760de162e9"
+  },
+  {
+    "id": "MOD-007",
+    "title": "独立构建",
+    "type": "module",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-008"
+    ],
+    "related_modules": [],
+    "source_paths": [
+      "scripts/reproduce.mjs"
+    ],
+    "test_paths": [
+      "scripts/reproduce.mjs"
+    ],
+    "tags": [
+      "module"
+    ],
+    "path": "docs/05-modules/reproduction.md",
+    "sha256": "8efb7036e58b83cf8d6f05bf696a2f4cb27537ee09218f10057d40ae9837c130"
+  },
+  {
+    "id": "MOD-009",
+    "title": "快捷键与搜索",
+    "type": "module",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-009"
+    ],
+    "related_modules": [],
+    "source_paths": [
+      "src/renderer/app.tsx"
+    ],
+    "test_paths": [
+      "tests/e2e/run.mjs",
+      "tests/unit",
+      "tests/integration"
+    ],
+    "tags": [
+      "module"
+    ],
+    "path": "docs/05-modules/shortcuts.md",
+    "sha256": "dd5e508bd24805b0ce1bc5a9bfcd30b8c5c89633a0423df305e281b4bd5f4c5d"
+  },
+  {
+    "id": "MOD-008",
+    "title": "实时分栏",
+    "type": "module",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-HTML-002"
+    ],
+    "related_modules": [],
+    "source_paths": [
+      "src/renderer/app.tsx"
+    ],
+    "test_paths": [
+      "tests/e2e/run.mjs"
+    ],
+    "tags": [
+      "module"
+    ],
+    "path": "docs/05-modules/split.md",
+    "sha256": "3698f4e59e57382b7eeb33f48d9fdef713808cc8384497168469fac52fbcbc59"
+  },
+  {
+    "id": "MOD-010",
+    "title": "主题与缩放",
+    "type": "module",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-010"
+    ],
+    "related_modules": [],
+    "source_paths": [
+      "src/styles/app.css"
+    ],
+    "test_paths": [
+      "tests/e2e/run.mjs",
+      "tests/unit",
+      "tests/integration"
+    ],
+    "tags": [
+      "module"
+    ],
+    "path": "docs/05-modules/theme.md",
+    "sha256": "2b37625ef55c33749e1e11b077639375f1b3e3242ef808c5419d5840dc5eb169"
+  }
+]

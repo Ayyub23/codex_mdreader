@@ -1,0 +1,54 @@
+---
+id: "DOC-INDEX"
+title: "MDReader 文档导航"
+type: "index"
+status: "active"
+version: "0.1.0"
+created: "2026-12-21"
+updated: "2026-12-21"
+related_requirements: []
+related_modules: []
+source_paths: []
+test_paths: []
+tags: ["index"]
+---
+# MDReader 文档导航
+
+先阅读 [项目状态](../PROJECT_STATUS.md)，再按编号追踪需求、测试与版本。机器入口为 [项目](machine/project.json)、[追溯矩阵](machine/traceability.json) 和 [测试证据](machine/test-results.json)。索引下方由脚本生成。
+
+<!-- generated -->
+
+- [DOC-STATUS · 项目当前状态](../PROJECT_STATUS.md)
+- [DOC-REQ · 需求与验收矩阵](01-requirements/REQUIREMENTS.md)
+- [DOC-ARCH · 架构与数据流](02-architecture/ARCHITECTURE.md)
+- [MOD-003 · 模式与原文](05-modules/editor.md)
+- [MOD-012 · HTML 与 PDF 导出](05-modules/export.md)
+- [MOD-005 · 本地文件](05-modules/file-manager.md)
+- [MOD-004 · HTML 兼容](05-modules/html-preview.md)
+- [MOD-002 · 即时编辑](05-modules/live-rendering.md)
+- [MOD-001 · Markdown 阅读](05-modules/markdown-parser.md)
+- [MOD-011 · 文档大纲](05-modules/outline.md)
+- [MOD-006 · 异常恢复](05-modules/recovery.md)
+- [MOD-007 · 独立构建](05-modules/reproduction.md)
+- [MOD-009 · 快捷键与搜索](05-modules/shortcuts.md)
+- [MOD-008 · 实时分栏](05-modules/split.md)
+- [MOD-010 · 主题与缩放](05-modules/theme.md)
+- [DOC-BUG · 已知问题与排查](10-troubleshooting/KNOWN_ISSUES.md)
+- [ADR-001 · 桌面容器](adr/ADR-001.md)
+- [ADR-002 · 编辑器内核](adr/ADR-002.md)
+- [ADR-003 · 保留原文](adr/ADR-003.md)
+- [ADR-004 · 静态网页隔离](adr/ADR-004.md)
+- [ADR-005 · 状态同步](adr/ADR-005.md)
+- [ADR-006 · 文件访问](adr/ADR-006.md)
+- [ADR-007 · 自动化文档](adr/ADR-007.md)
+- [ADR-008 · Windows 分发](adr/ADR-008.md)
+- [LOG-20261221-001 · P0 环境与依赖](devlog/2026-12/2026-12-21-001-P0.md)
+- [LOG-20261221-002 · P1 启动与权限](devlog/2026-12/2026-12-21-002-P1.md)
+- [LOG-20261221-003 · P2 编辑器与文件](devlog/2026-12/2026-12-21-003-P2.md)
+- [LOG-20261221-004 · P3 Markdown 渲染](devlog/2026-12/2026-12-21-004-P3.md)
+- [LOG-20261221-005 · P4 实时网页](devlog/2026-12/2026-12-21-005-P4.md)
+- [LOG-20261221-006 · P5 界面与扩展](devlog/2026-12/2026-12-21-006-P5.md)
+- [LOG-20261221-007 · P6 导出与恢复](devlog/2026-12/2026-12-21-007-P6.md)
+- [LOG-20261221-008 · P7 质量检查](devlog/2026-12/2026-12-21-008-P7.md)
+- [LOG-20261221-009 · P8 打包与文档](devlog/2026-12/2026-12-21-009-P8.md)
+- [REL-001 · v0.1.0 Windows x64](releases/v0.1.0.md)

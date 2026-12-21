@@ -1,0 +1,74 @@
+[
+  {
+    "id": "REQ-001",
+    "title": "Markdown 阅读",
+    "status": "done",
+    "acceptance": "打开欢迎.md，分栏下核对表格、公式、脚注、复选框。"
+  },
+  {
+    "id": "REQ-002",
+    "title": "即时编辑",
+    "status": "done",
+    "acceptance": "点击第二个标题后看到 ##，点击另一段后标题恢复。"
+  },
+  {
+    "id": "REQ-003",
+    "title": "模式与原文",
+    "status": "done",
+    "acceptance": "编辑后跨模式按 Ctrl+Z，核对原文和修改标志。"
+  },
+  {
+    "id": "REQ-HTML-001",
+    "title": "HTML 兼容",
+    "status": "done",
+    "acceptance": "打开网页.html，检查绿色背景及叶片图标。"
+  },
+  {
+    "id": "REQ-006",
+    "title": "本地文件",
+    "status": "done",
+    "acceptance": "将含中文和 BOM 的文件另存，比较字节。"
+  },
+  {
+    "id": "REQ-007",
+    "title": "异常恢复",
+    "status": "done",
+    "acceptance": "临时配置中编辑，退出进程后重开，选择恢复并核对未保存标记。"
+  },
+  {
+    "id": "REQ-008",
+    "title": "独立构建",
+    "status": "review",
+    "acceptance": "执行 pnpm run reproduce，检查 success 和解压运行结果。"
+  },
+  {
+    "id": "REQ-HTML-002",
+    "title": "实时分栏",
+    "status": "done",
+    "acceptance": "输入标题，停顿后确认右侧更新。拖动分隔条测试宽度。"
+  },
+  {
+    "id": "REQ-009",
+    "title": "快捷键与搜索",
+    "status": "done",
+    "acceptance": "Ctrl+F 输入标题，再使用替换框。"
+  },
+  {
+    "id": "REQ-010",
+    "title": "主题与缩放",
+    "status": "done",
+    "acceptance": "连续点两次主题按钮并确认深色界面。"
+  },
+  {
+    "id": "REQ-011",
+    "title": "文档大纲",
+    "status": "done",
+    "acceptance": "点击欢迎文档中的流程图标题，应定位到对应行。"
+  },
+  {
+    "id": "REQ-012",
+    "title": "HTML 与 PDF 导出",
+    "status": "done",
+    "acceptance": "更多菜单依次导出 HTML、PDF，检查文件存在并打开核对。"
+  }
+]

@@ -1,0 +1,1016 @@
+[
+  {
+    "id": "DOC-STATUS",
+    "title": "项目当前状态",
+    "type": "status",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [],
+    "related_modules": [],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "status"
+    ],
+    "path": "PROJECT_STATUS.md",
+    "sha256": "311aeaf0cb1a2d99c2d85194aaa11b4962c7a531f6932374230f3aeadd41d9be"
+  },
+  {
+    "id": "DOC-REQ",
+    "title": "需求与验收矩阵",
+    "type": "requirements",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [],
+    "related_modules": [],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "requirements"
+    ],
+    "records": [
+      {
+        "id": "REQ-001",
+        "title": "Markdown 阅读",
+        "task": "TASK-001",
+        "module": "MOD-001",
+        "tests": [
+          "TEST-001",
+          "TEST-101",
+          "TEST-102",
+          "TEST-103"
+        ],
+        "log": "LOG-20261221-004",
+        "adr": "ADR-003",
+        "release": "REL-001",
+        "status": "done",
+        "acceptance": "打开欢迎.md，分栏下核对表格、公式、脚注、复选框。",
+        "sources": [
+          "src/markdown/parser.ts"
+        ],
+        "testPaths": [
+          "tests/e2e/run.mjs",
+          "tests/unit",
+          "tests/integration"
+        ]
+      },
+      {
+        "id": "REQ-002",
+        "title": "即时编辑",
+        "task": "TASK-002",
+        "module": "MOD-002",
+        "tests": [
+          "TEST-002",
+          "TEST-103"
+        ],
+        "log": "LOG-20261221-004",
+        "adr": "ADR-003",
+        "release": "REL-001",
+        "status": "done",
+        "acceptance": "点击第二个标题后看到 ##，点击另一段后标题恢复。",
+        "sources": [
+          "src/editor/live.ts"
+        ],
+        "testPaths": [
+          "tests/e2e/run.mjs",
+          "tests/unit",
+          "tests/integration"
+        ]
+      },
+      {
+        "id": "REQ-003",
+        "title": "模式与原文",
+        "task": "TASK-003",
+        "module": "MOD-003",
+        "tests": [
+          "TEST-003"
+        ],
+        "log": "LOG-20261221-003",
+        "adr": "ADR-002",
+        "release": "REL-001",
+        "status": "done",
+        "acceptance": "编辑后跨模式按 Ctrl+Z，核对原文和修改标志。",
+        "sources": [
+          "src/editor/create.ts"
+        ],
+        "testPaths": [
+          "tests/e2e/run.mjs"
+        ]
+      },
+      {
+        "id": "REQ-HTML-001",
+        "title": "HTML 兼容",
+        "task": "TASK-004",
+        "module": "MOD-004",
+        "tests": [
+          "TEST-021",
+          "TEST-023"
+        ],
+        "log": "LOG-20261221-005",
+        "adr": "ADR-004",
+        "release": "REL-001",
+        "status": "done",
+        "acceptance": "打开网页.html，检查绿色背景及叶片图标。",
+        "sources": [
+          "src/preview/render.ts"
+        ],
+        "testPaths": [
+          "tests/e2e/run.mjs"
+        ]
+      },
+      {
+        "id": "REQ-006",
+        "title": "本地文件",
+        "task": "TASK-005",
+        "module": "MOD-005",
+        "tests": [
+          "TEST-006",
+          "TEST-105",
+          "TEST-106"
+        ],
+        "log": "LOG-20261221-003",
+        "adr": "ADR-006",
+        "release": "REL-001",
+        "status": "done",
+        "acceptance": "将含中文和 BOM 的文件另存，比较字节。",
+        "sources": [
+          "src/services/files.ts"
+        ],
+        "testPaths": [
+          "tests/e2e/run.mjs",
+          "tests/unit",
+          "tests/integration"
+        ]
+      },
+      {
+        "id": "REQ-007",
+        "title": "异常恢复",
+        "task": "TASK-006",
+        "module": "MOD-006",
+        "tests": [
+          "TEST-007",
+          "TEST-012"
+        ],
+        "log": "LOG-20261221-007",
+        "adr": "ADR-006",
+        "release": "REL-001",
+        "status": "done",
+        "acceptance": "临时配置中编辑，退出进程后重开，选择恢复并核对未保存标记。",
+        "sources": [
+          "src/main/index.ts"
+        ],
+        "testPaths": [
+          "tests/e2e/run.mjs"
+        ]
+      },
+      {
+        "id": "REQ-008",
+        "title": "独立构建",
+        "task": "TASK-007",
+        "module": "MOD-007",
+        "tests": [
+          "TEST-008"
+        ],
+        "log": "LOG-20261221-009",
+        "adr": "ADR-008",
+        "release": "REL-001",
+        "status": "review",
+        "acceptance": "执行 pnpm run reproduce，检查 success 和解压运行结果。",
+        "sources": [
+          "scripts/reproduce.mjs"
+        ],
+        "testPaths": [
+          "scripts/reproduce.mjs"
+        ]
+      },
+      {
+        "id": "REQ-HTML-002",
+        "title": "实时分栏",
+        "task": "TASK-008",
+        "module": "MOD-008",
+        "tests": [
+          "TEST-022",
+          "TEST-023"
+        ],
+        "log": "LOG-20261221-005",
+        "adr": "ADR-005",
+        "release": "REL-001",
+        "status": "done",
+        "acceptance": "输入标题，停顿后确认右侧更新。拖动分隔条测试宽度。",
+        "sources": [
+          "src/renderer/app.tsx"
+        ],
+        "testPaths": [
+          "tests/e2e/run.mjs"
+        ]
+      },
+      {
+        "id": "REQ-009",
+        "title": "快捷键与搜索",
+        "task": "TASK-009",
+        "module": "MOD-009",
+        "tests": [
+          "TEST-003",
+          "TEST-010"
+        ],
+        "log": "LOG-20261221-003",
+        "adr": "ADR-005",
+        "release": "REL-001",
+        "status": "done",
+        "acceptance": "Ctrl+F 输入标题，再使用替换框。",
+        "sources": [
+          "src/renderer/app.tsx"
+        ],
+        "testPaths": [
+          "tests/e2e/run.mjs",
+          "tests/unit",
+          "tests/integration"
+        ]
+      },
+      {
+        "id": "REQ-010",
+        "title": "主题与缩放",
+        "task": "TASK-010",
+        "module": "MOD-010",
+        "tests": [
+          "TEST-010"
+        ],
+        "log": "LOG-20261221-006",
+        "adr": "ADR-005",
+        "release": "REL-001",
+        "status": "done",
+        "acceptance": "连续点两次主题按钮并确认深色界面。",
+        "sources": [
+          "src/styles/app.css"
+        ],
+        "testPaths": [
+          "tests/e2e/run.mjs",
+          "tests/unit",
+          "tests/integration"
+        ]
+      },
+      {
+        "id": "REQ-011",
+        "title": "文档大纲",
+        "task": "TASK-011",
+        "module": "MOD-011",
+        "tests": [
+          "TEST-010",
+          "TEST-101",
+          "TEST-104"
+        ],
+        "log": "LOG-20261221-006",
+        "adr": "ADR-005",
+        "release": "REL-001",
+        "status": "done",
+        "acceptance": "点击欢迎文档中的流程图标题，应定位到对应行。",
+        "sources": [
+          "src/renderer/app.tsx"
+        ],
+        "testPaths": [
+          "tests/e2e/run.mjs",
+          "tests/unit",
+          "tests/integration"
+        ]
+      },
+      {
+        "id": "REQ-012",
+        "title": "HTML 与 PDF 导出",
+        "task": "TASK-012",
+        "module": "MOD-012",
+        "tests": [
+          "TEST-011"
+        ],
+        "log": "LOG-20261221-007",
+        "adr": "ADR-006",
+        "release": "REL-001",
+        "status": "done",
+        "acceptance": "更多菜单依次导出 HTML、PDF，检查文件存在并打开核对。",
+        "sources": [
+          "src/main/index.ts"
+        ],
+        "testPaths": [
+          "tests/e2e/run.mjs"
+        ]
+      }
+    ],
+    "path": "docs/01-requirements/REQUIREMENTS.md",
+    "sha256": "1fea0662f9f73ebfdd8a805006c34efbd21fcb9dbce2502a1f981c36bb76a0db"
+  },
+  {
+    "id": "DOC-ARCH",
+    "title": "架构与数据流",
+    "type": "architecture",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [],
+    "related_modules": [],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "architecture"
+    ],
+    "path": "docs/02-architecture/ARCHITECTURE.md",
+    "sha256": "6704f19bc23c501d912437e8524dd26076aff87734382891a29393791c4cf3d2"
+  },
+  {
+    "id": "MOD-003",
+    "title": "模式与原文",
+    "type": "module",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-003"
+    ],
+    "related_modules": [],
+    "source_paths": [
+      "src/editor/create.ts"
+    ],
+    "test_paths": [
+      "tests/e2e/run.mjs"
+    ],
+    "tags": [
+      "module"
+    ],
+    "path": "docs/05-modules/editor.md",
+    "sha256": "6553b4d289cab275dd977fec4bf87c1f7ec063f0e8679286c1ae3a98dcfb05d4"
+  },
+  {
+    "id": "MOD-012",
+    "title": "HTML 与 PDF 导出",
+    "type": "module",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-012"
+    ],
+    "related_modules": [],
+    "source_paths": [
+      "src/main/index.ts"
+    ],
+    "test_paths": [
+      "tests/e2e/run.mjs"
+    ],
+    "tags": [
+      "module"
+    ],
+    "path": "docs/05-modules/export.md",
+    "sha256": "f8d145202c164a9fcfb9d05a9691a1d11357aff5537f140964a313a87f3e654f"
+  },
+  {
+    "id": "MOD-005",
+    "title": "本地文件",
+    "type": "module",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-006"
+    ],
+    "related_modules": [],
+    "source_paths": [
+      "src/services/files.ts"
+    ],
+    "test_paths": [
+      "tests/e2e/run.mjs",
+      "tests/unit",
+      "tests/integration"
+    ],
+    "tags": [
+      "module"
+    ],
+    "path": "docs/05-modules/file-manager.md",
+    "sha256": "dc075dc2f8abd73dfe68a5002f2c3b23960c868c0e8fe214c16b651ba658f8ee"
+  },
+  {
+    "id": "MOD-004",
+    "title": "HTML 兼容",
+    "type": "module",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-HTML-001"
+    ],
+    "related_modules": [],
+    "source_paths": [
+      "src/preview/render.ts"
+    ],
+    "test_paths": [
+      "tests/e2e/run.mjs"
+    ],
+    "tags": [
+      "module"
+    ],
+    "path": "docs/05-modules/html-preview.md",
+    "sha256": "ba69bf2cec5ea048a6c896b2d983de0c1fb594bc1a4550a8f1376259767cbd68"
+  },
+  {
+    "id": "MOD-002",
+    "title": "即时编辑",
+    "type": "module",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-002"
+    ],
+    "related_modules": [
+      "MOD-001",
+      "MOD-003"
+    ],
+    "source_paths": [
+      "src/editor/live.ts"
+    ],
+    "test_paths": [
+      "tests/e2e/run.mjs",
+      "tests/unit",
+      "tests/integration"
+    ],
+    "tags": [
+      "module"
+    ],
+    "path": "docs/05-modules/live-rendering.md",
+    "sha256": "620fcfb1cf5e5e040048ba8215efee669e494e68ff761aae716434c1a34707c1"
+  },
+  {
+    "id": "MOD-001",
+    "title": "Markdown 阅读",
+    "type": "module",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-001"
+    ],
+    "related_modules": [],
+    "source_paths": [
+      "src/markdown/parser.ts"
+    ],
+    "test_paths": [
+      "tests/e2e/run.mjs",
+      "tests/unit",
+      "tests/integration"
+    ],
+    "tags": [
+      "module"
+    ],
+    "path": "docs/05-modules/markdown-parser.md",
+    "sha256": "9714b672f47e1c596af9555f64f87f91d9687a049c7b319f150449e23f12a7a0"
+  },
+  {
+    "id": "MOD-011",
+    "title": "文档大纲",
+    "type": "module",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-011"
+    ],
+    "related_modules": [],
+    "source_paths": [
+      "src/renderer/app.tsx"
+    ],
+    "test_paths": [
+      "tests/e2e/run.mjs",
+      "tests/unit",
+      "tests/integration"
+    ],
+    "tags": [
+      "module"
+    ],
+    "path": "docs/05-modules/outline.md",
+    "sha256": "aa76b52bef7b58fba44b1d2486cdf28a76c7337a49825438a444c1ddd6bc96ee"
+  },
+  {
+    "id": "MOD-006",
+    "title": "异常恢复",
+    "type": "module",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-007"
+    ],
+    "related_modules": [],
+    "source_paths": [
+      "src/main/index.ts"
+    ],
+    "test_paths": [
+      "tests/e2e/run.mjs"
+    ],
+    "tags": [
+      "module"
+    ],
+    "path": "docs/05-modules/recovery.md",
+    "sha256": "d233a841989e095fd5173ac23aad1d5ff0ca3c77c6efe2b84e0a22760de162e9"
+  },
+  {
+    "id": "MOD-007",
+    "title": "独立构建",
+    "type": "module",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-008"
+    ],
+    "related_modules": [],
+    "source_paths": [
+      "scripts/reproduce.mjs"
+    ],
+    "test_paths": [
+      "scripts/reproduce.mjs"
+    ],
+    "tags": [
+      "module"
+    ],
+    "path": "docs/05-modules/reproduction.md",
+    "sha256": "8efb7036e58b83cf8d6f05bf696a2f4cb27537ee09218f10057d40ae9837c130"
+  },
+  {
+    "id": "MOD-009",
+    "title": "快捷键与搜索",
+    "type": "module",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-009"
+    ],
+    "related_modules": [],
+    "source_paths": [
+      "src/renderer/app.tsx"
+    ],
+    "test_paths": [
+      "tests/e2e/run.mjs",
+      "tests/unit",
+      "tests/integration"
+    ],
+    "tags": [
+      "module"
+    ],
+    "path": "docs/05-modules/shortcuts.md",
+    "sha256": "dd5e508bd24805b0ce1bc5a9bfcd30b8c5c89633a0423df305e281b4bd5f4c5d"
+  },
+  {
+    "id": "MOD-008",
+    "title": "实时分栏",
+    "type": "module",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-HTML-002"
+    ],
+    "related_modules": [],
+    "source_paths": [
+      "src/renderer/app.tsx"
+    ],
+    "test_paths": [
+      "tests/e2e/run.mjs"
+    ],
+    "tags": [
+      "module"
+    ],
+    "path": "docs/05-modules/split.md",
+    "sha256": "3698f4e59e57382b7eeb33f48d9fdef713808cc8384497168469fac52fbcbc59"
+  },
+  {
+    "id": "MOD-010",
+    "title": "主题与缩放",
+    "type": "module",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-010"
+    ],
+    "related_modules": [],
+    "source_paths": [
+      "src/styles/app.css"
+    ],
+    "test_paths": [
+      "tests/e2e/run.mjs",
+      "tests/unit",
+      "tests/integration"
+    ],
+    "tags": [
+      "module"
+    ],
+    "path": "docs/05-modules/theme.md",
+    "sha256": "2b37625ef55c33749e1e11b077639375f1b3e3242ef808c5419d5840dc5eb169"
+  },
+  {
+    "id": "DOC-BUG",
+    "title": "已知问题与排查",
+    "type": "issues",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [],
+    "related_modules": [],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "issues"
+    ],
+    "path": "docs/10-troubleshooting/KNOWN_ISSUES.md",
+    "sha256": "fd948876e56ffba7a47fef4bc3ac81e01ed649980d0f7a111bb3e6019181a4e6"
+  },
+  {
+    "id": "ADR-001",
+    "title": "桌面容器",
+    "type": "decision",
+    "status": "accepted",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [],
+    "related_modules": [],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "decision"
+    ],
+    "path": "docs/adr/ADR-001.md",
+    "sha256": "59dfa9ca892e2bb57b109ff4db2a3bf6fa17322ff23c322f537eafd52bd62800"
+  },
+  {
+    "id": "ADR-002",
+    "title": "编辑器内核",
+    "type": "decision",
+    "status": "accepted",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [],
+    "related_modules": [
+      "MOD-003"
+    ],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "decision"
+    ],
+    "path": "docs/adr/ADR-002.md",
+    "sha256": "29b294f928f356ed2115df73184fa23a5813f3185636570227d4eccc079b9e21"
+  },
+  {
+    "id": "ADR-003",
+    "title": "保留原文",
+    "type": "decision",
+    "status": "accepted",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [],
+    "related_modules": [
+      "MOD-001",
+      "MOD-002"
+    ],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "decision"
+    ],
+    "path": "docs/adr/ADR-003.md",
+    "sha256": "59578aa345baabaddf8aa99bdbd76aca71e8825dca8e7e678ab01d011aa9f65b"
+  },
+  {
+    "id": "ADR-004",
+    "title": "静态网页隔离",
+    "type": "decision",
+    "status": "accepted",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [],
+    "related_modules": [
+      "MOD-004"
+    ],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "decision"
+    ],
+    "path": "docs/adr/ADR-004.md",
+    "sha256": "cf7784473a1e7ee01892559dbd7d21b16340e429e034f490758ed08c3faf9da4"
+  },
+  {
+    "id": "ADR-005",
+    "title": "状态同步",
+    "type": "decision",
+    "status": "accepted",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [],
+    "related_modules": [
+      "MOD-008",
+      "MOD-009",
+      "MOD-010",
+      "MOD-011"
+    ],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "decision"
+    ],
+    "path": "docs/adr/ADR-005.md",
+    "sha256": "5edd5b260dd44ed19bb6008a8d90d0b79c542e7e158ca9ebfbe01abe925dc38b"
+  },
+  {
+    "id": "ADR-006",
+    "title": "文件访问",
+    "type": "decision",
+    "status": "accepted",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [],
+    "related_modules": [
+      "MOD-005",
+      "MOD-006",
+      "MOD-012"
+    ],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "decision"
+    ],
+    "path": "docs/adr/ADR-006.md",
+    "sha256": "c25bb05a47e60b7e7a66231bdeda6ab98d90b09f0362511cfe724c10cee3c087"
+  },
+  {
+    "id": "ADR-007",
+    "title": "自动化文档",
+    "type": "decision",
+    "status": "accepted",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [],
+    "related_modules": [],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "decision"
+    ],
+    "path": "docs/adr/ADR-007.md",
+    "sha256": "5aae8ffa65b5e42805b753d2e10060d9ce207099b2e0f83d5d2d87646727d22e"
+  },
+  {
+    "id": "ADR-008",
+    "title": "Windows 分发",
+    "type": "decision",
+    "status": "accepted",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [],
+    "related_modules": [
+      "MOD-007"
+    ],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "decision"
+    ],
+    "path": "docs/adr/ADR-008.md",
+    "sha256": "abcb0657b6d3bb33013d59ad552e57616f285a674de8fbbbad3f23ae5d8608b6"
+  },
+  {
+    "id": "LOG-20261221-001",
+    "title": "P0 环境与依赖",
+    "type": "log",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [],
+    "related_modules": [],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "log"
+    ],
+    "path": "docs/devlog/2026-12/2026-12-21-001-P0.md",
+    "sha256": "c256e5d9fefb075831917a054c73b7d7afe837e317aeb80ff1ec12f0301e9426"
+  },
+  {
+    "id": "LOG-20261221-002",
+    "title": "P1 启动与权限",
+    "type": "log",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [],
+    "related_modules": [],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "log"
+    ],
+    "path": "docs/devlog/2026-12/2026-12-21-002-P1.md",
+    "sha256": "40e4d1bc07067365e887d4b6c3ecc1d6d530e422fbe30cef4569135c8e0a88ce"
+  },
+  {
+    "id": "LOG-20261221-003",
+    "title": "P2 编辑器与文件",
+    "type": "log",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-003",
+      "REQ-006",
+      "REQ-009"
+    ],
+    "related_modules": [],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "log"
+    ],
+    "path": "docs/devlog/2026-12/2026-12-21-003-P2.md",
+    "sha256": "9cd14b73c5aaafad1e2408b857bc54a2904d399b35cdb8ed8e3de11faecc4f25"
+  },
+  {
+    "id": "LOG-20261221-004",
+    "title": "P3 Markdown 渲染",
+    "type": "log",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-001",
+      "REQ-002"
+    ],
+    "related_modules": [],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "log"
+    ],
+    "path": "docs/devlog/2026-12/2026-12-21-004-P3.md",
+    "sha256": "b98fadcbe970cfe11b03c6a75072cc692c10fa4e76e0361a7f50e50a3a867f03"
+  },
+  {
+    "id": "LOG-20261221-005",
+    "title": "P4 实时网页",
+    "type": "log",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-HTML-001",
+      "REQ-HTML-002"
+    ],
+    "related_modules": [],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "log"
+    ],
+    "path": "docs/devlog/2026-12/2026-12-21-005-P4.md",
+    "sha256": "de5bc85016b9c7864d9fff8a66d97701eae62b3b713f648a82711adef8c79978"
+  },
+  {
+    "id": "LOG-20261221-006",
+    "title": "P5 界面与扩展",
+    "type": "log",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-010",
+      "REQ-011"
+    ],
+    "related_modules": [],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "log"
+    ],
+    "path": "docs/devlog/2026-12/2026-12-21-006-P5.md",
+    "sha256": "8e12c39e2d29dfa4ed23902268c10e944917d13a3b871e9df9d91e7e73d291c6"
+  },
+  {
+    "id": "LOG-20261221-007",
+    "title": "P6 导出与恢复",
+    "type": "log",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-007",
+      "REQ-012"
+    ],
+    "related_modules": [],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "log"
+    ],
+    "path": "docs/devlog/2026-12/2026-12-21-007-P6.md",
+    "sha256": "6be44e12b0f60fa2fec51bf46c19b615c44d02a23a83004f9d85cf0fe512280b"
+  },
+  {
+    "id": "LOG-20261221-008",
+    "title": "P7 质量检查",
+    "type": "log",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [],
+    "related_modules": [],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "log"
+    ],
+    "path": "docs/devlog/2026-12/2026-12-21-008-P7.md",
+    "sha256": "331c3ec2464e9e4d801150767b4430b449dde2f0242216875a2a1a52a5a4268a"
+  },
+  {
+    "id": "LOG-20261221-009",
+    "title": "P8 打包与文档",
+    "type": "log",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-008"
+    ],
+    "related_modules": [],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "log"
+    ],
+    "path": "docs/devlog/2026-12/2026-12-21-009-P8.md",
+    "sha256": "9b71fb864c0d34f6d1066357da8c54b2d650e7ddbda9be970a121892942233d4"
+  },
+  {
+    "id": "REL-001",
+    "title": "v0.1.0 Windows x64",
+    "type": "release",
+    "status": "active",
+    "version": "0.1.0",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "related_requirements": [
+      "REQ-001",
+      "REQ-002",
+      "REQ-003",
+      "REQ-HTML-001",
+      "REQ-006",
+      "REQ-007",
+      "REQ-008",
+      "REQ-HTML-002",
+      "REQ-009",
+      "REQ-010",
+      "REQ-011",
+      "REQ-012"
+    ],
+    "related_modules": [],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "release"
+    ],
+    "path": "docs/releases/v0.1.0.md",
+    "sha256": "099d490c2c3a707f7aea1b49659943769bef841a7589e435bf901ba9cca6ddeb"
+  }
+]

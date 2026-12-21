@@ -1,0 +1,63 @@
+---
+id: "MOD-007"
+title: "独立构建"
+type: "module"
+status: "active"
+version: "0.1.0"
+created: "2026-12-21"
+updated: "2026-12-21"
+related_requirements: ["REQ-008"]
+related_modules: []
+source_paths: ["scripts/reproduce.mjs"]
+test_paths: ["scripts/reproduce.mjs"]
+tags: ["module"]
+---
+# 独立构建
+
+## 1. 职责
+
+独立构建。执行 pnpm run reproduce，检查 success 和解压运行结果。
+
+## 2. 源码
+
+[scripts/reproduce.mjs](../../scripts/reproduce.mjs)
+
+## 3. 输入与输出
+
+读取 Git HEAD 和锁文件，输出 reports/reproduce.json、Markdown 以及临时目录 ZIP。
+
+## 4. 原理
+
+使用独立本地克隆和系统临时目录，复用下载缓存。
+
+## 5. 调用关系
+
+入口 pnpm run reproduce → scripts/reproduce.mjs → 构建报告。关联 REQ-008，详见 [架构](../02-architecture/ARCHITECTURE.md)。
+
+## 6. 默认配置
+
+使用独立本地克隆和系统临时目录，复用下载缓存。
+
+## 7. 异常
+
+命令非零立即停止，finally 写出失败步骤。
+
+## 8. 安全边界
+
+只运行可信版本，报告发布前复查路径和输出。
+
+## 9. 使用示例
+
+执行 pnpm run reproduce，检查 success 和解压运行结果。
+
+## 10. 验证
+
+TEST-008。执行 pnpm run reproduce。
+
+## 11. 限制
+
+需要图形桌面、Git 和网络或完整缓存，ZIP 时间戳可能不同。
+
+## 12. 修改历史
+
+2026-12-21 · v0.1.0 · ADR-008 · LOG-20261221-009，首版实现。
