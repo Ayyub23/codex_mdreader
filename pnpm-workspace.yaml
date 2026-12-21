@@ -1,0 +1,6 @@
+allowBuilds:
+  electron: true
+  esbuild: true
+  '*': false
+  electron-winstaller: set this to true or false
+minimumReleaseAge: 1440

@@ -1,0 +1,13 @@
+appId: cn.mdreader.desktop
+productName: MDReader
+directories:
+  output: release
+files:
+  - dist/**/*
+extraResources:
+  - examples
+win:
+  target: zip
+  signAndEditExecutable: false
+artifactName: MDReader-Windows-x64.zip
+npmRebuild: false

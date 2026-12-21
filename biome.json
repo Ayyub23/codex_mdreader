@@ -1,0 +1,1 @@
+{"linter":{"rules":{"recommended":false,"correctness":{"noUnreachable":"error","noUnusedImports":"error","noUnusedVariables":"error","noUnusedFunctionParameters":"error","useIsNan":"error"},"suspicious":{"noDoubleEquals":"error","noDebugger":"error"}}},"formatter":{"indentStyle":"space","lineWidth":105}}
