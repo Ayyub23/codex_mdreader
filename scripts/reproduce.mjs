@@ -3,8 +3,9 @@ import os from "node:os";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { execFileSync, spawnSync } from "node:child_process";
+fs.mkdirSync("reports", { recursive: true });
 const root = process.cwd(),
-  dir = fs.mkdtempSync(path.join(os.tmpdir(), "mdr-"));
+  dir = fs.mkdtempSync(path.join(root, "reports", "mdr-"));
 const revision = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
 const steps = [],
   name = "MDReader-Windows-x64.zip";
@@ -40,7 +41,7 @@ fs.mkdirSync("reports", { recursive: true });
 try {
   run('git clone --no-hardlinks --quiet . "' + dir + '"', root);
   run("git checkout --quiet --detach " + revision);
-  run("pnpm.cmd install --frozen-lockfile");
+  run("pnpm.cmd install --frozen-lockfile --prefer-offline");
   run("pnpm.cmd run verify");
   report.environment = JSON.parse(fs.readFileSync(path.join(dir, "reports/environment.json")));
   run("pnpm.cmd exec electron-builder --win --x64");

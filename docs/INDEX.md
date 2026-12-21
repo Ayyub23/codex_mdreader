@@ -18,9 +18,14 @@ tags: ["index"]
 
 <!-- generated -->
 
+- [DOC-AGENTS · 开发协作规范](../AGENTS.md)
+- [DOC-CHANGE · 版本变更](../CHANGELOG.md)
 - [DOC-STATUS · 项目当前状态](../PROJECT_STATUS.md)
+- [DOC-README · MDReader](../README.md)
 - [DOC-REQ · 需求与验收矩阵](01-requirements/REQUIREMENTS.md)
 - [DOC-ARCH · 架构与数据流](02-architecture/ARCHITECTURE.md)
+- [DOC-ENV · 工具链与环境](03-environment/ENVIRONMENT.md)
+- [DOC-ROAD · 开发阶段与后续任务](04-development/ROADMAP.md)
 - [MOD-003 · 模式与原文](05-modules/editor.md)
 - [MOD-012 · HTML 与 PDF 导出](05-modules/export.md)
 - [MOD-005 · 本地文件](05-modules/file-manager.md)
@@ -33,6 +38,10 @@ tags: ["index"]
 - [MOD-009 · 快捷键与搜索](05-modules/shortcuts.md)
 - [MOD-008 · 实时分栏](05-modules/split.md)
 - [MOD-010 · 主题与缩放](05-modules/theme.md)
+- [DOC-API · 进程通信与数据契约](06-api/BRIDGE.md)
+- [DOC-TEST · 测试计划与证据解释](07-testing/TEST_PLAN.md)
+- [DOC-BUILD · 从 Git 到免安装 ZIP](08-build/REPRODUCE.md)
+- [DOC-USER · MDReader 使用手册](09-user-guide/USER_GUIDE.md)
 - [DOC-BUG · 已知问题与排查](10-troubleshooting/KNOWN_ISSUES.md)
 - [ADR-001 · 桌面容器](adr/ADR-001.md)
 - [ADR-002 · 编辑器内核](adr/ADR-002.md)

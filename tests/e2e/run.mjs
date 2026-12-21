@@ -118,7 +118,7 @@ try {
     electron: process.versions.electron,
     chromium: process.versions.chrome,
   }));
-  writeFileSync("reports/e2e.json", JSON.stringify({ records, versions }));
+  writeFileSync(exe ? "reports/packed.json" : "reports/e2e.json", JSON.stringify({ records, versions }));
 } catch (e) {
   console.error((await p.locator("body").innerText()).slice(0, 500));
   await p.screenshot({ path: "reports/error.png" });

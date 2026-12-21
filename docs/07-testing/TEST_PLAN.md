@@ -1,0 +1,41 @@
+---
+id: "DOC-TEST"
+title: "测试计划与证据解释"
+type: "testing"
+status: "active"
+version: "0.1.0"
+created: "2026-12-21"
+updated: "2026-12-21"
+related_requirements: []
+related_modules: []
+source_paths: []
+test_paths: ["tests/e2e/run.mjs","tests/unit/parser.test.ts","tests/integration/files.test.ts"]
+tags: ["testing"]
+---
+# 测试计划与证据解释
+
+## 自动化
+
+运行 pnpm run verify。Vitest 隔离临时文件；Playwright 启动真实 Electron 窗口，替换系统对话框返回值，在临时目录写出文件。测试不使用个人文档。报告见 [机器证据](../machine/test-results.json)。
+
+|用例|断言|
+|---|---|
+|TEST-001、002|欢迎表格可见，点击标题恢复 Markdown|
+|TEST-003|跨模式编辑、撤销、切换后恢复未修改状态|
+|TEST-006|临时中文路径的保存结果逐字符匹配|
+|TEST-007、012|草稿落盘，强制退出后新进程恢复页面和修改标记|
+|TEST-010|搜索面板可见，深色类与大纲点击生效|
+|TEST-011|HTML、PDF 文件均产生且长度大于 500 字节|
+|TEST-021、022|分栏展示 KaTeX、Mermaid SVG，输入的标题出现在预览|
+|TEST-023|示例图片有效，CSS 背景颜色符合预期；后续脚本和事件属性被滤除|
+|TEST-101、102、103|代码围栏不混入大纲，渲染基本插件、块行号与原 HTML 正确|
+|TEST-104|解析 1000 个标题并断言数量，一次实测 23 ms，仅为本机解析样本|
+|TEST-105、106|带 BOM 和 CRLF 的中文文件无损写回，路径越界及非法类型拒绝|
+|TEST-008|独立克隆复现并运行解压包，结果单独记录在发布报告|
+
+## 人工验收
+
+- 用拼音输入法在标题和列表连续组词、撤销、移动光标，核对候选字符不丢失。拖入文件并取消放弃，旧文档应保留。
+- 预览中拖动分隔条、双向滚动，核对大纲与原文位置。修改磁盘副本再保存，检查覆盖确认和取消路径。
+- 检查缩放、全屏退出、复制、深色样式、远程图片断网、PDF 分页、混合换行和超大文件。自动用例不证明上述所有人工场景通过。
+- 失败时查看 reports/error.png 和命令日志，记录版本、复现输入、预期与实际、修复提交和回归结果，避免暴露真实用户路径。

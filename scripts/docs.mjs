@@ -24,7 +24,7 @@ const save = (file, content) => {
   if (write) fs.writeFileSync(file, content);
   else assert(read(file) === content, "索引过期 " + file);
 };
-const links=[];
+const links = [];
 const files = [
   ...fs.readdirSync(".").filter((f) => f.endsWith(".md")),
   ...fs
@@ -42,7 +42,8 @@ for (const file of files) {
   for (const f of [...d.source_paths, ...d.test_paths]) exists(f);
   for (const m of raw.matchAll(/\]\(([^)]+)\)/g)) {
     const url = m[1].split("#")[0];
-    if (url && !/^[a-z]+:/i.test(url)) links.push(path.join(path.dirname(file), decodeURIComponent(url)));
+    if (url && !/^[a-z]+:/i.test(url))
+      links.push(path.join(path.dirname(file), decodeURIComponent(url)));
   }
   if (d.type === "module") assert(raw.match(/^## /gm)?.length >= 12, file);
   if (d.type === "requirements")
@@ -59,6 +60,16 @@ for (const file of files) {
 }
 const tests = json(base + "test-results.json"),
   env = json(base + "environment.json");
+if (fs.existsSync(base + "reproduce.json")) {
+  const report = json(base + "reproduce.json");
+  assert(
+    report.success &&
+      report.steps.length >= 7 &&
+      report.steps.every((s) => s.code === 0) &&
+      /^[a-f0-9]{64}$/.test(report.sha256),
+  );
+  tests.cases.push({ id: "TEST-008", status: "passed", revision: report.revision });
+}
 for (const t of tests.cases) unique(t.id);
 const modules = docs.filter((d) => d.type === "module");
 for (const d of docs)
