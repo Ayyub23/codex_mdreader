@@ -1,3 +1,4 @@
+import { formula } from "./formula";
 import MarkdownIt from "markdown-it";
 import footnote from "markdown-it-footnote";
 import tasks from "markdown-it-task-lists";
@@ -15,7 +16,8 @@ export const md = new MarkdownIt({
   .use(tasks)
   .use(typeof math === "function" ? math : (math as { default: typeof math }).default, {
     throwOnError: false,
-  });
+  })
+  .use(formula);
 export function headings(text: string) {
   const tokens = md.parse(text, {});
   return tokens.flatMap((t, i) =>
