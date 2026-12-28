@@ -4,7 +4,7 @@ import typography from "../styles/article.css?inline";
 import math from "katex/dist/katex.min.css?inline";
 import code from "highlight.js/styles/github.css?inline";
 export const css = typography + code + math;
-export function clean(input: string, whole = false) {
+export function clean(input: string, whole = false, id = activeId) {
   const doc = purify.sanitize(input, {
     WHOLE_DOCUMENT: true,
     RETURN_DOM: true,
@@ -32,8 +32,8 @@ export function clean(input: string, whole = false) {
     const val = el.getAttribute(attr) || "";
     if (!/^(https?:|data:)/i.test(val))
       try {
-        const u = new URL(val, "mdasset://doc/");
-        if (u.protocol === "mdasset:") el.setAttribute(attr, u.href);
+        const u = new URL(val, `mdasset://${id}/`);
+        if (u.protocol === "mdasset:" && u.hostname === id) el.setAttribute(attr, u.href);
         else el.removeAttribute(attr);
       } catch {
         el.removeAttribute(attr);
@@ -42,6 +42,10 @@ export function clean(input: string, whole = false) {
   return doc;
 }
 let serial = 0;
+let activeId = "doc";
+export function scope(id: string) {
+  activeId = id;
+}
 export async function diagrams(root: ParentNode) {
   const nodes = root.querySelectorAll<HTMLElement>("pre.diagram");
   if (!nodes.length) return;
@@ -64,8 +68,8 @@ export async function diagrams(root: ParentNode) {
     }
   }
 }
-export async function page(text: string, html: boolean, dark: boolean) {
-  const root = clean(html ? text : md.render(text), true);
+export async function page(text: string, html: boolean, dark: boolean, id = activeId) {
+  const root = clean(html ? text : md.render(text), true, id);
   const body = root.querySelector("body")!;
   if (!html) {
     body.classList.add("article");
@@ -73,7 +77,9 @@ export async function page(text: string, html: boolean, dark: boolean) {
   }
   await diagrams(root);
   return (
-    '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &apos;none&apos;; img-src data: https: http: mdasset: &apos;self&apos;; style-src &apos;unsafe-inline&apos; mdasset: &apos;self&apos;; font-src data: mdasset: &apos;self&apos;"><base href="mdasset://doc/">' +
+    '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &apos;none&apos;; img-src data: https: http: mdasset: &apos;self&apos;; style-src &apos;unsafe-inline&apos; mdasset: &apos;self&apos;; font-src data: mdasset: &apos;self&apos;"><base href="mdasset://' +
+    id +
+    '/">' +
     (html ? "" : "<style>" + css + "</style>") +
     root.querySelector("head")!.innerHTML +
     "</head>" +

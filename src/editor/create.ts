@@ -3,7 +3,7 @@ import { basicSetup } from "codemirror";
 import { EditorView, keymap } from "@codemirror/view";
 import { markdown } from "@codemirror/lang-markdown";
 import { html } from "@codemirror/lang-html";
-import { indentWithTab } from "@codemirror/commands";
+import { historyField, indentWithTab } from "@codemirror/commands";
 import { live } from "./live";
 const mode = new Compartment();
 function extensions(isHTML: boolean, instant: boolean) {
@@ -22,10 +22,10 @@ export function create(
   isHTML: boolean,
   instant: boolean,
   change: (s: string) => void,
+  restored?: unknown,
 ) {
   const sep = text.match(/\r\n|\n|\r/)?.[0] || "\n";
-  return new EditorView({
-    parent,
+  const config = {
     doc: text,
     selection: {
       anchor:
@@ -58,5 +58,12 @@ export function create(
         if (u.docChanged) change(u.state.sliceDoc());
       }),
     ],
-  });
+  };
+  const state = restored
+    ? EditorState.fromJSON(restored, config, { history: historyField })
+    : EditorState.create(config);
+  return new EditorView({ parent, state });
+}
+export function capture(view: EditorView) {
+  return view.state.toJSON({ history: historyField });
 }

@@ -1,6 +1,6 @@
 {
   "name": "mdreader",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "本地 Markdown 与 HTML 阅读器",
   "author": "MDReader",
   "main": "dist/main/index.cjs",

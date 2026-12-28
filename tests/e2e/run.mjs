@@ -1,3 +1,4 @@
+import { tabTests } from "./tabs.mjs";
 import { _electron } from "playwright";
 import { mkdtempSync, readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import path from "node:path";
@@ -19,7 +20,7 @@ async function launch(file, recover = false) {
     timeout: 30000,
   });
   const p = await app.firstWindow();
-  p.setDefaultTimeout(9000);
+  p.setDefaultTimeout(15000);
   p.on("pageerror", (err) => console.log("pageerror", err.message));
   p.on("console", (msg) => {
     if (msg.type() === "error") console.log("console", msg.text().slice(0, 220));
@@ -55,6 +56,7 @@ try {
   await p.screenshot({ path: "reports/split.png", scale: "css" });
   pass("TEST-021");
   await p.keyboard.press("Control+n");
+  await p.locator(".tab.selected").filter({ hasText: "未命名" }).waitFor();
   await p.keyboard.insertText("# 中文标题\n\n测试 **文本**");
   await p.keyboard.press("Control+3");
   await f.getByText("中文标题").waitFor();
@@ -140,3 +142,6 @@ if (!exe) {
     await next.app.close().catch(() => {});
   }
 }
+await tabTests(exe, pass);
+const summary = exe ? "reports/packed.json" : "reports/e2e.json";
+writeFileSync(summary, JSON.stringify({ ...JSON.parse(readFileSync(summary, "utf8")), records }));

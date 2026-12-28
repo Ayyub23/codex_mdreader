@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
+  Plus,
+  X,
+  AppWindow,
+  ArrowUpRight,
   BookOpen,
   CodeXml,
   Columns2,
@@ -20,10 +24,10 @@ import {
 } from "lucide-react";
 import type { EditorView } from "@codemirror/view";
 import { openSearchPanel } from "@codemirror/search";
-import { create, configure } from "../editor/create";
+import { capture, create, configure } from "../editor/create";
 import { headings } from "../markdown/parser";
-import { interact, page } from "../preview/render";
-import type { Doc, Session, Bridge } from "../shared/types";
+import { interact, scope, page } from "../preview/render";
+import type { Doc, Session, Action } from "../shared/types";
 import "../styles/article.css";
 import "katex/dist/katex.min.css";
 import "highlight.js/styles/github.css";
@@ -38,12 +42,28 @@ function App() {
   const host = useRef<HTMLDivElement>(null),
     frame = useRef<HTMLIFrameElement>(null),
     view = useRef<EditorView | null>(null);
-  const [doc, setDoc] = useState<Doc>({ text: "", path: "" }),
+  const [doc, setDoc] = useState<Doc>({
+      text: "",
+      path: "",
+      id: "",
+      title: "MDReader",
+      dirty: false,
+      baseline: "",
+      revision: 0,
+      mode: 0,
+      last: 0,
+      top: 0,
+      ratio: 50,
+    }),
     [mode, setMode] = useState(0),
     [side, setSide] = useState(true),
     [focus, setFocus] = useState(false),
     [menu, setMenu] = useState(false);
-  const baseline = useRef<string | null>(""),
+  const [tabs, setTabs] = useState<Doc[]>([]),
+    [context, setContext] = useState<{ id: string; x: number; y: number } | null>(null),
+    [moving, setMoving] = useState(false);
+  const cache = useRef(new Map<string, { state: unknown; top: number }>());
+  const busy = useRef(false),
     last = useRef(0),
     current = useRef(doc);
   const [theme, setTheme] = useState("系统"),
@@ -61,43 +81,120 @@ function App() {
     clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setNotice(""), 3600);
   }
-  function update(d: Doc) {
+
+  function remember(flush = false) {
+    const v = view.current,
+      d = current.current;
+    if (!v || !d.id) return;
+    d.top = v.scrollDOM.scrollTop;
+    api.position(d.id, { mode: d.mode, last: d.last, top: d.top, ratio: d.ratio }, flush);
+  }
+  function changed(text: string) {
+    const d = current.current;
+    const next = { ...d, text, revision: d.revision + 1, dirty: text !== d.baseline };
+    current.current = next;
+    setDoc(next);
+    setTabs((old) => old.map((t) => (t.id === d.id ? next : t)));
+    api.edit(d.id, text, next.revision);
+  }
+  function accept(s: Session) {
+    s = { ...s, docs: s.docs.map((d) => ({ ...d })) };
+    const prev = current.current;
+    const d = s.docs.find((t) => t.id === s.active)!;
+    const old = view.current;
+    const switching = prev.id !== d.id;
+    if (old && switching) {
+      if (s.docs.some((t) => t.id === prev.id)) {
+        remember(true);
+        cache.current.set(prev.id, { state: capture(old), top: prev.top });
+      }
+      old.destroy();
+      view.current = null;
+    }
+    for (const id of cache.current.keys())
+      if (!s.docs.some((t) => t.id === id)) cache.current.delete(id);
+    if (!switching && prev.revision > d.revision) {
+      d.text = prev.text;
+      d.revision = prev.revision;
+      d.dirty = d.text !== d.baseline;
+    }
     current.current = d;
     setDoc(d);
-  }
-  function accept(s: Session, save = false) {
-    const d = s.doc,
-      h = isHTML(d.path);
+    setTabs(s.docs);
     setRecent(s.recent);
     setTheme(s.theme);
-    baseline.current = d.dirty ? null : d.text;
-    const switched = h !== isHTML(current.current.path);
-    update(d);
-    if (!save) {
-      view.current?.destroy();
-      setMode(h ? 2 : 0);
-      last.current = h ? 2 : 0;
-      view.current = create(host.current!, d.text, h, !h, (text) =>
-        update({ ...current.current, text, dirty: text !== baseline.current }),
+    setMode(d.mode);
+    last.current = d.last;
+    setRatio(d.ratio);
+    if (s.message) tell(s.message);
+    if (busy.current && !switching) view.current?.focus();
+    busy.current = false;
+    setMoving(false);
+    if (switching) {
+      scope(d.id);
+      setOutline([]);
+      const saved = cache.current.get(d.id);
+      const v = create(
+        host.current!,
+        d.text,
+        isHTML(d.path),
+        d.mode === 0,
+        changed,
+        s.transfer === true ? undefined : (s.transfer ?? saved?.state),
       );
-      view.current.focus();
-    } else {
-      if (switched) setMode(h ? 2 : 0);
-      tell("已保存 " + name(d.path));
+      cache.current.delete(d.id);
+      view.current = v;
+      v.focus();
+      if (s.transfer) api.ready(d.id);
+      const top = saved?.top ?? d.top;
+      v.scrollDOM.addEventListener("scroll", () => {
+        if (view.current === v) remember();
+      });
+      requestAnimationFrame(() => {
+        if (view.current !== v) return;
+        v.scrollDOM.scrollTop = top;
+        v.requestMeasure({
+          read: () => top,
+          write: (value) => {
+            if (view.current === v) v.scrollDOM.scrollTop = value;
+          },
+        });
+      });
     }
   }
-  async function file(action: Parameters<Bridge["file"]>[0], arg?: number | File) {
+  async function file(action: Action, arg?: unknown, id = current.current.id) {
+    if (!id || busy.current) return;
     setMenu(false);
+    setContext(null);
     try {
-      const s = await api.file(action, current.current, arg);
-      if (s) accept(s, action === "save" || action === "as");
+      remember(true);
+      if (action === "move") {
+        arg =
+          id === current.current.id ? capture(view.current!) : (cache.current.get(id)?.state ?? true);
+        busy.current = true;
+        setMoving(true);
+        view.current?.contentDOM.blur();
+      }
+      await api.file(action, id, arg);
     } catch (err) {
+      setMoving(false);
+      busy.current = false;
       tell(String(err));
     }
+  }
+  function select(id: string) {
+    if (id !== current.current.id) void file("select", undefined, id);
+  }
+  function cycle(step: number) {
+    const i = tabs.findIndex((t) => t.id === current.current.id);
+    if (i >= 0) select(tabs[(i + step + tabs.length) % tabs.length].id);
   }
   function change(n: number) {
     if (web && n === 0) n = 2;
     if (n !== 1) last.current = n;
+    current.current.mode = n;
+    current.current.last = last.current;
+    remember();
     setMode(n);
     view.current?.focus();
   }
@@ -108,13 +205,13 @@ function App() {
   async function output(kind: "html" | "pdf") {
     setMenu(false);
     try {
-      if (await api.export(kind, await page(doc.text, web, false))) tell("导出成功");
+      if (await api.export(doc.id, kind, await page(doc.text, web, false, doc.id))) tell("导出成功");
     } catch (err) {
       tell(String(err));
     }
   }
   useEffect(() => {
-    api.closing(() => api.close(current.current));
+    api.session(accept);
     api
       .init()
       .then((s) => accept(s))
@@ -122,14 +219,11 @@ function App() {
     media.onchange = () => setSystem(media.matches);
   }, []);
   useEffect(() => {
-    document.title = (doc.dirty ? "* " : "") + name(doc.path) + " · MDReader";
-    if (!view.current || doc !== current.current) return;
-    const t = setTimeout(() => api.draft(doc), 350);
-    return () => clearTimeout(t);
+    document.title = (doc.dirty ? "* " : "") + doc.title + " · MDReader";
   }, [doc]);
   useEffect(() => {
     if (view.current) configure(view.current, web, mode === 0);
-  }, [mode, web]);
+  }, [mode, web, doc.id]);
   useEffect(() => {
     let stale = false;
     const t = setTimeout(async () => {
@@ -150,7 +244,7 @@ function App() {
           );
         } else setOutline(headings(doc.text));
         if (mode === 2) {
-          const src = await page(doc.text, web, dark);
+          const src = await page(doc.text, web, dark, doc.id);
           if (!stale && frame.current) frame.current.srcdoc = src;
         }
       } catch (err) {
@@ -161,7 +255,7 @@ function App() {
       stale = true;
       clearTimeout(t);
     };
-  }, [doc.text, doc.path, mode, dark]);
+  }, [doc.id, doc.text, doc.path, mode, dark]);
   const keyHandler = useRef<(e: KeyboardEvent) => void>(() => {});
   function loaded() {
     const el = frame.current,
@@ -197,8 +291,13 @@ function App() {
   }
   useEffect(() => {
     function press(e: KeyboardEvent) {
+      if (busy.current) {
+        e.preventDefault();
+        return;
+      }
       const k = e.key.toLowerCase();
       if (k === "escape") {
+        setContext(null);
         setFocus(false);
         setMenu(false);
         return;
@@ -228,7 +327,11 @@ function App() {
         "2": () => change(1),
         "3": () => change(2),
         "/": () => change(mode === 1 ? last.current : 1),
-        n: () => file("new"),
+        n: () => file(e.shiftKey ? "window" : "new"),
+        t: () => file("new"),
+        w: () => file("close"),
+        tab: () => cycle(e.shiftKey ? -1 : 1),
+        q: () => file("quit"),
         o: () => file("open"),
         s: () => file(e.shiftKey ? "as" : "save"),
         f: () => (e.shiftKey ? setFocus(!focus) : find()),
@@ -259,9 +362,12 @@ function App() {
       onDropCapture={(e) => {
         e.stopPropagation();
         e.preventDefault();
-        if (e.dataTransfer.files.length) file("drop", e.dataTransfer.files[0]);
+        if (e.dataTransfer.files.length) file("drop", Array.from(e.dataTransfer.files));
       }}
-      onClick={() => setMenu(false)}
+      onClick={() => {
+        setMenu(false);
+        setContext(null);
+      }}
     >
       <header>
         <button title="切换大纲 Ctrl+Shift+L" onClick={() => setSide(!side)}>
@@ -278,7 +384,7 @@ function App() {
         </button>
         <span className="filename" title={doc.path}>
           {doc.dirty ? "● " : ""}
-          {name(doc.path)}
+          {doc.title}
         </span>
         <nav>
           {modes.map((s, i) => {
@@ -321,8 +427,71 @@ function App() {
           <Ellipsis />
         </button>
       </header>
+      <div className="tabbar">
+        <div
+          className="tabs"
+          role="tablist"
+          aria-label="打开的文档"
+          onWheel={(e) => {
+            if (e.deltaY) e.currentTarget.scrollLeft += e.deltaY;
+          }}
+        >
+          {tabs.map((t) => (
+            <div
+              key={t.id}
+              className={"tab " + (doc.id === t.id ? "selected" : "")}
+              onContextMenu={(e) => {
+                e.preventDefault();
+                setMenu(false);
+                setContext({ id: t.id, x: Math.min(e.clientX, innerWidth - 250), y: e.clientY });
+              }}
+            >
+              <button
+                ref={(el) => {
+                  if (el && t.id === doc.id) el.scrollIntoView({ block: "nearest", inline: "nearest" });
+                }}
+                role="tab"
+                aria-selected={doc.id === t.id}
+                title={t.path || t.title}
+                onClick={() => select(t.id)}
+              >
+                {isHTML(t.path) ? <CodeXml /> : <FileText />}
+                <span>
+                  {t.title}
+                  {t.path && tabs.some((other) => other.id !== t.id && other.title === t.title)
+                    ? " · " + t.path.split(/[\\/]/).at(-2)
+                    : ""}
+                </span>
+                {t.dirty && <i aria-label="未保存" />}
+              </button>
+              <button title="关闭标签 Ctrl+W" onClick={() => file("close", undefined, t.id)}>
+                <X />
+              </button>
+            </div>
+          ))}
+        </div>
+        <button title="新建标签 Ctrl+T" onClick={() => file("new")}>
+          <Plus />
+        </button>
+        <button className="detach" title="移到新窗口" onClick={() => file("move")}>
+          <ArrowUpRight />
+        </button>
+      </div>
+      {moving && <div className="moving">正在移动文档…</div>}
+      {context && (
+        <section style={{ left: context.x, top: context.y, right: "auto" }}>
+          <button onClick={() => file("move", undefined, context.id)}>
+            <AppWindow />
+            移到新窗口
+          </button>
+          <button onClick={() => file("close", undefined, context.id)}>关闭标签</button>
+        </section>
+      )}
       {menu && (
         <section>
+          <button onClick={() => file("window")}>
+            新建窗口 <small>Ctrl+Shift+N</small>
+          </button>
           <button onClick={() => file("as")}>
             另存为 <small>Ctrl+Shift+S</small>
           </button>
@@ -333,6 +502,9 @@ function App() {
           </button>
           <button onClick={() => api.fullscreen()}>
             全屏 <small>F11</small>
+          </button>
+          <button onClick={() => file("quit")}>
+            退出全部窗口 <small>Ctrl+Q</small>
           </button>
         </section>
       )}
@@ -364,8 +536,8 @@ function App() {
             </b>
             <div className="recent">
               {recent.length ? (
-                recent.map((p, i) => (
-                  <button key={p} title={p} onClick={() => file("recent", i)}>
+                recent.map((p) => (
+                  <button key={p} title={p} onClick={() => file("recent", p)}>
                     <FileText />
                     <span>{name(p)}</span>
                   </button>
@@ -389,11 +561,22 @@ function App() {
                 onPointerMove={(e) => {
                   if (e.currentTarget.hasPointerCapture(e.pointerId)) {
                     const r = e.currentTarget.parentElement!.getBoundingClientRect();
-                    setRatio(Math.min(78, Math.max(22, (100 * (e.clientX - r.left)) / r.width)));
+                    current.current.ratio = Math.min(
+                      78,
+                      Math.max(22, (100 * (e.clientX - r.left)) / r.width),
+                    );
+                    setRatio(current.current.ratio);
+                    remember();
                   }
                 }}
               />
-              <iframe title="实时预览" sandbox="allow-same-origin" ref={frame} onLoad={loaded} />
+              <iframe
+                key={doc.id}
+                title="实时预览"
+                sandbox="allow-same-origin"
+                ref={frame}
+                onLoad={loaded}
+              />
             </>
           )}
         </div>

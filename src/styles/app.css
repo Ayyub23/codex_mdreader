@@ -319,3 +319,81 @@ output,
     display: none;
   }
 }
+
+.tabbar,
+.tabs,
+.tab {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.tabbar {
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  padding: 5px 12px 0;
+  gap: 4px;
+  flex-shrink: 0;
+  user-select: none;
+}
+.tabs {
+  overflow: auto hidden;
+  scrollbar-width: thin;
+  gap: 2px;
+}
+.tab {
+  gap: 3px;
+  flex: none;
+  min-width: 138px;
+  max-width: 230px;
+  padding: 0 5px;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+}
+.tab button:first-child {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  padding: 9px 5px;
+}
+.tab button:last-child {
+  padding: 4px;
+}
+.tab .lucide {
+  width: 14px;
+  height: 14px;
+}
+.tab i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #cf8434;
+  flex: none;
+}
+.tab.selected {
+  border-color: var(--line);
+  background: var(--bg);
+  box-shadow: inset 0 2px var(--accent);
+}
+.tab.selected button:first-child {
+  color: var(--accent);
+  font-weight: 600;
+}
+.tabbar .detach {
+  margin-left: auto;
+}
+.focus .tabbar {
+  display: none;
+}
+.moving {
+  position: fixed;
+  inset: 0;
+  background: #1117;
+  color: white;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+}
+.math-source {
+  white-space: pre-wrap;
+}

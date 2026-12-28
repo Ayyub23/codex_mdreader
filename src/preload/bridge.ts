@@ -2,14 +2,20 @@ import { contextBridge, ipcRenderer as ipc, webUtils } from "electron";
 import type { Bridge } from "../shared/types";
 const api: Bridge = {
   init: () => ipc.invoke("init"),
-  file: (action, doc, arg) =>
-    ipc.invoke("file", action, doc, typeof arg === "object" ? webUtils.getPathForFile(arg) : arg),
-  draft: (doc) => ipc.send("draft", doc),
-  theme: (value) => ipc.send("theme", value),
+  file: (action, id, arg) =>
+    ipc.invoke(
+      "file",
+      action,
+      id,
+      action === "drop" && Array.isArray(arg) ? arg.map((f) => webUtils.getPathForFile(f)) : arg,
+    ),
+  edit: (...args) => ipc.send("edit", ...args),
+  position: (...args) => ipc.send("position", ...args),
+  session: (fn) => ipc.on("session", (_, s) => fn(s)),
+  ready: (id) => ipc.send("ready", id),
+  theme: (v) => ipc.send("theme", v),
   fullscreen: () => ipc.send("fullscreen"),
-  export: (kind, html) => ipc.invoke("export", kind, html),
+  export: (...args) => ipc.invoke("export", ...args),
   link: (url) => ipc.send("link", url),
-  closing: (fn) => ipc.on("closing", () => fn()),
-  close: (doc) => ipc.send("close", doc),
 };
 contextBridge.exposeInMainWorld("reader", api);
