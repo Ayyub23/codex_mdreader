@@ -3,9 +3,9 @@ id: "DOC-CHANGE"
 title: "版本变更"
 type: "changelog"
 status: "active"
-version: "0.2.0"
+version: "0.3.0"
 created: "2026-12-21"
-updated: "2026-12-28"
+updated: "2026-12-29"
 related_requirements: []
 related_modules: []
 source_paths: []
@@ -13,6 +13,12 @@ test_paths: []
 tags: ["changelog"]
 ---
 # 版本变更
+
+## 0.3.0 · 2026-12-29
+
+- 可隐藏目录树与文件名搜索，标签拖到窗口外拆分，拖回标签栏合并。
+- 扩展按需安装，支持导入宏、处理冲突、分文档设置和两种 JSON 导出。
+- 支持科研公式与基础 SVG 图形，新增 Windows 安装包及四个离线规则包。见[使用手册](docs/09-user-guide/USER_GUIDE.md)。
 
 ## 0.2.0 · 2026-12-28
 

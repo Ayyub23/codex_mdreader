@@ -94,5 +94,35 @@
     "title": "退出与会话恢复",
     "status": "done",
     "acceptance": "全部保存中途失败应中止退出；正常重启后在单窗口恢复位置。"
+  },
+  {
+    "id": "REQ-017",
+    "title": "文件目录树",
+    "status": "done",
+    "acceptance": "展开、返回上级和搜索未展开目录，打开同一文件定位已有标签。"
+  },
+  {
+    "id": "REQ-018",
+    "title": "标签拖放合并",
+    "status": "done",
+    "acceptance": "拖出后仅在目标标签栏合并，取消或失败不丢失原文。"
+  },
+  {
+    "id": "REQ-019",
+    "title": "按需安装扩展",
+    "status": "review",
+    "acceptance": "识别缺失项，离线校验安装，线上渠道发布后复测。"
+  },
+  {
+    "id": "REQ-020",
+    "title": "宏配置与冲突",
+    "status": "done",
+    "acceptance": "批量导入、冲突选择与导出配置，不改原文。"
+  },
+  {
+    "id": "REQ-021",
+    "title": "科研公式与绘图",
+    "status": "done",
+    "acceptance": "逐项检查常见语法、受限绘图和导出。"
   }
 ]

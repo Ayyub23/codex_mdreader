@@ -3,9 +3,9 @@ id: "DOC-ROAD"
 title: "开发阶段与后续任务"
 type: "roadmap"
 status: "active"
-version: "0.2.0"
+version: "0.3.0"
 created: "2026-12-21"
-updated: "2026-12-28"
+updated: "2026-12-29"
 related_requirements: []
 related_modules: []
 source_paths: []
@@ -33,6 +33,10 @@ tags: ["roadmap"]
 ## v0.2.0 已交付
 
 TASK-013 扩展公式解析与导出。TASK-014 隔离多标签状态与资源。TASK-015 处理窗口交接和重复打开。TASK-016 支持多稿恢复与退出确认。见 [复现报告](../releases/REPRODUCTION-v0.2.0.md)。
+
+## v0.3.0 本地候选
+
+TASK-017 至 TASK-021 完成目录树、标签合并、扩展分发和配置、科研语法。线上渠道待验证。见[开发日志](../devlog/2026-12/2026-12-29-001-v03.md)。
 
 ## 下一版候选
 

@@ -94,5 +94,35 @@
     "title": "退出与会话恢复",
     "status": "done",
     "requirement": "REQ-016"
+  },
+  {
+    "id": "TASK-017",
+    "title": "文件目录树",
+    "status": "done",
+    "requirement": "REQ-017"
+  },
+  {
+    "id": "TASK-018",
+    "title": "标签拖放合并",
+    "status": "done",
+    "requirement": "REQ-018"
+  },
+  {
+    "id": "TASK-019",
+    "title": "按需安装扩展",
+    "status": "review",
+    "requirement": "REQ-019"
+  },
+  {
+    "id": "TASK-020",
+    "title": "宏配置与冲突",
+    "status": "done",
+    "requirement": "REQ-020"
+  },
+  {
+    "id": "TASK-021",
+    "title": "科研公式与绘图",
+    "status": "done",
+    "requirement": "REQ-021"
   }
 ]

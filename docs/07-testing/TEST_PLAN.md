@@ -3,9 +3,9 @@ id: "DOC-TEST"
 title: "测试计划与证据解释"
 type: "testing"
 status: "active"
-version: "0.2.0"
+version: "0.3.0"
 created: "2026-12-21"
-updated: "2026-12-28"
+updated: "2026-12-29"
 related_requirements: []
 related_modules: []
 source_paths: []
@@ -13,6 +13,13 @@ test_paths: ["tests/unit/formula.test.ts","tests/integration/workspace.test.ts",
 tags: ["testing"]
 ---
 # 测试计划与证据解释
+
+## v0.3.0 新增检查
+
+- TEST-301、302 验证目录展开、搜索、上级、去重和路径限制。
+- TEST-303、304 使用 Electron 指针事件验证拆分、正文取消、Esc、合并和撤销。TEST-305 多屏混合缩放、物理鼠标和长时间压力测试仍待人工执行。
+- TEST-306、307 覆盖四个本地包与下载模拟，真实 Releases 未验证。TEST-308、309 核对解析错误、同名选择与完整 JSON。
+- TEST-310 至 313 检查代表命令、直链、坐标图、切换启用和 HTML/PDF 生成。PDF 页数、字体和分页未逐页比对。TEST-314 记录安装、卸载及独立复现，证据见[发布记录](../releases/v0.3.0.md)。
 
 ## 自动化
 

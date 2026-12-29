@@ -154,6 +154,52 @@
     "sha256": "a1747498a8ae7fddaf5a6f8106496786ed236f091f03349c6a8f43c1f4615396"
   },
   {
+    "id": "MOD-014",
+    "title": "文件导航、跨窗口合并与公式扩展",
+    "type": "module",
+    "status": "active",
+    "version": "0.3.0",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "related_requirements": [
+      "REQ-017",
+      "REQ-018",
+      "REQ-019",
+      "REQ-020",
+      "REQ-021"
+    ],
+    "related_modules": [
+      "MOD-013",
+      "MOD-001"
+    ],
+    "source_paths": [
+      "src/services/tree.ts",
+      "src/renderer/tree.tsx",
+      "src/main/index.ts",
+      "src/main/math.ts",
+      "src/preload/bridge.ts",
+      "src/shared/types.ts",
+      "src/shared/math.ts",
+      "src/renderer/app.tsx",
+      "src/renderer/manager.tsx",
+      "src/markdown/formula.ts",
+      "src/markdown/parser.ts",
+      "src/markdown/science.ts",
+      "src/markdown/drawing.ts",
+      "src/services/extensions.ts",
+      "scripts/extensions.mjs"
+    ],
+    "test_paths": [
+      "tests/integration/v03.test.ts",
+      "tests/e2e/updates.mjs"
+    ],
+    "tags": [
+      "module"
+    ],
+    "path": "docs/05-modules/navigation-math.md",
+    "sha256": "6f4cbb51445fa17a6f7c8680af3a3fd17543c7483018a364220da5008065e17b"
+  },
+  {
     "id": "MOD-011",
     "title": "文档大纲",
     "type": "module",

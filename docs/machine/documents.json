@@ -22,9 +22,9 @@
     "title": "版本变更",
     "type": "changelog",
     "status": "active",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "created": "2026-12-21",
-    "updated": "2026-12-28",
+    "updated": "2026-12-29",
     "related_requirements": [],
     "related_modules": [],
     "source_paths": [],
@@ -33,16 +33,16 @@
       "changelog"
     ],
     "path": "CHANGELOG.md",
-    "sha256": "d5841fd88c8a88c617e681614e936dad4303dfe53c7e99d16f310123bac63250"
+    "sha256": "ac7347c8440cb6ca4073e90518f08fb8d7bd0e5d60dd183f6919c3e133485304"
   },
   {
     "id": "DOC-STATUS",
     "title": "项目当前状态",
     "type": "status",
     "status": "active",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "created": "2026-12-21",
-    "updated": "2026-12-28",
+    "updated": "2026-12-29",
     "related_requirements": [],
     "related_modules": [],
     "source_paths": [],
@@ -51,16 +51,16 @@
       "status"
     ],
     "path": "PROJECT_STATUS.md",
-    "sha256": "bb840df2799da20e9949f8ffe543a2317a6c175c7b83e196491d3a4668a2fb3c"
+    "sha256": "2e493e255a8a4349f17abee3650e4e4b2a7475b2546529a1197ec5a7c7ea411e"
   },
   {
     "id": "DOC-README",
     "title": "MDReader",
     "type": "guide",
     "status": "active",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "created": "2026-12-21",
-    "updated": "2026-12-28",
+    "updated": "2026-12-29",
     "related_requirements": [],
     "related_modules": [],
     "source_paths": [],
@@ -69,16 +69,16 @@
       "guide"
     ],
     "path": "README.md",
-    "sha256": "b5550d3747b40694cd1a1fcd0f1ee3aae0d84902c769d30985187458f329f469"
+    "sha256": "e87d43b0a03b43d527e30669c13c396413849b8939a7aae2cfb5cd866e6d0531"
   },
   {
     "id": "DOC-REQ",
     "title": "需求与验收矩阵",
     "type": "requirements",
     "status": "active",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "created": "2026-12-21",
-    "updated": "2026-12-28",
+    "updated": "2026-12-29",
     "related_requirements": [],
     "related_modules": [],
     "source_paths": [],
@@ -451,10 +451,192 @@
           "tests/e2e/tabs.mjs",
           "tests/e2e/run.mjs"
         ]
+      },
+      {
+        "id": "REQ-017",
+        "title": "文件目录树",
+        "task": "TASK-017",
+        "module": "MOD-014",
+        "tests": [
+          "TEST-301",
+          "TEST-302"
+        ],
+        "log": "LOG-20261229-001",
+        "adr": "ADR-012",
+        "release": "REL-003",
+        "status": "done",
+        "acceptance": "展开、返回上级和搜索未展开目录，打开同一文件定位已有标签。",
+        "sources": [
+          "src/services/tree.ts",
+          "src/renderer/tree.tsx",
+          "src/main/index.ts",
+          "src/main/math.ts",
+          "src/preload/bridge.ts",
+          "src/shared/types.ts",
+          "src/shared/math.ts",
+          "src/renderer/app.tsx",
+          "src/renderer/manager.tsx",
+          "src/markdown/formula.ts",
+          "src/markdown/parser.ts",
+          "src/markdown/science.ts",
+          "src/markdown/drawing.ts",
+          "src/services/extensions.ts",
+          "scripts/extensions.mjs"
+        ],
+        "testPaths": [
+          "tests/integration/v03.test.ts",
+          "tests/e2e/updates.mjs"
+        ]
+      },
+      {
+        "id": "REQ-018",
+        "title": "标签拖放合并",
+        "task": "TASK-018",
+        "module": "MOD-014",
+        "tests": [
+          "TEST-303",
+          "TEST-304"
+        ],
+        "log": "LOG-20261229-001",
+        "adr": "ADR-012",
+        "release": "REL-003",
+        "status": "done",
+        "acceptance": "拖出后仅在目标标签栏合并，取消或失败不丢失原文。",
+        "sources": [
+          "src/services/tree.ts",
+          "src/renderer/tree.tsx",
+          "src/main/index.ts",
+          "src/main/math.ts",
+          "src/preload/bridge.ts",
+          "src/shared/types.ts",
+          "src/shared/math.ts",
+          "src/renderer/app.tsx",
+          "src/renderer/manager.tsx",
+          "src/markdown/formula.ts",
+          "src/markdown/parser.ts",
+          "src/markdown/science.ts",
+          "src/markdown/drawing.ts",
+          "src/services/extensions.ts",
+          "scripts/extensions.mjs"
+        ],
+        "testPaths": [
+          "tests/integration/v03.test.ts",
+          "tests/e2e/updates.mjs"
+        ]
+      },
+      {
+        "id": "REQ-019",
+        "title": "按需安装扩展",
+        "task": "TASK-019",
+        "module": "MOD-014",
+        "tests": [
+          "TEST-306",
+          "TEST-307"
+        ],
+        "log": "LOG-20261229-001",
+        "adr": "ADR-012",
+        "release": "REL-003",
+        "status": "review",
+        "acceptance": "识别缺失项，离线校验安装，线上渠道发布后复测。",
+        "sources": [
+          "src/services/tree.ts",
+          "src/renderer/tree.tsx",
+          "src/main/index.ts",
+          "src/main/math.ts",
+          "src/preload/bridge.ts",
+          "src/shared/types.ts",
+          "src/shared/math.ts",
+          "src/renderer/app.tsx",
+          "src/renderer/manager.tsx",
+          "src/markdown/formula.ts",
+          "src/markdown/parser.ts",
+          "src/markdown/science.ts",
+          "src/markdown/drawing.ts",
+          "src/services/extensions.ts",
+          "scripts/extensions.mjs"
+        ],
+        "testPaths": [
+          "tests/integration/v03.test.ts",
+          "tests/e2e/updates.mjs"
+        ]
+      },
+      {
+        "id": "REQ-020",
+        "title": "宏配置与冲突",
+        "task": "TASK-020",
+        "module": "MOD-014",
+        "tests": [
+          "TEST-308",
+          "TEST-309"
+        ],
+        "log": "LOG-20261229-001",
+        "adr": "ADR-012",
+        "release": "REL-003",
+        "status": "done",
+        "acceptance": "批量导入、冲突选择与导出配置，不改原文。",
+        "sources": [
+          "src/services/tree.ts",
+          "src/renderer/tree.tsx",
+          "src/main/index.ts",
+          "src/main/math.ts",
+          "src/preload/bridge.ts",
+          "src/shared/types.ts",
+          "src/shared/math.ts",
+          "src/renderer/app.tsx",
+          "src/renderer/manager.tsx",
+          "src/markdown/formula.ts",
+          "src/markdown/parser.ts",
+          "src/markdown/science.ts",
+          "src/markdown/drawing.ts",
+          "src/services/extensions.ts",
+          "scripts/extensions.mjs"
+        ],
+        "testPaths": [
+          "tests/integration/v03.test.ts",
+          "tests/e2e/updates.mjs"
+        ]
+      },
+      {
+        "id": "REQ-021",
+        "title": "科研公式与绘图",
+        "task": "TASK-021",
+        "module": "MOD-014",
+        "tests": [
+          "TEST-310",
+          "TEST-311",
+          "TEST-312",
+          "TEST-313"
+        ],
+        "log": "LOG-20261229-001",
+        "adr": "ADR-012",
+        "release": "REL-003",
+        "status": "done",
+        "acceptance": "逐项检查常见语法、受限绘图和导出。",
+        "sources": [
+          "src/services/tree.ts",
+          "src/renderer/tree.tsx",
+          "src/main/index.ts",
+          "src/main/math.ts",
+          "src/preload/bridge.ts",
+          "src/shared/types.ts",
+          "src/shared/math.ts",
+          "src/renderer/app.tsx",
+          "src/renderer/manager.tsx",
+          "src/markdown/formula.ts",
+          "src/markdown/parser.ts",
+          "src/markdown/science.ts",
+          "src/markdown/drawing.ts",
+          "src/services/extensions.ts",
+          "scripts/extensions.mjs"
+        ],
+        "testPaths": [
+          "tests/integration/v03.test.ts",
+          "tests/e2e/updates.mjs"
+        ]
       }
     ],
     "path": "docs/01-requirements/REQUIREMENTS.md",
-    "sha256": "1e072ab5d203977a62ea717c0fad12c6489a0e12d22af1f68168c5846415fd1c"
+    "sha256": "34a79bfb791cc04880ea95f8cc28be34d93acdad72b28f860d56aca56168797b"
   },
   {
     "id": "DOC-ARCH",
@@ -515,9 +697,9 @@
     "title": "开发阶段与后续任务",
     "type": "roadmap",
     "status": "active",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "created": "2026-12-21",
-    "updated": "2026-12-28",
+    "updated": "2026-12-29",
     "related_requirements": [],
     "related_modules": [],
     "source_paths": [],
@@ -526,7 +708,7 @@
       "roadmap"
     ],
     "path": "docs/04-development/ROADMAP.md",
-    "sha256": "3928580e947c236184d59f8777edf63285cb673eea281e302f1d20c828debbed"
+    "sha256": "6d559c32ac20ab2d5c53c3f1a38b636e38349afca4e73f547d24ffb51a51a3a3"
   },
   {
     "id": "MOD-003",
@@ -681,6 +863,52 @@
     ],
     "path": "docs/05-modules/markdown-parser.md",
     "sha256": "a1747498a8ae7fddaf5a6f8106496786ed236f091f03349c6a8f43c1f4615396"
+  },
+  {
+    "id": "MOD-014",
+    "title": "文件导航、跨窗口合并与公式扩展",
+    "type": "module",
+    "status": "active",
+    "version": "0.3.0",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "related_requirements": [
+      "REQ-017",
+      "REQ-018",
+      "REQ-019",
+      "REQ-020",
+      "REQ-021"
+    ],
+    "related_modules": [
+      "MOD-013",
+      "MOD-001"
+    ],
+    "source_paths": [
+      "src/services/tree.ts",
+      "src/renderer/tree.tsx",
+      "src/main/index.ts",
+      "src/main/math.ts",
+      "src/preload/bridge.ts",
+      "src/shared/types.ts",
+      "src/shared/math.ts",
+      "src/renderer/app.tsx",
+      "src/renderer/manager.tsx",
+      "src/markdown/formula.ts",
+      "src/markdown/parser.ts",
+      "src/markdown/science.ts",
+      "src/markdown/drawing.ts",
+      "src/services/extensions.ts",
+      "scripts/extensions.mjs"
+    ],
+    "test_paths": [
+      "tests/integration/v03.test.ts",
+      "tests/e2e/updates.mjs"
+    ],
+    "tags": [
+      "module"
+    ],
+    "path": "docs/05-modules/navigation-math.md",
+    "sha256": "6f4cbb51445fa17a6f7c8680af3a3fd17543c7483018a364220da5008065e17b"
   },
   {
     "id": "MOD-011",
@@ -892,9 +1120,9 @@
     "title": "测试计划与证据解释",
     "type": "testing",
     "status": "active",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "created": "2026-12-21",
-    "updated": "2026-12-28",
+    "updated": "2026-12-29",
     "related_requirements": [],
     "related_modules": [],
     "source_paths": [],
@@ -910,7 +1138,7 @@
       "testing"
     ],
     "path": "docs/07-testing/TEST_PLAN.md",
-    "sha256": "5af18cb4033e762f7d3a47ed8d094461ef8a9fcee5a51c61000f7a69577dc7d8"
+    "sha256": "3396806d86819ac22a1810e1df50c74a3b411f42067146f531a2229ad949cc2e"
   },
   {
     "id": "DOC-BUILD",
@@ -947,16 +1175,16 @@
       "reproduce"
     ],
     "path": "docs/08-build/REPRODUCE.md",
-    "sha256": "108a45be1d3a357dd684946e4750d5eb309f1f31277266bf13aea3d3ddada679"
+    "sha256": "775a2208b54667f973d490e3fe7bfe7bc6395e2cc7ad8871e4ce5f7c8d561f89"
   },
   {
     "id": "DOC-USER",
     "title": "MDReader 使用手册",
     "type": "guide",
     "status": "active",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "created": "2026-12-21",
-    "updated": "2026-12-28",
+    "updated": "2026-12-29",
     "related_requirements": [],
     "related_modules": [],
     "source_paths": [],
@@ -965,7 +1193,7 @@
       "guide"
     ],
     "path": "docs/09-user-guide/USER_GUIDE.md",
-    "sha256": "feeeb5ca52b05075badcbea26dd28cca404367dc5511b999ab029df5d87bd449"
+    "sha256": "ca3e7416665e2098f4a13ab0818bab040fdc18ccb958bab2c1c9d623b9f41c5e"
   },
   {
     "id": "DOC-BUG",
@@ -1207,6 +1435,32 @@
     ],
     "path": "docs/adr/ADR-011.md",
     "sha256": "69c53f8c56483995976f00196df6d098bf51a80b5313d7f6bacca70e9711d901"
+  },
+  {
+    "id": "ADR-012",
+    "title": "按标签移交并以受限规则处理科研扩展",
+    "type": "decision",
+    "status": "accepted",
+    "version": "0.3.0",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "related_requirements": [
+      "REQ-017",
+      "REQ-018",
+      "REQ-019",
+      "REQ-020",
+      "REQ-021"
+    ],
+    "related_modules": [
+      "MOD-014"
+    ],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "decision"
+    ],
+    "path": "docs/adr/ADR-012.md",
+    "sha256": "3bf47073b31c733755a066daf9a4de78dcd188d226662b34efa1ce64271599aa"
   },
   {
     "id": "LOG-20261221-001",
@@ -1458,6 +1712,32 @@
     "sha256": "38bfc664dcbde82425f24a46d9acaf5ab02516e0d85c72340c921b54a72d30e9"
   },
   {
+    "id": "LOG-20261229-001",
+    "title": "文件树、标签合并与科研公式扩展",
+    "type": "log",
+    "status": "active",
+    "version": "0.3.0",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "related_requirements": [
+      "REQ-017",
+      "REQ-018",
+      "REQ-019",
+      "REQ-020",
+      "REQ-021"
+    ],
+    "related_modules": [
+      "MOD-014"
+    ],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "log"
+    ],
+    "path": "docs/devlog/2026-12/2026-12-29-001-v03.md",
+    "sha256": "5e0a081ad6a7b2a93cca77e58373c311076cb8cd4f29396558ab7e33cf865440"
+  },
+  {
     "id": "RPT-002",
     "title": "v0.2.0 独立复现与校验",
     "type": "report",
@@ -1555,6 +1835,32 @@
     ],
     "path": "docs/releases/v0.2.0.md",
     "sha256": "eb524e3f93d948344ba00f7b881ecb0364a6fd208c0eefb12c85b84367d5c679"
+  },
+  {
+    "id": "REL-003",
+    "title": "v0.3.0 Windows x64 本地候选版",
+    "type": "release",
+    "status": "active",
+    "version": "0.3.0",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "related_requirements": [
+      "REQ-017",
+      "REQ-018",
+      "REQ-019",
+      "REQ-020",
+      "REQ-021"
+    ],
+    "related_modules": [
+      "MOD-014"
+    ],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "release"
+    ],
+    "path": "docs/releases/v0.3.0.md",
+    "sha256": "2a69be27264d343f61ca5f979342e8bad6d5980b1862f17fb7536d400c5f35bd"
   },
   {
     "id": "TPL-DEV",

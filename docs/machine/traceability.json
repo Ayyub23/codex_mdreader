@@ -363,5 +363,187 @@
       "tests/e2e/tabs.mjs",
       "tests/e2e/run.mjs"
     ]
+  },
+  {
+    "id": "REQ-017",
+    "title": "文件目录树",
+    "task": "TASK-017",
+    "module": "MOD-014",
+    "tests": [
+      "TEST-301",
+      "TEST-302"
+    ],
+    "log": "LOG-20261229-001",
+    "adr": "ADR-012",
+    "release": "REL-003",
+    "status": "done",
+    "acceptance": "展开、返回上级和搜索未展开目录，打开同一文件定位已有标签。",
+    "sources": [
+      "src/services/tree.ts",
+      "src/renderer/tree.tsx",
+      "src/main/index.ts",
+      "src/main/math.ts",
+      "src/preload/bridge.ts",
+      "src/shared/types.ts",
+      "src/shared/math.ts",
+      "src/renderer/app.tsx",
+      "src/renderer/manager.tsx",
+      "src/markdown/formula.ts",
+      "src/markdown/parser.ts",
+      "src/markdown/science.ts",
+      "src/markdown/drawing.ts",
+      "src/services/extensions.ts",
+      "scripts/extensions.mjs"
+    ],
+    "testPaths": [
+      "tests/integration/v03.test.ts",
+      "tests/e2e/updates.mjs"
+    ]
+  },
+  {
+    "id": "REQ-018",
+    "title": "标签拖放合并",
+    "task": "TASK-018",
+    "module": "MOD-014",
+    "tests": [
+      "TEST-303",
+      "TEST-304"
+    ],
+    "log": "LOG-20261229-001",
+    "adr": "ADR-012",
+    "release": "REL-003",
+    "status": "done",
+    "acceptance": "拖出后仅在目标标签栏合并，取消或失败不丢失原文。",
+    "sources": [
+      "src/services/tree.ts",
+      "src/renderer/tree.tsx",
+      "src/main/index.ts",
+      "src/main/math.ts",
+      "src/preload/bridge.ts",
+      "src/shared/types.ts",
+      "src/shared/math.ts",
+      "src/renderer/app.tsx",
+      "src/renderer/manager.tsx",
+      "src/markdown/formula.ts",
+      "src/markdown/parser.ts",
+      "src/markdown/science.ts",
+      "src/markdown/drawing.ts",
+      "src/services/extensions.ts",
+      "scripts/extensions.mjs"
+    ],
+    "testPaths": [
+      "tests/integration/v03.test.ts",
+      "tests/e2e/updates.mjs"
+    ]
+  },
+  {
+    "id": "REQ-019",
+    "title": "按需安装扩展",
+    "task": "TASK-019",
+    "module": "MOD-014",
+    "tests": [
+      "TEST-306",
+      "TEST-307"
+    ],
+    "log": "LOG-20261229-001",
+    "adr": "ADR-012",
+    "release": "REL-003",
+    "status": "review",
+    "acceptance": "识别缺失项，离线校验安装，线上渠道发布后复测。",
+    "sources": [
+      "src/services/tree.ts",
+      "src/renderer/tree.tsx",
+      "src/main/index.ts",
+      "src/main/math.ts",
+      "src/preload/bridge.ts",
+      "src/shared/types.ts",
+      "src/shared/math.ts",
+      "src/renderer/app.tsx",
+      "src/renderer/manager.tsx",
+      "src/markdown/formula.ts",
+      "src/markdown/parser.ts",
+      "src/markdown/science.ts",
+      "src/markdown/drawing.ts",
+      "src/services/extensions.ts",
+      "scripts/extensions.mjs"
+    ],
+    "testPaths": [
+      "tests/integration/v03.test.ts",
+      "tests/e2e/updates.mjs"
+    ]
+  },
+  {
+    "id": "REQ-020",
+    "title": "宏配置与冲突",
+    "task": "TASK-020",
+    "module": "MOD-014",
+    "tests": [
+      "TEST-308",
+      "TEST-309"
+    ],
+    "log": "LOG-20261229-001",
+    "adr": "ADR-012",
+    "release": "REL-003",
+    "status": "done",
+    "acceptance": "批量导入、冲突选择与导出配置，不改原文。",
+    "sources": [
+      "src/services/tree.ts",
+      "src/renderer/tree.tsx",
+      "src/main/index.ts",
+      "src/main/math.ts",
+      "src/preload/bridge.ts",
+      "src/shared/types.ts",
+      "src/shared/math.ts",
+      "src/renderer/app.tsx",
+      "src/renderer/manager.tsx",
+      "src/markdown/formula.ts",
+      "src/markdown/parser.ts",
+      "src/markdown/science.ts",
+      "src/markdown/drawing.ts",
+      "src/services/extensions.ts",
+      "scripts/extensions.mjs"
+    ],
+    "testPaths": [
+      "tests/integration/v03.test.ts",
+      "tests/e2e/updates.mjs"
+    ]
+  },
+  {
+    "id": "REQ-021",
+    "title": "科研公式与绘图",
+    "task": "TASK-021",
+    "module": "MOD-014",
+    "tests": [
+      "TEST-310",
+      "TEST-311",
+      "TEST-312",
+      "TEST-313"
+    ],
+    "log": "LOG-20261229-001",
+    "adr": "ADR-012",
+    "release": "REL-003",
+    "status": "done",
+    "acceptance": "逐项检查常见语法、受限绘图和导出。",
+    "sources": [
+      "src/services/tree.ts",
+      "src/renderer/tree.tsx",
+      "src/main/index.ts",
+      "src/main/math.ts",
+      "src/preload/bridge.ts",
+      "src/shared/types.ts",
+      "src/shared/math.ts",
+      "src/renderer/app.tsx",
+      "src/renderer/manager.tsx",
+      "src/markdown/formula.ts",
+      "src/markdown/parser.ts",
+      "src/markdown/science.ts",
+      "src/markdown/drawing.ts",
+      "src/services/extensions.ts",
+      "scripts/extensions.mjs"
+    ],
+    "testPaths": [
+      "tests/integration/v03.test.ts",
+      "tests/e2e/updates.mjs"
+    ]
   }
 ]

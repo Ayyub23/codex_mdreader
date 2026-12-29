@@ -1,19 +1,20 @@
 {
   "schemaVersion": "1.0",
   "name": "mdreader",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "commands": {
     "doctor": "node scripts/doctor.mjs",
     "dev": "pnpm build && electron .",
     "lint": "biome lint src scripts tests",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run tests/unit tests/integration --reporter=default --reporter=json --outputFile.json=reports/unit.json",
-    "test:e2e": "node tests/e2e/run.mjs",
+    "extensions": "node scripts/extensions.mjs",
+    "test": "node scripts/extensions.mjs && vitest run tests/unit tests/integration --reporter=default --reporter=json --outputFile.json=reports/unit.json",
+    "test:e2e": "node scripts/extensions.mjs && node tests/e2e/run.mjs",
     "evidence": "node scripts/evidence.mjs",
     "docs:generate": "node scripts/docs.mjs write",
     "docs:check": "node scripts/docs.mjs",
     "build": "vite build && esbuild src/main/index.ts src/preload/bridge.ts --bundle --platform=node --external:electron --outdir=dist --out-extension:.js=.cjs",
-    "package:win": "pnpm build && node -p \"require('electron')\" && electron-builder --win --x64",
+    "package:win": "pnpm extensions && pnpm build && node -p \"require('electron')\" && electron-builder --win --x64",
     "verify": "pnpm run doctor && pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm test:e2e && pnpm docs:check",
     "reproduce": "node scripts/reproduce.mjs"
   }

@@ -3,9 +3,9 @@ id: "DOC-STATUS"
 title: "项目当前状态"
 type: "status"
 status: "active"
-version: "0.2.0"
+version: "0.3.0"
 created: "2026-12-21"
-updated: "2026-12-28"
+updated: "2026-12-29"
 related_requirements: []
 related_modules: []
 source_paths: []
@@ -13,6 +13,10 @@ test_paths: []
 tags: ["status"]
 ---
 # 项目当前状态
+
+2026-12-29 · v0.3.0 本地候选版。已加入文件树、跨窗合并和 11 组常用科研语法，范围与验证见[版本说明](docs/releases/v0.3.0.md)。未上传 GitHub，当前请用离线扩展。下一步核对发布源及混合缩放多屏。
+
+## v0.2.0 历史记录
 
 2026-12-28 · v0.2.0 · Windows x64 免安装包已生成并通过独立克隆复现。
 
