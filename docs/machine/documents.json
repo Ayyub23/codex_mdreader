@@ -22,7 +22,7 @@
     "title": "版本变更",
     "type": "changelog",
     "status": "active",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "created": "2026-12-21",
     "updated": "2026-12-29",
     "related_requirements": [],
@@ -33,14 +33,14 @@
       "changelog"
     ],
     "path": "CHANGELOG.md",
-    "sha256": "05fc577b2318f5078dfd01221920e2979675e93e417d18a706ca1fbc7bb6b06a"
+    "sha256": "393e94255fc21be44d3ed9ed98470d67fc98dbbcac2f36bdc9dd97df0739ab8f"
   },
   {
     "id": "DOC-STATUS",
     "title": "项目当前状态",
     "type": "status",
     "status": "active",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "created": "2026-12-21",
     "updated": "2026-12-29",
     "related_requirements": [],
@@ -51,7 +51,7 @@
       "status"
     ],
     "path": "PROJECT_STATUS.md",
-    "sha256": "0b3ded1319d5315448d987efbe29e10b47abc20b630e725898536410ed66c69d"
+    "sha256": "076301a589f868e8971d91a96cd3e9717c5b11448c3660914068ed11ed0fb86e"
   },
   {
     "id": "DOC-README",
@@ -1294,7 +1294,7 @@
       "reproduce"
     ],
     "path": "docs/08-build/REPRODUCE.md",
-    "sha256": "775a2208b54667f973d490e3fe7bfe7bc6395e2cc7ad8871e4ce5f7c8d561f89"
+    "sha256": "2522d6736a420f8de96520052436f70f47271f6b8457898c06ece555bebb3de3"
   },
   {
     "id": "DOC-USER",
@@ -1951,10 +1951,10 @@
   },
   {
     "id": "REL-004",
-    "title": "未发布的阅读设置更新",
+    "title": "v0.4.0 Windows x64 阅读设置更新",
     "type": "release",
     "status": "active",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "created": "2026-12-29",
     "updated": "2026-12-29",
     "related_requirements": [
@@ -1971,7 +1971,7 @@
       "release"
     ],
     "path": "docs/releases/reading-settings.md",
-    "sha256": "60eae06d5936b1b667aaf70e97c6be584d0e1d9d0fe4dbd56216e502a62f4219"
+    "sha256": "1a9b96d6d3d30613bde537ea48185ca882ae9b86956a79043d230dbb9b746021"
   },
   {
     "id": "REL-001",

@@ -75,7 +75,7 @@ tags: ["index"]
 - [LOG-20261229-002 · 缩放、护眼主题和主题交换](devlog/2026-12/2026-12-29-002-reading.md)
 - [RPT-002 · v0.2.0 独立复现与校验](releases/REPRODUCTION-v0.2.0.md)
 - [RPT-001 · v0.1.0 独立复现报告](releases/REPRODUCTION.md)
-- [REL-004 · 未发布的阅读设置更新](releases/reading-settings.md)
+- [REL-004 · v0.4.0 Windows x64 阅读设置更新](releases/reading-settings.md)
 - [REL-001 · v0.1.0 Windows x64](releases/v0.1.0.md)
 - [REL-002 · v0.2.0 Windows x64](releases/v0.2.0.md)
 - [REL-003 · v0.3.0 Windows x64 本地候选版](releases/v0.3.0.md)

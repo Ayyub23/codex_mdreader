@@ -45,11 +45,11 @@ try {
   run("pnpm.cmd run verify");
   report.environment = JSON.parse(fs.readFileSync(path.join(dir, "reports/environment.json")));
   run("pnpm.cmd exec electron-builder --win --x64");
-  const zip = path.join(dir, "release/v0.3.0", name);
+  const zip = path.join(dir, "release/v0.4.0", name);
   report.sha256 = hash(zip);
-  if (fs.existsSync("release/v0.3.0/" + name))
-    report.identical = report.sha256 === hash("release/v0.3.0/" + name);
-  run("tar.exe -xf release/v0.3.0/" + name + " -C release");
+  if (fs.existsSync("release/v0.4.0/" + name))
+    report.identical = report.sha256 === hash("release/v0.4.0/" + name);
+  run("tar.exe -xf release/v0.4.0/" + name + " -C release");
   run('node tests/e2e/run.mjs "' + path.join(dir, "release", "MDReader.exe") + '"');
   report.success = true;
   console.log("TEST-008 PASS", report.sha256);

@@ -53,7 +53,7 @@ const packs = [
   },
 ];
 const catalog = {};
-const dir = "release/v0.3.0/extensions/";
+const dir = "release/v0.4.0/extensions/";
 fs.mkdirSync(dir, { recursive: true });
 for (const pack of packs) {
   const bytes = JSON.stringify({ ...pack, version: "0.3.0" }) + "\n";

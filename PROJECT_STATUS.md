@@ -3,7 +3,7 @@ id: "DOC-STATUS"
 title: "项目当前状态"
 type: "status"
 status: "active"
-version: "0.3.0"
+version: "0.4.0"
 created: "2026-12-21"
 updated: "2026-12-29"
 related_requirements: []
@@ -14,7 +14,7 @@ tags: ["status"]
 ---
 # 项目当前状态
 
-2026-12-29 · 当前开发版新增文档缩放、护眼主题和主题管理。基于 0.3.0，尚未发布。被测提交 098bdb0，19 项单元及集成与 29 项窗口测试通过。见[开发日志](docs/devlog/2026-12/2026-12-29-002-reading.md)。
+2026-12-29 · v0.4.0 新增文档缩放、护眼主题和主题管理。见[本地发行说明](docs/releases/reading-settings.md)。被测提交 098bdb0，19 项单元及集成与 29 项窗口测试通过。见[开发日志](docs/devlog/2026-12/2026-12-29-002-reading.md)。
 
 ## v0.3.0 历史记录
 

@@ -102,7 +102,7 @@ export async function updates(exe, pass) {
       }, files);
     await choose(
       ["mhchem", "physics", "siunitx", "drawing"].map((x) =>
-        path.resolve("release/v0.3.0/extensions/" + x + ".mdrpkg"),
+        path.resolve("release/v0.4.0/extensions/" + x + ".mdrpkg"),
       ),
     );
     await p.getByText("管理扩展").click();

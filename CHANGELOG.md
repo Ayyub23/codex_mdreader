@@ -3,7 +3,7 @@ id: "DOC-CHANGE"
 title: "版本变更"
 type: "changelog"
 status: "active"
-version: "0.3.0"
+version: "0.4.0"
 created: "2026-12-21"
 updated: "2026-12-29"
 related_requirements: []
@@ -14,7 +14,7 @@ tags: ["changelog"]
 ---
 # 版本变更
 
-## 未发布 · 2026-12-29
+## 0.4.0 · 2026-12-29
 
 - 文档支持 50% 至 300% 的临时缩放，新增 Ctrl 滚轮和底栏加减按钮。
 - 新增纸黄色、绿豆沙色和可实时预览的分区调色工具栏。自定义主题可跨窗口同步并通过 JSON 交换。

@@ -27,7 +27,7 @@ git status --short
 pnpm.cmd install --frozen-lockfile
 pnpm.cmd run verify
 pnpm.cmd run package:win
-Get-FileHash -Algorithm SHA256 .\release\v0.3.0\MDReader-Windows-x64.zip
+Get-FileHash -Algorithm SHA256 .\release\v0.4.0\MDReader-Windows-x64.zip
 ~~~
 
 简化流程可在根目录运行 .\scripts\bootstrap.ps1。它顺序执行冻结安装、验证、打包，每步检查退出码。pnpm 在 PowerShell 中若遇到脚本策略限制，直接用 pnpm.cmd。
@@ -60,4 +60,4 @@ Get-FileHash -Algorithm SHA256 .\release\v0.3.0\MDReader-Windows-x64.zip
 
 ## 发布及回退
 
-发布包位于 release/v0.3.0，复现步骤解压到独立副本的 release 目录。二进制不纳入 Git，发布前用 Get-FileHash 写出单独校验文件。使用 git bundle create release/MDReader.bundle --all 保存历史。回退在新目录检出旧提交并重建，保留原项目和未保存草稿。
+发布包位于 release/v0.4.0，复现步骤解压到独立副本的 release 目录。二进制不纳入 Git，发布前用 Get-FileHash 写出单独校验文件。使用 git bundle create release/MDReader.bundle --all 保存历史。回退在新目录检出旧提交并重建，保留原项目和未保存草稿。

@@ -7,7 +7,7 @@ import { available, verifyPack, download } from "../../src/services/extensions";
 import { parseSource, initial, effective } from "../../src/shared/math";
 import { applyMath } from "../../src/markdown/science";
 import { md, detect } from "../../src/markdown/parser";
-const bytes = (id: string) => readFileSync("release/v0.3.0/extensions/" + id + ".mdrpkg");
+const bytes = (id: string) => readFileSync("release/v0.4.0/extensions/" + id + ".mdrpkg");
 function configured() {
   const s = initial();
   for (const id of available) s.installed[id] = verifyPack(bytes(id));
