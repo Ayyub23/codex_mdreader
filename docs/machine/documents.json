@@ -22,9 +22,9 @@
     "title": "版本变更",
     "type": "changelog",
     "status": "active",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "created": "2026-12-21",
-    "updated": "2026-12-21",
+    "updated": "2026-12-28",
     "related_requirements": [],
     "related_modules": [],
     "source_paths": [],
@@ -33,16 +33,16 @@
       "changelog"
     ],
     "path": "CHANGELOG.md",
-    "sha256": "9122a73c83d72433952f8cf08711e3a48f54710208a61a1b168fa4b468f462a8"
+    "sha256": "d5841fd88c8a88c617e681614e936dad4303dfe53c7e99d16f310123bac63250"
   },
   {
     "id": "DOC-STATUS",
     "title": "项目当前状态",
     "type": "status",
     "status": "active",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "created": "2026-12-21",
-    "updated": "2026-12-21",
+    "updated": "2026-12-28",
     "related_requirements": [],
     "related_modules": [],
     "source_paths": [],
@@ -51,16 +51,16 @@
       "status"
     ],
     "path": "PROJECT_STATUS.md",
-    "sha256": "46dd0a1a1a9b1f4625c4cf1a33a20369c4556773d6b62b54beb05f756706696c"
+    "sha256": "bb840df2799da20e9949f8ffe543a2317a6c175c7b83e196491d3a4668a2fb3c"
   },
   {
     "id": "DOC-README",
     "title": "MDReader",
     "type": "guide",
     "status": "active",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "created": "2026-12-21",
-    "updated": "2026-12-21",
+    "updated": "2026-12-28",
     "related_requirements": [],
     "related_modules": [],
     "source_paths": [],
@@ -69,16 +69,16 @@
       "guide"
     ],
     "path": "README.md",
-    "sha256": "7cb02f0b35777dc6a2b56644133b71ea02a828c8cc02d8d712123a9290eb7fe9"
+    "sha256": "b5550d3747b40694cd1a1fcd0f1ee3aae0d84902c769d30985187458f329f469"
   },
   {
     "id": "DOC-REQ",
     "title": "需求与验收矩阵",
     "type": "requirements",
     "status": "active",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "created": "2026-12-21",
-    "updated": "2026-12-21",
+    "updated": "2026-12-28",
     "related_requirements": [],
     "related_modules": [],
     "source_paths": [],
@@ -104,9 +104,12 @@
         "status": "done",
         "acceptance": "打开欢迎.md，分栏下核对表格、公式、脚注、复选框。",
         "sources": [
+          "src/markdown/formula.ts",
           "src/markdown/parser.ts"
         ],
         "testPaths": [
+          "tests/unit/formula.test.ts",
+          "tests/e2e/tabs.mjs",
           "tests/e2e/run.mjs",
           "tests/unit/parser.test.ts"
         ]
@@ -212,9 +215,12 @@
         "status": "done",
         "acceptance": "临时配置中编辑，退出进程后重开，选择恢复并核对未保存标记。",
         "sources": [
+          "src/services/workspace.ts",
           "src/main/index.ts"
         ],
         "testPaths": [
+          "tests/integration/workspace.test.ts",
+          "tests/e2e/tabs.mjs",
           "tests/e2e/run.mjs"
         ]
       },
@@ -342,19 +348,122 @@
         "testPaths": [
           "tests/e2e/run.mjs"
         ]
+      },
+      {
+        "id": "REQ-013",
+        "title": "多行 LaTeX 与公式导出",
+        "task": "TASK-013",
+        "module": "MOD-001",
+        "tests": [
+          "TEST-201",
+          "TEST-202",
+          "TEST-203",
+          "TEST-206"
+        ],
+        "log": "LOG-20261228-001",
+        "adr": "ADR-009",
+        "release": "REL-002",
+        "status": "done",
+        "acceptance": "打开公式.md，核对跨行分式、矩阵、转义边界及导出。",
+        "sources": [
+          "src/markdown/formula.ts",
+          "src/markdown/parser.ts"
+        ],
+        "testPaths": [
+          "tests/unit/formula.test.ts",
+          "tests/e2e/tabs.mjs",
+          "tests/e2e/run.mjs",
+          "tests/unit/parser.test.ts"
+        ]
+      },
+      {
+        "id": "REQ-014",
+        "title": "多标签与资源隔离",
+        "task": "TASK-014",
+        "module": "MOD-013",
+        "tests": [
+          "TEST-205",
+          "TEST-207"
+        ],
+        "log": "LOG-20261228-002",
+        "adr": "ADR-010",
+        "release": "REL-002",
+        "status": "done",
+        "acceptance": "打开同名笔记，切换时两张图应来自各自目录。",
+        "sources": [
+          "src/services/workspace.ts",
+          "src/renderer/app.tsx",
+          "src/main/index.ts",
+          "src/editor/create.ts"
+        ],
+        "testPaths": [
+          "tests/integration/workspace.test.ts",
+          "tests/e2e/tabs.mjs"
+        ]
+      },
+      {
+        "id": "REQ-015",
+        "title": "窗口拆分与重复打开",
+        "task": "TASK-015",
+        "module": "MOD-013",
+        "tests": [
+          "TEST-208",
+          "TEST-211"
+        ],
+        "log": "LOG-20261228-002",
+        "adr": "ADR-010",
+        "release": "REL-002",
+        "status": "done",
+        "acceptance": "拆分后撤销，再次打开定位旧窗口。模拟目标失败应保留原文。",
+        "sources": [
+          "src/services/workspace.ts",
+          "src/renderer/app.tsx",
+          "src/main/index.ts",
+          "src/editor/create.ts"
+        ],
+        "testPaths": [
+          "tests/integration/workspace.test.ts",
+          "tests/e2e/tabs.mjs"
+        ]
+      },
+      {
+        "id": "REQ-016",
+        "title": "退出与会话恢复",
+        "task": "TASK-016",
+        "module": "MOD-006",
+        "tests": [
+          "TEST-204",
+          "TEST-209",
+          "TEST-210",
+          "TEST-212"
+        ],
+        "log": "LOG-20261228-002",
+        "adr": "ADR-011",
+        "release": "REL-002",
+        "status": "done",
+        "acceptance": "全部保存中途失败应中止退出；正常重启后在单窗口恢复位置。",
+        "sources": [
+          "src/services/workspace.ts",
+          "src/main/index.ts"
+        ],
+        "testPaths": [
+          "tests/integration/workspace.test.ts",
+          "tests/e2e/tabs.mjs",
+          "tests/e2e/run.mjs"
+        ]
       }
     ],
     "path": "docs/01-requirements/REQUIREMENTS.md",
-    "sha256": "1660d3d7db89d8fb0ac6880ec29159f4cce9b0b395c26496e2c95d4b156e79dd"
+    "sha256": "1e072ab5d203977a62ea717c0fad12c6489a0e12d22af1f68168c5846415fd1c"
   },
   {
     "id": "DOC-ARCH",
     "title": "架构与数据流",
     "type": "architecture",
     "status": "active",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "created": "2026-12-21",
-    "updated": "2026-12-21",
+    "updated": "2026-12-28",
     "related_requirements": [],
     "related_modules": [],
     "source_paths": [],
@@ -363,7 +472,7 @@
       "architecture"
     ],
     "path": "docs/02-architecture/ARCHITECTURE.md",
-    "sha256": "6704f19bc23c501d912437e8524dd26076aff87734382891a29393791c4cf3d2"
+    "sha256": "9d7aad05fb13091f0512f9e0f388b50cdcd5ed067d6d2f1db3206d8a1058f9a7"
   },
   {
     "id": "DOC-ENV",
@@ -406,9 +515,9 @@
     "title": "开发阶段与后续任务",
     "type": "roadmap",
     "status": "active",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "created": "2026-12-21",
-    "updated": "2026-12-21",
+    "updated": "2026-12-28",
     "related_requirements": [],
     "related_modules": [],
     "source_paths": [],
@@ -417,16 +526,16 @@
       "roadmap"
     ],
     "path": "docs/04-development/ROADMAP.md",
-    "sha256": "8cd1914424138a9c3f918a447fd344b09c93e1ea5f70d5e17842d3120fccdcd8"
+    "sha256": "3928580e947c236184d59f8777edf63285cb673eea281e302f1d20c828debbed"
   },
   {
     "id": "MOD-003",
     "title": "模式与原文",
     "type": "module",
     "status": "active",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "created": "2026-12-21",
-    "updated": "2026-12-21",
+    "updated": "2026-12-28",
     "related_requirements": [
       "REQ-003"
     ],
@@ -441,7 +550,7 @@
       "module"
     ],
     "path": "docs/05-modules/editor.md",
-    "sha256": "0e2e61b972832acefe1bcfe7b73f64ebba3fa303326c19ca0774721be483cd0e"
+    "sha256": "5bf2503ecc538c44a06a06acfd67194658d49670a79591df9bb180c44f416577"
   },
   {
     "id": "MOD-012",
@@ -472,9 +581,9 @@
     "title": "本地文件",
     "type": "module",
     "status": "active",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "created": "2026-12-21",
-    "updated": "2026-12-21",
+    "updated": "2026-12-28",
     "related_requirements": [
       "REQ-006"
     ],
@@ -490,7 +599,7 @@
       "module"
     ],
     "path": "docs/05-modules/file-manager.md",
-    "sha256": "e2254545fb9653cb986ac5a9b6bf151703bf9fc901d75d98ea1362fc20e5f61c"
+    "sha256": "03760628f2ac3c8f867f81be52259db1477487f63d63a0351fda03365e44feb5"
   },
   {
     "id": "MOD-004",
@@ -549,17 +658,21 @@
     "title": "Markdown 阅读",
     "type": "module",
     "status": "active",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "created": "2026-12-21",
-    "updated": "2026-12-21",
+    "updated": "2026-12-28",
     "related_requirements": [
-      "REQ-001"
+      "REQ-001",
+      "REQ-013"
     ],
     "related_modules": [],
     "source_paths": [
+      "src/markdown/formula.ts",
       "src/markdown/parser.ts"
     ],
     "test_paths": [
+      "tests/unit/formula.test.ts",
+      "tests/e2e/tabs.mjs",
       "tests/e2e/run.mjs",
       "tests/unit/parser.test.ts"
     ],
@@ -567,7 +680,7 @@
       "module"
     ],
     "path": "docs/05-modules/markdown-parser.md",
-    "sha256": "4df9aa446500a399bc80e55ce413b48310aefc4d12309b485af6f7dd3721fa49"
+    "sha256": "a1747498a8ae7fddaf5a6f8106496786ed236f091f03349c6a8f43c1f4615396"
   },
   {
     "id": "MOD-011",
@@ -599,24 +712,28 @@
     "title": "异常恢复",
     "type": "module",
     "status": "active",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "created": "2026-12-21",
-    "updated": "2026-12-21",
+    "updated": "2026-12-28",
     "related_requirements": [
-      "REQ-007"
+      "REQ-007",
+      "REQ-016"
     ],
     "related_modules": [],
     "source_paths": [
+      "src/services/workspace.ts",
       "src/main/index.ts"
     ],
     "test_paths": [
+      "tests/integration/workspace.test.ts",
+      "tests/e2e/tabs.mjs",
       "tests/e2e/run.mjs"
     ],
     "tags": [
       "module"
     ],
     "path": "docs/05-modules/recovery.md",
-    "sha256": "4d3b8def93d96dbab9c596a4552e765f33140bee1a2ffe70b8d442a2e9f9f401"
+    "sha256": "5e6f38500f2ec90afb0630a282220878d4fb21c9b8412dff1dc43f22b98db4d9"
   },
   {
     "id": "MOD-007",
@@ -647,9 +764,9 @@
     "title": "快捷键与搜索",
     "type": "module",
     "status": "active",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "created": "2026-12-21",
-    "updated": "2026-12-21",
+    "updated": "2026-12-28",
     "related_requirements": [
       "REQ-009"
     ],
@@ -664,7 +781,7 @@
       "module"
     ],
     "path": "docs/05-modules/shortcuts.md",
-    "sha256": "74580b0d175bdb12757ec8cbad9baffcae6a6eab03790ad36e226ad3bf3d457b"
+    "sha256": "555e1ed431a67d291ff74b51eac8ea1074b5bc5ecfba8f118b93cc7727f22fd1"
   },
   {
     "id": "MOD-008",
@@ -715,39 +832,76 @@
     "sha256": "437f41733307780fc8f4203ce2c6012131520e012654d167a667896b156f2086"
   },
   {
+    "id": "MOD-013",
+    "title": "窗口、标签与文档归属",
+    "type": "module",
+    "status": "active",
+    "version": "0.2.0",
+    "created": "2026-12-28",
+    "updated": "2026-12-28",
+    "related_requirements": [
+      "REQ-014",
+      "REQ-015"
+    ],
+    "related_modules": [
+      "MOD-003",
+      "MOD-005",
+      "MOD-006"
+    ],
+    "source_paths": [
+      "src/services/workspace.ts",
+      "src/renderer/app.tsx",
+      "src/main/index.ts",
+      "src/editor/create.ts"
+    ],
+    "test_paths": [
+      "tests/integration/workspace.test.ts",
+      "tests/e2e/tabs.mjs"
+    ],
+    "tags": [
+      "module"
+    ],
+    "path": "docs/05-modules/workspace.md",
+    "sha256": "a961a600ae618dc46177570e128a58c2400282aead5d3c2e06815e028be7579e"
+  },
+  {
     "id": "DOC-API",
-    "title": "进程通信与数据契约",
+    "title": "窗口通信与数据契约",
     "type": "api",
     "status": "active",
-    "version": "0.1.0",
-    "created": "2026-12-21",
-    "updated": "2026-12-21",
+    "version": "0.2.0",
+    "created": "2026-12-28",
+    "updated": "2026-12-28",
     "related_requirements": [],
     "related_modules": [],
     "source_paths": [
       "src/shared/types.ts",
+      "src/main/index.ts",
       "src/preload/bridge.ts",
-      "src/main/index.ts"
+      "src/services/workspace.ts"
     ],
     "test_paths": [],
     "tags": [
       "api"
     ],
     "path": "docs/06-api/BRIDGE.md",
-    "sha256": "9bef2379ab1cf596f5628b73bbe038d0c6be6bf1bdf7a0c4ce88d35ecf8f9930"
+    "sha256": "4c037af02c69091ec5b81b4900ac574373c8f46415b1ef9cdc3e9288a52084b9"
   },
   {
     "id": "DOC-TEST",
     "title": "测试计划与证据解释",
     "type": "testing",
     "status": "active",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "created": "2026-12-21",
-    "updated": "2026-12-21",
+    "updated": "2026-12-28",
     "related_requirements": [],
     "related_modules": [],
     "source_paths": [],
     "test_paths": [
+      "tests/unit/formula.test.ts",
+      "tests/integration/workspace.test.ts",
+      "tests/e2e/tabs.mjs",
       "tests/e2e/run.mjs",
       "tests/unit/parser.test.ts",
       "tests/integration/files.test.ts"
@@ -756,7 +910,7 @@
       "testing"
     ],
     "path": "docs/07-testing/TEST_PLAN.md",
-    "sha256": "7a5e788d93d814422aae651a8f267127c91350cbe8aebbcf22030e1e67f66f4f"
+    "sha256": "5af18cb4033e762f7d3a47ed8d094461ef8a9fcee5a51c61000f7a69577dc7d8"
   },
   {
     "id": "DOC-BUILD",
@@ -800,9 +954,9 @@
     "title": "MDReader 使用手册",
     "type": "guide",
     "status": "active",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "created": "2026-12-21",
-    "updated": "2026-12-21",
+    "updated": "2026-12-28",
     "related_requirements": [],
     "related_modules": [],
     "source_paths": [],
@@ -811,16 +965,16 @@
       "guide"
     ],
     "path": "docs/09-user-guide/USER_GUIDE.md",
-    "sha256": "be0f55349674c8a8727464dcd5a10e92b696e4c3102f7ce8432bff93450d9072"
+    "sha256": "feeeb5ca52b05075badcbea26dd28cca404367dc5511b999ab029df5d87bd449"
   },
   {
     "id": "DOC-BUG",
     "title": "已知问题与排查",
     "type": "issues",
     "status": "active",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "created": "2026-12-21",
-    "updated": "2026-12-21",
+    "updated": "2026-12-28",
     "related_requirements": [],
     "related_modules": [],
     "source_paths": [],
@@ -829,7 +983,7 @@
       "issues"
     ],
     "path": "docs/10-troubleshooting/KNOWN_ISSUES.md",
-    "sha256": "fd948876e56ffba7a47fef4bc3ac81e01ed649980d0f7a111bb3e6019181a4e6"
+    "sha256": "62c6e8382791efe84182cd23c72f27b811cb90ad058880717dd97279e47f7d5e"
   },
   {
     "id": "ADR-001",
@@ -992,6 +1146,67 @@
     ],
     "path": "docs/adr/ADR-008.md",
     "sha256": "abcb0657b6d3bb33013d59ad552e57616f285a674de8fbbbad3f23ae5d8608b6"
+  },
+  {
+    "id": "ADR-009",
+    "title": "公式分隔符与原文保护",
+    "type": "decision",
+    "status": "accepted",
+    "version": "0.2.0",
+    "created": "2026-12-28",
+    "updated": "2026-12-28",
+    "related_requirements": [
+      "REQ-013"
+    ],
+    "related_modules": [],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "decision"
+    ],
+    "path": "docs/adr/ADR-009.md",
+    "sha256": "ed3e1ecf8853128c740ac5f65fd5dc326f2bbb8b0a5183565425e5dd6d48bfaf"
+  },
+  {
+    "id": "ADR-010",
+    "title": "多窗口单一编辑归属",
+    "type": "decision",
+    "status": "accepted",
+    "version": "0.2.0",
+    "created": "2026-12-28",
+    "updated": "2026-12-28",
+    "related_requirements": [
+      "REQ-014",
+      "REQ-015"
+    ],
+    "related_modules": [],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "decision"
+    ],
+    "path": "docs/adr/ADR-010.md",
+    "sha256": "940594a54c459031716a4dbc8883bf9f3f9bded52a3f1088b993444e1d1156a8"
+  },
+  {
+    "id": "ADR-011",
+    "title": "区分正常重启与异常恢复",
+    "type": "decision",
+    "status": "accepted",
+    "version": "0.2.0",
+    "created": "2026-12-28",
+    "updated": "2026-12-28",
+    "related_requirements": [
+      "REQ-016"
+    ],
+    "related_modules": [],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "decision"
+    ],
+    "path": "docs/adr/ADR-011.md",
+    "sha256": "69c53f8c56483995976f00196df6d098bf51a80b5313d7f6bacca70e9711d901"
   },
   {
     "id": "LOG-20261221-001",
@@ -1196,6 +1411,75 @@
     "sha256": "43b8781f619e8c901f3d653d6f5b93c3e4856f3e597558822bc4e0c36250994f"
   },
   {
+    "id": "LOG-20261228-001",
+    "title": "公式解析与导出",
+    "type": "log",
+    "status": "active",
+    "version": "0.2.0",
+    "created": "2026-12-28",
+    "updated": "2026-12-28",
+    "related_requirements": [
+      "REQ-013"
+    ],
+    "related_modules": [
+      "MOD-001"
+    ],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "log"
+    ],
+    "path": "docs/devlog/2026-12/2026-12-28-001-formulas.md",
+    "sha256": "864e5bd73dc5fa43bce13bf0c4929f226961f6486a8a0aeb19c326a9927cdc5b"
+  },
+  {
+    "id": "LOG-20261228-002",
+    "title": "多文档、移动窗口和退出保护",
+    "type": "log",
+    "status": "active",
+    "version": "0.2.0",
+    "created": "2026-12-28",
+    "updated": "2026-12-28",
+    "related_requirements": [
+      "REQ-014",
+      "REQ-015",
+      "REQ-016"
+    ],
+    "related_modules": [
+      "MOD-013",
+      "MOD-006"
+    ],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "log"
+    ],
+    "path": "docs/devlog/2026-12/2026-12-28-002-tabs.md",
+    "sha256": "38bfc664dcbde82425f24a46d9acaf5ab02516e0d85c72340c921b54a72d30e9"
+  },
+  {
+    "id": "RPT-002",
+    "title": "v0.2.0 独立复现与校验",
+    "type": "report",
+    "status": "active",
+    "version": "0.2.0",
+    "created": "2026-12-28",
+    "updated": "2026-12-28",
+    "related_requirements": [
+      "REQ-008"
+    ],
+    "related_modules": [
+      "MOD-007"
+    ],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "report"
+    ],
+    "path": "docs/releases/REPRODUCTION-v0.2.0.md",
+    "sha256": "aa353bdc4b9bb8414adb1c714080088d8570ded43df0f1a14105e87550a6e78b"
+  },
+  {
     "id": "RPT-001",
     "title": "v0.1.0 独立复现报告",
     "type": "report",
@@ -1216,7 +1500,7 @@
       "report"
     ],
     "path": "docs/releases/REPRODUCTION.md",
-    "sha256": "5e79a9ecc9968927b388d96300746a74d8751533ff13a86b25af89d880fba7bc"
+    "sha256": "97fc197991f3b57c192ade0c1d36021bbc3410e8b4e05e475bfb20fb7c24232d"
   },
   {
     "id": "REL-001",
@@ -1248,6 +1532,29 @@
     ],
     "path": "docs/releases/v0.1.0.md",
     "sha256": "26bfd09bba0492546301e2de36570f282fddc622d8943e0ac6f7032b79de7fab"
+  },
+  {
+    "id": "REL-002",
+    "title": "v0.2.0 Windows x64",
+    "type": "release",
+    "status": "active",
+    "version": "0.2.0",
+    "created": "2026-12-28",
+    "updated": "2026-12-28",
+    "related_requirements": [
+      "REQ-013",
+      "REQ-014",
+      "REQ-015",
+      "REQ-016"
+    ],
+    "related_modules": [],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "release"
+    ],
+    "path": "docs/releases/v0.2.0.md",
+    "sha256": "eb524e3f93d948344ba00f7b881ecb0364a6fd208c0eefb12c85b84367d5c679"
   },
   {
     "id": "TPL-DEV",

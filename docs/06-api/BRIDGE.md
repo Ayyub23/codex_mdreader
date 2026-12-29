@@ -1,46 +1,59 @@
 ---
 id: "DOC-API"
-title: "进程通信与数据契约"
+title: "窗口通信与数据契约"
 type: "api"
 status: "active"
-version: "0.1.0"
-created: "2026-12-21"
-updated: "2026-12-21"
+version: "0.2.0"
+created: "2026-12-28"
+updated: "2026-12-28"
 related_requirements: []
 related_modules: []
-source_paths: ["src/shared/types.ts","src/preload/bridge.ts","src/main/index.ts"]
+source_paths: ["src/shared/types.ts","src/main/index.ts","src/preload/bridge.ts","src/services/workspace.ts"]
 test_paths: []
 tags: ["api"]
 ---
-# 进程通信与数据契约
+# 窗口通信与数据契约
 
-## 数据定义
+## 内部接口 v0.2.0
 
-共享声明见 [types.ts](../../src/shared/types.ts)，暴露入口为 [preload](../../src/preload/bridge.ts)。渲染进程经 window.reader 调用。文档不传入 Markdown 解析树。
+[共享声明](../../src/shared/types.ts) 定义主进程和渲染器的边界。[preload](../../src/preload/bridge.ts) 只暴露 window.reader。v0.1.0 的单文档 Session、draft、closing 和 close 入口已替换，安装包内三个入口需要一起构建。
 
 ~~~ts
-type Doc = {path: string; text: string; dirty?: boolean}
-type Session = {doc: Doc; recent: string[]; theme: string}
+type Position = { mode: number; last: number; top: number; ratio: number }
+type Doc = Position & {
+  id: string; path: string; text: string; title: string
+  dirty: boolean; baseline: string | null; revision: number
+}
+type Session = {
+  docs: Doc[]; active: string; recent: string[]; theme: string
+  transfer?: unknown; message?: string
+}
 ~~~
 
-空路径表示未命名。recent 为由近到远的本机路径，主题为系统、浅色或深色。草稿路径以主进程当前文件为准。
+id 为本次运行生成的 UUID，空路径表示未命名。mode 为 0 即时、1 源码、2 分栏。last 是返回源码前最近的阅读模式，top 为编辑滚动像素，ratio 为分栏百分比。baseline 是最近已读或保存的原文，恢复草稿时为 null。revision 单调增长，旧编辑消息被忽略。
 
-|方法|参数|返回和约定|
+## 调用表
+
+|方法|输入|返回与副作用|
 |---|---|---|
-|init|无|Promise&lt;Session&gt;，优先恢复，其次命令行文件，最后欢迎页|
-|file|action、Doc、可选 arg|Promise&lt;Session 或 null&gt;，取消或忙时为空，IO 异常拒绝|
-|draft|Doc|单向，dirty 为真写入，否则清理|
-|theme|主题名|单向，更新 prefs.json|
-|fullscreen|无|切换窗口全屏|
-|export|html 或 pdf、静态 HTML 字符串|异步布尔值，取消为假|
-|link|HTTP(S) URL|要求用户确认后调用默认浏览器|
-|closing|回调|订阅窗口关闭请求，读取最新 Doc|
-|close|Doc|确认放弃后清理草稿并关闭|
+|init|无|异步取本窗口 Session|
+|session|回调|订阅主进程发来的完整窗口快照，按 active 重建或切换视图|
+|file|动作、文档 ID、可选参数|Promise<void>，成功后按需推送 session，用户取消保持当前界面，IO 错误拒绝|
+|edit|ID、原文、修订号|更新内存和 dirty，350 ms 防抖写入草稿|
+|position|ID、Position、是否补写|保存位置，切换时立即写入变化|
+|ready|ID|目标窗口完成编辑器初始化后确认接管|
+|theme / fullscreen|主题名或无|刷新主题或切换当前窗口全屏|
+|export|ID、html 或 pdf、清理后的静态 HTML|异步返回布尔值，取消为假，禁止覆盖已打开的文档|
+|link|HTTP(S) URL|用户确认后打开外部浏览器|
 
-## 文件动作
+## 文件动作和所有权
 
-new 清空；open 调用原生文件选择器；recent 接收列表序号；drop 接收 File，由 preload 提取本地路径；save 在当前路径写入，无路径时弹窗；as 始终弹窗。渲染进程不选择覆盖目标的系统路径。写入失败时继续保留编辑内容。
+new 创建标签，window 新建独立窗口，open 使用多选对话框，drop 将 File 数组交给 preload 转换为路径，recent 接受最近列表中的路径。select 和 close 的 ID 是目标标签。save、as 操作对应文档；move 携带 CodeMirror 序列化状态，未加载过的标签携带 true 请求首次初始化。quit 对所有编辑窗口执行一次退出检查。
 
-## 数据落点
+主进程以 IPC 发送者查找窗口，核对文档归属。mdasset://文档ID/ 下只解析当前文档目录中的静态资源。窗口转移以 ready 为界，15 秒超时或目标加载失败时撤销交接。
 
-app.getPath('userData') 下的 prefs.json 保存 recent 和 theme，draft.json 保存单份 Doc。调试使用临时用户目录；不要将真实文件内容写到日志。mdasset://doc/ 通过主进程解析到当前目录，检查真实路径与静态扩展名。未知资源返回 404。
+## 用户目录
+
+- prefs.json 保持 recent 与 theme，兼容旧版。
+- session.json 保存具名文档路径、Position 和 active 标志。启动时按顺序重新读取磁盘内容。
+- draft.json 采用 version 2 和 docs 数组。每项包含 path、title、text。旧版单对象先转换为一项再询问恢复，损坏文件尝试另存副本。没有待保存内容时清理草稿。

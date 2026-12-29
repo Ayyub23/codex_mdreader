@@ -3,9 +3,9 @@ id: "MOD-009"
 title: "快捷键与搜索"
 type: "module"
 status: "active"
-version: "0.1.0"
+version: "0.2.0"
 created: "2026-12-21"
-updated: "2026-12-21"
+updated: "2026-12-28"
 related_requirements: ["REQ-009"]
 related_modules: []
 source_paths: ["src/renderer/app.tsx"]
@@ -50,6 +50,12 @@ Esc 退出专注，HTML 不启用即时 Markdown。
 
 Ctrl+F 输入标题，再使用替换框。
 
+|操作|按键|
+|---|---|
+|新标签、关闭当前标签|Ctrl+T、Ctrl+W|
+|下一标签、上一标签|Ctrl+Tab、Ctrl+Shift+Tab|
+|打开新窗口、退出所有窗口|Ctrl+Shift+N、Ctrl+Q|
+
 ## 10. 验证
 
 TEST-003、TEST-010。执行 pnpm run test 和 pnpm run test:e2e，另人工复核示例。
@@ -61,3 +67,5 @@ TEST-003、TEST-010。执行 pnpm run test 和 pnpm run test:e2e，另人工复�
 ## 12. 修改历史
 
 2026-12-21 · v0.1.0 · ADR-005 · LOG-20261221-003，首版实现。
+
+2026-12-28 · ADR-010 · 标签及窗口快捷键。

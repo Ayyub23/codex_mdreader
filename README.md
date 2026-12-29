@@ -3,9 +3,9 @@ id: "DOC-README"
 title: "MDReader"
 type: "guide"
 status: "active"
-version: "0.1.0"
+version: "0.2.0"
 created: "2026-12-21"
-updated: "2026-12-21"
+updated: "2026-12-28"
 related_requirements: []
 related_modules: []
 source_paths: []
@@ -16,13 +16,15 @@ tags: ["guide"]
 
 Windows x64 的本地 Markdown 编辑器和静态网页阅读器。支持中文、三种视图、LaTeX、Mermaid、源码查找与替换、HTML 和 PDF 导出。
 
+v0.2.0 支持 [ChatGPT 多行公式](examples/公式.md)、多标签和多窗口。Ctrl+Tab 切换，右键标签移到新窗口，Ctrl+Q 统一退出后可在一个窗口重新打开文档。
+
 ## 直接使用
 
 解压 MDReader-Windows-x64.zip 的所有内容，双击 MDReader.exe。首次启动显示可编辑示例。按 Ctrl+O 打开自己的文件。按 Ctrl+/ 查看源码，Ctrl+3 打开分栏。静态 HTML 可引用同目录样式和图片，脚本禁用。程序无需联网，网络图片除外。
 
 - [用户手册](docs/09-user-guide/USER_GUIDE.md)
 - [Markdown 示例](examples/欢迎.md) 和 [网页示例](examples/网页.html)
-- [版本与校验](docs/releases/v0.1.0.md) · [已知问题](docs/10-troubleshooting/KNOWN_ISSUES.md)
+- [版本与校验](docs/releases/v0.2.0.md) · [已知问题](docs/10-troubleshooting/KNOWN_ISSUES.md)
 
 ## 开发
 

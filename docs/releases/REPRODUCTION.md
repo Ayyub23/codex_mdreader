@@ -31,7 +31,7 @@ tags: ["report"]
 
 独立包为 147661189 字节，SHA-256 为 `a4a8cc66f5c3e02df88ac0468b6d5e03f05d82af0ecdec9ae1f37dd4678c2d7d`。
 
-核对两个 app.asar 的 66 个目录与文件条目，唯一内容差异是 dist/index.html 行尾。另核对 4 个示例，均有相同行尾差异。Git 采用 LF，原工作区部分文件末尾含 CRLF。换行统一后上述文本相同。此比较不涵盖所有 ZIP 元数据。详细命令、耗时、退出码与截取输出见 [独立记录](../machine/reproduce.json)。
+核对两个 app.asar 的 66 个目录与文件条目，唯一内容差异是 dist/index.html 行尾。另核对 4 个示例，均有相同行尾差异。Git 采用 LF，原工作区部分文件末尾含 CRLF。换行统一后上述文本相同。此比较不涵盖所有 ZIP 元数据。详细命令、耗时、退出码与截取输出见 [独立记录](../machine/reproduce-v0.1.0.json)。
 
 ## 首次失败与调整
 

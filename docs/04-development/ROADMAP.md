@@ -3,9 +3,9 @@ id: "DOC-ROAD"
 title: "开发阶段与后续任务"
 type: "roadmap"
 status: "active"
-version: "0.1.0"
+version: "0.2.0"
 created: "2026-12-21"
-updated: "2026-12-21"
+updated: "2026-12-28"
 related_requirements: []
 related_modules: []
 source_paths: []
@@ -30,9 +30,13 @@ tags: ["roadmap"]
 
 按 [需求矩阵](../01-requirements/REQUIREMENTS.md) 的 records 维护任务，状态由 docs:generate 写入 [任务索引](../machine/tasks.json)。一项验收能力对应一个稳定 TASK 编号，详细用例见 [测试计划](../07-testing/TEST_PLAN.md)。
 
+## v0.2.0 已交付
+
+TASK-013 扩展公式解析与导出。TASK-014 隔离多标签状态与资源。TASK-015 处理窗口交接和重复打开。TASK-016 支持多稿恢复与退出确认。见 [复现报告](../releases/REPRODUCTION-v0.2.0.md)。
+
 ## 下一版候选
 
 1. 使用 Windows 中文输入法长时间编辑列表和嵌套代码，确认组合输入不触发焦点跳动。
 2. 记录大文档首屏、按键延迟与内存，再评估分段解析和缓存。
 3. 增加基于行号的滚动锚点、逐字符点击定位和混合换行警告。
-4. 测试多实例草稿隔离与随 HTML 一同打包本地资源。
+4. 测试多窗口长期内存占用与随 HTML 一同打包本地资源。

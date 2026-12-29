@@ -3,13 +3,13 @@ id: "MOD-006"
 title: "异常恢复"
 type: "module"
 status: "active"
-version: "0.1.0"
+version: "0.2.0"
 created: "2026-12-21"
-updated: "2026-12-21"
-related_requirements: ["REQ-007"]
+updated: "2026-12-28"
+related_requirements: ["REQ-007","REQ-016"]
 related_modules: []
-source_paths: ["src/main/index.ts"]
-test_paths: ["tests/e2e/run.mjs"]
+source_paths: ["src/services/workspace.ts","src/main/index.ts"]
+test_paths: ["tests/integration/workspace.test.ts","tests/e2e/tabs.mjs","tests/e2e/run.mjs"]
 tags: ["module"]
 ---
 # 异常恢复
@@ -32,11 +32,11 @@ tags: ["module"]
 
 ## 5. 调用关系
 
-renderer 通过文档状态变化安排 draft 定时器，主进程 retain 判断 dirty。init 读取草稿优先于命令行和示例。恢复后将比较基线置空，直至主动保存；正常关闭由 closing 与 close 完成确认。关联 REQ-007，详见 [架构](../02-architecture/ARCHITECTURE.md)。
+主进程汇总各窗口的未保存文档。关标签、关窗口和退出分别检查对应范围。全部保存逐份执行，取消或失败即中止关闭，已保存的文件不回滚。正常退出时写入具名文档书签，重启在一个窗口打开。
 
 ## 6. 默认配置
 
-停输 350 ms 后写单份草稿。保存、放弃或回到基线时清理。
+停输 350 ms 后将未保存文档汇总写入 draft.json。保存、放弃或回到基线时清理。
 
 ## 7. 异常
 
@@ -52,12 +52,14 @@ renderer 通过文档状态变化安排 draft 定时器，主进程 retain 判�
 
 ## 10. 验证
 
-TEST-007、TEST-012。执行 pnpm run test 和 pnpm run test:e2e，另人工复核示例。
+TEST-204、TEST-209、TEST-210、TEST-212、TEST-007、TEST-012。执行 pnpm run test 和 pnpm run test:e2e，另人工复核示例。
 
 ## 11. 限制
 
-最后 350 ms 内的内容可能丢失。避免多个实例同时编辑。
+最后 350 ms 内的内容可能丢失。正常退出后不保留未命名且放弃的文档。
 
 ## 12. 修改历史
 
 2026-12-21 · v0.1.0 · ADR-006 · LOG-20261221-007，首版实现。
+
+2026-12-28 · ADR-011 · LOG-20261228-002，增加批量关闭和会话书签。

@@ -3,13 +3,13 @@ id: "MOD-001"
 title: "Markdown 阅读"
 type: "module"
 status: "active"
-version: "0.1.0"
+version: "0.2.0"
 created: "2026-12-21"
-updated: "2026-12-21"
-related_requirements: ["REQ-001"]
+updated: "2026-12-28"
+related_requirements: ["REQ-001","REQ-013"]
 related_modules: []
-source_paths: ["src/markdown/parser.ts"]
-test_paths: ["tests/e2e/run.mjs","tests/unit/parser.test.ts"]
+source_paths: ["src/markdown/formula.ts","src/markdown/parser.ts"]
+test_paths: ["tests/unit/formula.test.ts","tests/e2e/tabs.mjs","tests/e2e/run.mjs","tests/unit/parser.test.ts"]
 tags: ["module"]
 ---
 # Markdown 阅读
@@ -28,7 +28,7 @@ tags: ["module"]
 
 ## 4. 原理
 
-解析结果保留前后引用上下文。
+解析结果保留前后引用上下文。formula.ts 在围栏规则之前匹配配对的块界符、数学环境和 math 围栏，行内规则先于 Markdown 转义。保留美元行内规则。KaTeX 禁用信任，尺寸上限 30，异常时转义显示原文。
 
 ## 5. 调用关系
 
@@ -52,12 +52,14 @@ md 启用 HTML、自动链接、任务、脚注和 KaTeX。围栏语言存在时
 
 ## 10. 验证
 
-TEST-001、TEST-101、TEST-102、TEST-103。执行 pnpm run test 和 pnpm run test:e2e，另人工复核示例。
+打开公式.md 验证分式并导出。TEST-201 至 TEST-203、TEST-206、TEST-001、TEST-101、TEST-102、TEST-103。执行 pnpm run test 和 pnpm run test:e2e，另人工复核示例。
 
 ## 11. 限制
 
-列表和表格以完整块为单位。脚注跳转使用分栏预览。
+仅支持 KaTeX 语法子集，普通方括号保留给 Markdown。列表和表格以完整块为单位。脚注跳转使用分栏预览。
 
 ## 12. 修改历史
 
 2026-12-21 · v0.1.0 · ADR-003 · LOG-20261221-004，首版实现。
+
+2026-12-28 · ADR-009 · LOG-20261228-001，新增多行公式。

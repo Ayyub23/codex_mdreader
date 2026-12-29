@@ -70,5 +70,29 @@
     "title": "HTML 与 PDF 导出",
     "status": "done",
     "acceptance": "更多菜单依次导出 HTML、PDF，检查文件存在并打开核对。"
+  },
+  {
+    "id": "REQ-013",
+    "title": "多行 LaTeX 与公式导出",
+    "status": "done",
+    "acceptance": "打开公式.md，核对跨行分式、矩阵、转义边界及导出。"
+  },
+  {
+    "id": "REQ-014",
+    "title": "多标签与资源隔离",
+    "status": "done",
+    "acceptance": "打开同名笔记，切换时两张图应来自各自目录。"
+  },
+  {
+    "id": "REQ-015",
+    "title": "窗口拆分与重复打开",
+    "status": "done",
+    "acceptance": "拆分后撤销，再次打开定位旧窗口。模拟目标失败应保留原文。"
+  },
+  {
+    "id": "REQ-016",
+    "title": "退出与会话恢复",
+    "status": "done",
+    "acceptance": "全部保存中途失败应中止退出；正常重启后在单窗口恢复位置。"
   }
 ]

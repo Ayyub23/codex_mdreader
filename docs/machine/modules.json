@@ -4,9 +4,9 @@
     "title": "模式与原文",
     "type": "module",
     "status": "active",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "created": "2026-12-21",
-    "updated": "2026-12-21",
+    "updated": "2026-12-28",
     "related_requirements": [
       "REQ-003"
     ],
@@ -21,7 +21,7 @@
       "module"
     ],
     "path": "docs/05-modules/editor.md",
-    "sha256": "0e2e61b972832acefe1bcfe7b73f64ebba3fa303326c19ca0774721be483cd0e"
+    "sha256": "5bf2503ecc538c44a06a06acfd67194658d49670a79591df9bb180c44f416577"
   },
   {
     "id": "MOD-012",
@@ -52,9 +52,9 @@
     "title": "本地文件",
     "type": "module",
     "status": "active",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "created": "2026-12-21",
-    "updated": "2026-12-21",
+    "updated": "2026-12-28",
     "related_requirements": [
       "REQ-006"
     ],
@@ -70,7 +70,7 @@
       "module"
     ],
     "path": "docs/05-modules/file-manager.md",
-    "sha256": "e2254545fb9653cb986ac5a9b6bf151703bf9fc901d75d98ea1362fc20e5f61c"
+    "sha256": "03760628f2ac3c8f867f81be52259db1477487f63d63a0351fda03365e44feb5"
   },
   {
     "id": "MOD-004",
@@ -129,17 +129,21 @@
     "title": "Markdown 阅读",
     "type": "module",
     "status": "active",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "created": "2026-12-21",
-    "updated": "2026-12-21",
+    "updated": "2026-12-28",
     "related_requirements": [
-      "REQ-001"
+      "REQ-001",
+      "REQ-013"
     ],
     "related_modules": [],
     "source_paths": [
+      "src/markdown/formula.ts",
       "src/markdown/parser.ts"
     ],
     "test_paths": [
+      "tests/unit/formula.test.ts",
+      "tests/e2e/tabs.mjs",
       "tests/e2e/run.mjs",
       "tests/unit/parser.test.ts"
     ],
@@ -147,7 +151,7 @@
       "module"
     ],
     "path": "docs/05-modules/markdown-parser.md",
-    "sha256": "4df9aa446500a399bc80e55ce413b48310aefc4d12309b485af6f7dd3721fa49"
+    "sha256": "a1747498a8ae7fddaf5a6f8106496786ed236f091f03349c6a8f43c1f4615396"
   },
   {
     "id": "MOD-011",
@@ -179,24 +183,28 @@
     "title": "异常恢复",
     "type": "module",
     "status": "active",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "created": "2026-12-21",
-    "updated": "2026-12-21",
+    "updated": "2026-12-28",
     "related_requirements": [
-      "REQ-007"
+      "REQ-007",
+      "REQ-016"
     ],
     "related_modules": [],
     "source_paths": [
+      "src/services/workspace.ts",
       "src/main/index.ts"
     ],
     "test_paths": [
+      "tests/integration/workspace.test.ts",
+      "tests/e2e/tabs.mjs",
       "tests/e2e/run.mjs"
     ],
     "tags": [
       "module"
     ],
     "path": "docs/05-modules/recovery.md",
-    "sha256": "4d3b8def93d96dbab9c596a4552e765f33140bee1a2ffe70b8d442a2e9f9f401"
+    "sha256": "5e6f38500f2ec90afb0630a282220878d4fb21c9b8412dff1dc43f22b98db4d9"
   },
   {
     "id": "MOD-007",
@@ -227,9 +235,9 @@
     "title": "快捷键与搜索",
     "type": "module",
     "status": "active",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "created": "2026-12-21",
-    "updated": "2026-12-21",
+    "updated": "2026-12-28",
     "related_requirements": [
       "REQ-009"
     ],
@@ -244,7 +252,7 @@
       "module"
     ],
     "path": "docs/05-modules/shortcuts.md",
-    "sha256": "74580b0d175bdb12757ec8cbad9baffcae6a6eab03790ad36e226ad3bf3d457b"
+    "sha256": "555e1ed431a67d291ff74b51eac8ea1074b5bc5ecfba8f118b93cc7727f22fd1"
   },
   {
     "id": "MOD-008",
@@ -293,5 +301,38 @@
     ],
     "path": "docs/05-modules/theme.md",
     "sha256": "437f41733307780fc8f4203ce2c6012131520e012654d167a667896b156f2086"
+  },
+  {
+    "id": "MOD-013",
+    "title": "窗口、标签与文档归属",
+    "type": "module",
+    "status": "active",
+    "version": "0.2.0",
+    "created": "2026-12-28",
+    "updated": "2026-12-28",
+    "related_requirements": [
+      "REQ-014",
+      "REQ-015"
+    ],
+    "related_modules": [
+      "MOD-003",
+      "MOD-005",
+      "MOD-006"
+    ],
+    "source_paths": [
+      "src/services/workspace.ts",
+      "src/renderer/app.tsx",
+      "src/main/index.ts",
+      "src/editor/create.ts"
+    ],
+    "test_paths": [
+      "tests/integration/workspace.test.ts",
+      "tests/e2e/tabs.mjs"
+    ],
+    "tags": [
+      "module"
+    ],
+    "path": "docs/05-modules/workspace.md",
+    "sha256": "a961a600ae618dc46177570e128a58c2400282aead5d3c2e06815e028be7579e"
   }
 ]

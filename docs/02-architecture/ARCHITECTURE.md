@@ -3,9 +3,9 @@ id: "DOC-ARCH"
 title: "架构与数据流"
 type: "architecture"
 status: "active"
-version: "0.1.0"
+version: "0.2.0"
 created: "2026-12-21"
-updated: "2026-12-21"
+updated: "2026-12-28"
 related_requirements: []
 related_modules: []
 source_paths: []
@@ -37,22 +37,26 @@ Vite 打包 React 入口。esbuild 单独输出主进程与 preload 的 CommonJS
 ~~~mermaid
 sequenceDiagram
  participant U as 用户
- participant R as React
+ participant R as 活动窗口
  participant M as 主进程
  U->>R: Ctrl+O
- R->>M: file(open, doc)
- M->>M: 选择、UTF8 解码、确认放弃修改
- M-->>R: Session 或 null
- R->>R: 建立编辑器与比较基线
- U->>R: 输入
- R->>R: 150ms 后刷新预览
- R->>M: 350ms 后写草稿
+ R->>M: 请求打开
+ M->>M: 规范化路径并查重
+ alt 已打开
+ M->>M: 激活所属窗口和标签
+ else 新文档
+ M-->>R: Session 含有序标签和活动 ID
+ end
+ U->>R: 编辑
+ R->>M: 文档 ID、修订号与原文
+ R->>R: 延迟 150 ms 刷新预览
+ M->>M: 停输 350 ms 汇总草稿
  U->>R: Ctrl+S
- R->>M: file(save, doc)
+ R->>M: 保存活动文档
  M->>M: 比对磁盘版本并替换文件
- M-->>R: 已保存的 Session
+ M-->>R: 更新基线
 ~~~
 
 ## 不变量
 
-保存只使用编辑器文本。切换模式不重建视图，打开新文件才清空旧历史。Markdown 产生的 HTML 经过清理；独立网页用相同沙箱。图表经 Mermaid 转为静态 SVG。页面更新检查旧任务是否过期。保存与关闭由主进程对话框仲裁，取消保留草稿。
+每份文档仅有一个所属窗口。主进程管理归属与路径，编辑器只保存原文。切换标签保存选区、视口、历史，切换模式原地重配置。跨窗口接管见 [时序图](../05-modules/workspace.md)。预览 HTML 经清理、隔离，静态资源按文档 ID 解析。退出前按范围确认，正常恢复与异常草稿分开处理。

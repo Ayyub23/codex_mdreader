@@ -3,13 +3,13 @@ id: "DOC-TEST"
 title: "测试计划与证据解释"
 type: "testing"
 status: "active"
-version: "0.1.0"
+version: "0.2.0"
 created: "2026-12-21"
-updated: "2026-12-21"
+updated: "2026-12-28"
 related_requirements: []
 related_modules: []
 source_paths: []
-test_paths: ["tests/e2e/run.mjs","tests/unit/parser.test.ts","tests/integration/files.test.ts"]
+test_paths: ["tests/unit/formula.test.ts","tests/integration/workspace.test.ts","tests/e2e/tabs.mjs","tests/e2e/run.mjs","tests/unit/parser.test.ts","tests/integration/files.test.ts"]
 tags: ["testing"]
 ---
 # 测试计划与证据解释
@@ -33,9 +33,22 @@ tags: ["testing"]
 |TEST-105、106|带 BOM 和 CRLF 的中文文件无损写回，路径越界及非法类型拒绝|
 |TEST-008|独立克隆复现并运行解压包，结果单独记录在发布报告|
 
+## 0.2.0 新增覆盖
+
+|用例|断言|
+|---|---|
+|TEST-201 至 TEST-203|跨行分式、行内与环境语法、转义与代码边界|
+|TEST-204、TEST-205|草稿格式兼容、路径身份和会话书签|
+|TEST-206|预览与 HTML 导出包含排版后的分数|
+|TEST-207、TEST-208|同名文件图片隔离、窗口交接、撤销和重复打开|
+|TEST-209、TEST-210|退出选择、重启与异常草稿|
+|TEST-211、TEST-212|注入窗口加载和文件写入失败，检查文档仍可编辑|
+
+开发版 11 项 Vitest 和 18 项 Electron。解压版运行 17 项 Electron，跳过开发专用 TEST-012。系统打开由事件模拟，PDF 文件头检查不验证分页。
+
 ## 人工验收
 
-- 用拼音输入法在标题和列表连续组词、撤销、移动光标，核对候选字符不丢失。拖入文件并取消放弃，旧文档应保留。
+- 用拼音输入法在标题和列表连续组词、撤销、移动光标，核对候选字符不丢失。拖入文件打开新标签，旧文档应保留。
 - 预览中拖动分隔条、双向滚动，核对大纲与原文位置。修改磁盘副本再保存，检查覆盖确认和取消路径。
 - 检查缩放、全屏退出、复制、深色样式、远程图片断网、PDF 分页、混合换行和超大文件。自动用例不证明上述所有人工场景通过。
 - 失败时查看 reports/error.png 和命令日志，记录版本、复现输入、预期与实际、修复提交和回归结果，避免暴露真实用户路径。

@@ -16,9 +16,12 @@
     "status": "done",
     "acceptance": "打开欢迎.md，分栏下核对表格、公式、脚注、复选框。",
     "sources": [
+      "src/markdown/formula.ts",
       "src/markdown/parser.ts"
     ],
     "testPaths": [
+      "tests/unit/formula.test.ts",
+      "tests/e2e/tabs.mjs",
       "tests/e2e/run.mjs",
       "tests/unit/parser.test.ts"
     ]
@@ -124,9 +127,12 @@
     "status": "done",
     "acceptance": "临时配置中编辑，退出进程后重开，选择恢复并核对未保存标记。",
     "sources": [
+      "src/services/workspace.ts",
       "src/main/index.ts"
     ],
     "testPaths": [
+      "tests/integration/workspace.test.ts",
+      "tests/e2e/tabs.mjs",
       "tests/e2e/run.mjs"
     ]
   },
@@ -252,6 +258,109 @@
       "src/main/index.ts"
     ],
     "testPaths": [
+      "tests/e2e/run.mjs"
+    ]
+  },
+  {
+    "id": "REQ-013",
+    "title": "多行 LaTeX 与公式导出",
+    "task": "TASK-013",
+    "module": "MOD-001",
+    "tests": [
+      "TEST-201",
+      "TEST-202",
+      "TEST-203",
+      "TEST-206"
+    ],
+    "log": "LOG-20261228-001",
+    "adr": "ADR-009",
+    "release": "REL-002",
+    "status": "done",
+    "acceptance": "打开公式.md，核对跨行分式、矩阵、转义边界及导出。",
+    "sources": [
+      "src/markdown/formula.ts",
+      "src/markdown/parser.ts"
+    ],
+    "testPaths": [
+      "tests/unit/formula.test.ts",
+      "tests/e2e/tabs.mjs",
+      "tests/e2e/run.mjs",
+      "tests/unit/parser.test.ts"
+    ]
+  },
+  {
+    "id": "REQ-014",
+    "title": "多标签与资源隔离",
+    "task": "TASK-014",
+    "module": "MOD-013",
+    "tests": [
+      "TEST-205",
+      "TEST-207"
+    ],
+    "log": "LOG-20261228-002",
+    "adr": "ADR-010",
+    "release": "REL-002",
+    "status": "done",
+    "acceptance": "打开同名笔记，切换时两张图应来自各自目录。",
+    "sources": [
+      "src/services/workspace.ts",
+      "src/renderer/app.tsx",
+      "src/main/index.ts",
+      "src/editor/create.ts"
+    ],
+    "testPaths": [
+      "tests/integration/workspace.test.ts",
+      "tests/e2e/tabs.mjs"
+    ]
+  },
+  {
+    "id": "REQ-015",
+    "title": "窗口拆分与重复打开",
+    "task": "TASK-015",
+    "module": "MOD-013",
+    "tests": [
+      "TEST-208",
+      "TEST-211"
+    ],
+    "log": "LOG-20261228-002",
+    "adr": "ADR-010",
+    "release": "REL-002",
+    "status": "done",
+    "acceptance": "拆分后撤销，再次打开定位旧窗口。模拟目标失败应保留原文。",
+    "sources": [
+      "src/services/workspace.ts",
+      "src/renderer/app.tsx",
+      "src/main/index.ts",
+      "src/editor/create.ts"
+    ],
+    "testPaths": [
+      "tests/integration/workspace.test.ts",
+      "tests/e2e/tabs.mjs"
+    ]
+  },
+  {
+    "id": "REQ-016",
+    "title": "退出与会话恢复",
+    "task": "TASK-016",
+    "module": "MOD-006",
+    "tests": [
+      "TEST-204",
+      "TEST-209",
+      "TEST-210",
+      "TEST-212"
+    ],
+    "log": "LOG-20261228-002",
+    "adr": "ADR-011",
+    "release": "REL-002",
+    "status": "done",
+    "acceptance": "全部保存中途失败应中止退出；正常重启后在单窗口恢复位置。",
+    "sources": [
+      "src/services/workspace.ts",
+      "src/main/index.ts"
+    ],
+    "testPaths": [
+      "tests/integration/workspace.test.ts",
+      "tests/e2e/tabs.mjs",
       "tests/e2e/run.mjs"
     ]
   }
