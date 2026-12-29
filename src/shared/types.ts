@@ -10,12 +10,12 @@ export type Doc = Position & {
   revision: number;
   custom?: Config;
 };
-export type Session = {
+import type { Library, Task, Scheme } from "./themes";
+export type Session = Library & {
   math: MathState;
   docs: Doc[];
   active: string;
   recent: string[];
-  theme: string;
   nonce?: string;
   transfer?: unknown;
   message?: string;
@@ -50,7 +50,8 @@ export type Bridge = {
   position(id: string, value: Position, flush: boolean): void;
   session(fn: (s: Session) => void): void;
   ready(id: string, nonce: string): void;
-  theme(value: string): void;
+  theme(value: Task): Promise<Scheme[] | undefined>;
+  colors(fn: (lib: Library) => void): void;
   fullscreen(): void;
   export(id: string, kind: "pdf" | "html", html: string): Promise<boolean>;
   link(url: string): void;

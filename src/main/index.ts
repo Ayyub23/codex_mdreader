@@ -30,7 +30,8 @@ const local = (name: string) => path.join(app.getPath("userData"), name + ".json
 const prefs = local("prefs"),
   draft = local("draft"),
   resume = local("session");
-let settings: { recent: string[]; theme: string } = { recent: [], theme: "系统" };
+import { initialLibrary, validateLibrary, parseThemes, type Task } from "../shared/themes";
+let settings = { recent: [] as string[], ...initialLibrary };
 type Desk = {
   strip?: Strip;
   scan?: number;
@@ -237,7 +238,9 @@ function closeWindow(w: Desk) {
 function restore(w: Desk) {
   if (fs.existsSync(prefs))
     guard(() => {
-      settings = JSON.parse(fs.readFileSync(prefs, "utf8"));
+      const old = JSON.parse(fs.readFileSync(prefs, "utf8"));
+      settings.recent = Array.isArray(old.recent) ? old.recent : [];
+      settings = { ...settings, ...validateLibrary(old) };
     });
   const errors: string[] = [];
   let active = "";
@@ -550,10 +553,38 @@ else {
       clearTimeout(dirtyTimer);
       dirtyTimer = setTimeout(() => guard(flush), 350);
     });
-    ipcMain.on("theme", (_, theme) => {
-      settings.theme = theme;
-      guard(() => write(prefs, JSON.stringify(settings)));
-      for (const w of windows()) send(w);
+    ipcMain.handle("theme", (e, t: Task) => {
+      const { win } = owner(e.sender.id);
+      const filters = [{ name: "MDReader 主题", extensions: ["json"] }];
+      if (t.op === "import") {
+        const file = dialog.showOpenDialogSync(win, { filters, properties: ["openFile"] })?.[0];
+        if (!file) return;
+        if (fs.statSync(file).size > 2 * 1024 * 1024) throw Error("主题文件超过 2 MB");
+        let data: unknown;
+        try {
+          data = JSON.parse(fs.readFileSync(file, "utf8").replace(/^\uFEFF/, ""));
+        } catch {
+          throw Error("无法读取主题 JSON，请检查文件格式");
+        }
+        return parseThemes(data);
+      }
+      if (t.op === "export") {
+        const themes = settings.palettes
+          .filter((x) => t.ids.includes(x.id))
+          .map(({ name, colors }) => ({ name, colors }));
+        if (!themes.length) throw Error("请选择要导出的主题");
+        const file = dialog.showSaveDialogSync(win, { defaultPath: "MDReader-themes.json", filters });
+        if (file) write(file, JSON.stringify({ version: 1, themes }, null, 2));
+        return;
+      }
+      if (t.op !== "save" || settings.generation !== t.generation)
+        throw Error("其他窗口已更新主题，请检查最新配色后重试");
+      const lib = validateLibrary(t);
+      lib.generation++;
+      const next = { ...settings, ...lib };
+      write(prefs, JSON.stringify(next));
+      settings = next;
+      for (const w of desks.values()) if (!w.win.isDestroyed()) w.win.webContents.send("colors", lib);
     });
     ipcMain.on("fullscreen", (e) => {
       const { win } = owner(e.sender.id);

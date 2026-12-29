@@ -42,7 +42,8 @@ const api = window.reader;
 const name = (p: string) => p.split(/[\\/]/).pop() || "未命名.md";
 const isHTML = (p: string) => /\.html?$/i.test(p);
 const modes = ["即时", "源码", "分栏"];
-const themes = ["系统", "浅色", "深色"];
+import { Themes } from "./themes";
+import { initialLibrary, preset, variables, light, presets, type Scheme } from "../shared/themes";
 const media = matchMedia("(prefers-color-scheme: dark)");
 function App() {
   const host = useRef<HTMLDivElement>(null),
@@ -101,15 +102,21 @@ function App() {
   const busy = useRef(false),
     last = useRef(0),
     current = useRef(doc);
-  const [theme, setTheme] = useState("系统"),
+  const [lib, setLib] = useState(initialLibrary),
+    [panel, open] = useState(""),
+    [draft, preview] = useState<Scheme>(),
     [system, setSystem] = useState(media.matches),
     [recent, setRecent] = useState<string[]>([]),
     [ratio, setRatio] = useState(50);
   const [notice, setNotice] = useState(""),
     [outline, setOutline] = useState<ReturnType<typeof headings>>([]),
     [zoom, setZoom] = useState(100);
-  const dark = theme === "深色" || (theme === "系统" && system),
+  const active = lib.palettes.find((x) => x.id === lib.theme) ?? preset(lib.theme, system);
+  const scheme = draft ?? active,
+    vars = variables(scheme);
+  const dark = light(scheme.colors.bg!) < 0.179,
     web = isHTML(doc.path);
+  const plainCode = !!scheme.colors.syntax || light(vars["--code"]) < 0.45;
   const timer = useRef(0);
   const [manager, setManager] = useState(false),
     [math, setMath] = useState(initial),
@@ -198,7 +205,7 @@ function App() {
     setDoc(d);
     setTabs(s.docs);
     setRecent(s.recent);
-    setTheme(s.theme);
+    setLib({ theme: s.theme, palettes: s.palettes, generation: s.generation });
     setMode(d.mode);
     last.current = d.last;
     setRatio(d.ratio);
@@ -291,6 +298,7 @@ function App() {
   useEffect(() => {
     api.marker(setMarker);
     api.session(accept);
+    api.colors(setLib);
     api
       .init()
       .then((s) => accept(s))
@@ -340,7 +348,7 @@ function App() {
           setMissing([]);
         }
         if (mode === 2) {
-          const src = await page(doc.text, web, dark, doc.id);
+          const src = await page(doc.text, web, false, doc.id);
           if (!stale && frame.current) frame.current.srcdoc = src;
         }
       } catch (err) {
@@ -351,13 +359,22 @@ function App() {
       stale = true;
       clearTimeout(t);
     };
-  }, [doc.id, doc.text, doc.path, mode, dark, math]);
+  }, [doc.id, doc.text, doc.path, mode, math]);
+  function paint() {
+    const body = frame.current?.contentDocument?.body;
+    if (web || !body?.classList.contains("article")) return;
+    body.classList.add("painted");
+    body.classList.toggle("plain-code", plainCode);
+    for (const [key, value] of Object.entries(vars)) body.style.setProperty(key, value);
+  }
+  useLayoutEffect(paint, [scheme, web]);
   const keyHandler = useRef<(e: KeyboardEvent) => void>(() => {});
   function loaded() {
     const el = frame.current,
       editor = view.current?.scrollDOM,
       p = el?.contentDocument;
     if (!el || !p || !editor || !p.body) return;
+    paint();
     interact(p.body);
     p.addEventListener("wheel", wheel, { passive: false, capture: true });
     p.onkeydown = (e) => keyHandler.current(e);
@@ -453,10 +470,16 @@ function App() {
       window.removeEventListener("keydown", press, true);
     };
   });
-  const Icon = [Monitor, Sun, Moon][themes.indexOf(theme)] || Monitor;
+  const Icon = [Monitor, Sun, Moon][presets.indexOf(lib.theme)] || Monitor;
   return (
     <div
-      className={"shell " + (dark ? "dark " : "") + (focus ? "focus" : "")}
+      style={vars}
+      className={
+        "shell painted " +
+        (plainCode ? "plain-code " : "") +
+        (dark ? "dark " : "") +
+        (focus ? "focus" : "")
+      }
       onDragOver={(e) => e.preventDefault()}
       onDropCapture={(e) => {
         e.stopPropagation();
@@ -464,6 +487,7 @@ function App() {
         if (e.dataTransfer.files.length) file("drop", Array.from(e.dataTransfer.files));
       }}
       onClick={() => {
+        if (panel === "menu") open("");
         setMenu(false);
         setContext(null);
       }}
@@ -507,11 +531,12 @@ function App() {
           <Search />
         </button>
         <button
-          title={"主题 · " + theme}
-          onClick={() => {
-            const next = themes[(themes.indexOf(theme) + 1) % 3];
-            setTheme(next);
-            api.theme(next);
+          title={"主题 · " + active.name}
+          disabled={panel === "edit"}
+          onClick={(e) => {
+            e.stopPropagation();
+            setMenu(false);
+            open(panel === "menu" ? "" : "menu");
           }}
         >
           <Icon />
@@ -520,6 +545,7 @@ function App() {
           title="更多"
           onClick={(e) => {
             e.stopPropagation();
+            if (panel === "menu") open("");
             setMenu(!menu);
           }}
         >
@@ -647,6 +673,7 @@ function App() {
           <button onClick={() => ignore(token)}>忽略</button>
         </div>
       )}
+      <Themes mode={panel} open={open} lib={lib} active={active} preview={preview} />
       <main>
         {side && (
           <aside>

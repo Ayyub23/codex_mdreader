@@ -45,11 +45,18 @@ export async function updates(exe, pass) {
     await p.keyboard.insertText("未保存");
     await p.locator("footer .changed").waitFor();
     await p.screenshot({ path: "reports/tree.png" });
+    await p.keyboard.press("Control+=");
+    await p.getByText("110%", { exact: true }).waitFor();
     const opened = app.waitForEvent("window");
     await drag(p, -25, 180);
     const q = await opened;
     q.setDefaultTimeout(12000);
     await q.locator("footer .changed").waitFor();
+    await q.getByText("110%", { exact: true }).waitFor();
+    await p.getByText("100%", { exact: true }).waitFor();
+    await q.locator("[title^=主题]").click();
+    await q.getByText("绿豆沙色", { exact: true }).click();
+    await p.getByTitle("主题 · 绿豆沙色").waitFor();
     await app.evaluate(({ BrowserWindow }) => {
       const wins = BrowserWindow.getAllWindows().sort((a, b) => a.id - b.id);
       wins[0].setBounds({ x: 0, y: 0, width: 800, height: 590 });
@@ -70,6 +77,9 @@ export async function updates(exe, pass) {
     const closed = q.waitForEvent("close", { timeout: 10000 });
     await drag(q, point.x, point.y);
     await closed;
+    await p.getByText("110%", { exact: true }).waitFor();
+    await p.keyboard.press("Control+0");
+    pass("TEST-404");
     await p.locator("footer .changed").waitFor();
     assert.equal(await p.getByRole("tab").count(), 2);
     await p.keyboard.press("Control+z");

@@ -119,3 +119,45 @@ body.article {
     white-space: pre-wrap;
   }
 }
+
+.painted .article,
+body.painted.article {
+  color: var(--ink);
+}
+body.painted.article {
+  background: var(--bg);
+}
+.painted.article :is(h1, h2, h3, h4, h5, h6),
+.painted .article :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--heading);
+}
+.painted.article a,
+.painted .article a {
+  color: var(--link);
+}
+.painted.article blockquote,
+.painted .article blockquote {
+  color: var(--quote);
+  border-color: currentColor;
+}
+.painted.article pre,
+.painted .article pre,
+.painted.article .copy,
+.painted .article .copy {
+  background: var(--code);
+  color: var(--syntax);
+}
+.painted pre code,
+.plain-code pre code span {
+  color: inherit;
+  background: transparent;
+}
+.painted.article :not(pre) > code,
+.painted .article :not(pre) > code {
+  color: var(--syntax);
+  background: var(--code);
+}
+.painted ::selection {
+  background: var(--accent);
+  color: var(--bg);
+}

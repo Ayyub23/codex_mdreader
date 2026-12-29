@@ -71,11 +71,12 @@ try {
   await p.locator("footer").filter({ hasText: "已保存" }).waitFor();
   assert.equal(readFileSync(target, "utf8"), "# 中文标题\n\n测试 **文本**");
   pass("TEST-006");
+  await (await import("./colors.mjs")).colors(p, app, path.join(dir, "colors.json"), pass);
   await p.keyboard.press("Control+f");
   await p.locator(".cm-search").waitFor();
   await p.keyboard.press("Escape");
   await p.locator("[title^=主题]").click();
-  await p.locator("[title^=主题]").click();
+  await p.getByRole("button", { name: "深色", exact: true }).click();
   await p.locator(".dark").waitFor();
   await p.locator(".list button").first().click();
   pass("TEST-010");
@@ -113,6 +114,11 @@ try {
   await p.waitForTimeout(700);
   assert.ok(readFileSync(path.join(dir, "draft.json"), "utf8").includes("安全测试"));
   pass("TEST-007");
+  await p.locator("[title^=主题]").click();
+  await p.getByRole("button", { name: "暖色阅读", exact: true }).click();
+  await p.getByTitle("主题 · 暖色阅读").waitFor();
+  await p.keyboard.press("Control+=");
+  await p.getByText("110%", { exact: true }).waitFor();
   await app.evaluate(({ dialog }) => {
     dialog.showMessageBoxSync = () => 1;
   });
@@ -134,6 +140,9 @@ if (!exe) {
   try {
     await next.p.locator("footer .changed").waitFor();
     await next.p.frameLocator("iframe").getByText("安全测试").waitFor();
+    await next.p.getByTitle("主题 · 暖色阅读").waitFor();
+    await next.p.getByText("100%", { exact: true }).waitFor();
+    pass("TEST-405");
     pass("TEST-012");
     const result = JSON.parse(readFileSync("reports/e2e.json", "utf8"));
     writeFileSync("reports/e2e.json", JSON.stringify({ ...result, records }));
