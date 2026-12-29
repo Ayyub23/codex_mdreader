@@ -124,5 +124,23 @@
     "title": "科研公式与绘图",
     "status": "done",
     "requirement": "REQ-021"
+  },
+  {
+    "id": "TASK-022",
+    "title": "标签文档缩放",
+    "status": "done",
+    "requirement": "REQ-022"
+  },
+  {
+    "id": "TASK-023",
+    "title": "护眼主题和自由配色",
+    "status": "done",
+    "requirement": "REQ-023"
+  },
+  {
+    "id": "TASK-024",
+    "title": "多主题管理和 JSON 交换",
+    "status": "done",
+    "requirement": "REQ-024"
   }
 ]

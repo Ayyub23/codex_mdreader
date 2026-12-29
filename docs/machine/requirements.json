@@ -57,7 +57,7 @@
     "id": "REQ-010",
     "title": "主题与缩放",
     "status": "done",
-    "acceptance": "连续点两次主题按钮并确认深色界面。"
+    "acceptance": "从主题菜单选择深色并确认界面切换。"
   },
   {
     "id": "REQ-011",
@@ -124,5 +124,23 @@
     "title": "科研公式与绘图",
     "status": "done",
     "acceptance": "逐项检查常见语法、受限绘图和导出。"
+  },
+  {
+    "id": "REQ-022",
+    "title": "标签文档缩放",
+    "status": "done",
+    "acceptance": "检查三种入口、上下限、拖动合并与重开恢复。"
+  },
+  {
+    "id": "REQ-023",
+    "title": "护眼主题和自由配色",
+    "status": "done",
+    "acceptance": "切换纸黄及绿豆沙主题，预览和还原分区颜色。"
+  },
+  {
+    "id": "REQ-024",
+    "title": "多主题管理和 JSON 交换",
+    "status": "done",
+    "acceptance": "导出后导入同名副本，验证无效文件及重启恢复。"
   }
 ]

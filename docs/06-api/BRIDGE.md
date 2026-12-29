@@ -19,13 +19,13 @@ tags: ["api"]
 [共享声明](../../src/shared/types.ts) 定义主进程和渲染器的边界。[preload](../../src/preload/bridge.ts) 只暴露 window.reader。v0.1.0 的单文档 Session、draft、closing 和 close 入口已替换，安装包内三个入口需要一起构建。
 
 ~~~ts
-type Position = { mode: number; last: number; top: number; ratio: number }
+type Position = { zoom?: number; mode: number; last: number; top: number; ratio: number }
 type Doc = Position & {
   id: string; path: string; text: string; title: string
   dirty: boolean; baseline: string | null; revision: number
 }
 type Session = {
-  docs: Doc[]; active: string; recent: string[]; theme: string
+  docs: Doc[]; active: string; recent: string[]; theme: string; palettes: SavedTheme[]; generation: number
   transfer?: unknown; message?: string
 }
 ~~~
@@ -42,7 +42,8 @@ id 为本次运行生成的 UUID，空路径表示未命名。mode 为 0 即时�
 |edit|ID、原文、修订号|更新内存和 dirty，350 ms 防抖写入草稿|
 |position|ID、Position、是否补写|保存位置，切换时立即写入变化|
 |ready|ID|目标窗口完成编辑器初始化后确认接管|
-|theme / fullscreen|主题名或无|刷新主题或切换当前窗口全屏|
+|theme / colors|save、import、export 请求及主题库通知|仅成功保存才广播 colors，导入返回候选方案|
+|fullscreen|无|切换当前窗口全屏|
 |export|ID、html 或 pdf、清理后的静态 HTML|异步返回布尔值，取消为假，禁止覆盖已打开的文档|
 |link|HTTP(S) URL|用户确认后打开外部浏览器|
 
@@ -54,6 +55,6 @@ new 创建标签，window 新建独立窗口，open 使用多选对话框，drop
 
 ## 用户目录
 
-- prefs.json 保持 recent 与 theme，兼容旧版。
+- prefs.json 保留 recent，theme 取内置名称或自定义 ID。palettes 保存主题，generation 防止旧窗口覆盖新设置。旧版缺失字段使用空列表与零。position 可传 zoom，书签与异常草稿均不写入。
 - session.json 保存具名文档路径、Position 和 active 标志。启动时按顺序重新读取磁盘内容。
 - draft.json 采用 version 2 和 docs 数组。每项包含 path、title、text。旧版单对象先转换为一项再询问恢复，损坏文件尝试另存副本。没有待保存内容时清理草稿。

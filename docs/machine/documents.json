@@ -33,7 +33,7 @@
       "changelog"
     ],
     "path": "CHANGELOG.md",
-    "sha256": "ac7347c8440cb6ca4073e90518f08fb8d7bd0e5d60dd183f6919c3e133485304"
+    "sha256": "05fc577b2318f5078dfd01221920e2979675e93e417d18a706ca1fbc7bb6b06a"
   },
   {
     "id": "DOC-STATUS",
@@ -51,7 +51,7 @@
       "status"
     ],
     "path": "PROJECT_STATUS.md",
-    "sha256": "2e493e255a8a4349f17abee3650e4e4b2a7475b2546529a1197ec5a7c7ea411e"
+    "sha256": "0b3ded1319d5315448d987efbe29e10b47abc20b630e725898536410ed66c69d"
   },
   {
     "id": "DOC-README",
@@ -298,12 +298,22 @@
         "adr": "ADR-005",
         "release": "REL-001",
         "status": "done",
-        "acceptance": "连续点两次主题按钮并确认深色界面。",
+        "acceptance": "从主题菜单选择深色并确认界面切换。",
         "sources": [
-          "src/styles/app.css"
+          "src/styles/app.css",
+          "src/styles/article.css",
+          "src/renderer/app.tsx",
+          "src/renderer/themes.tsx",
+          "src/shared/themes.ts",
+          "src/shared/types.ts",
+          "src/preload/bridge.ts",
+          "src/main/index.ts"
         ],
         "testPaths": [
-          "tests/e2e/run.mjs"
+          "tests/e2e/run.mjs",
+          "tests/e2e/colors.mjs",
+          "tests/e2e/updates.mjs",
+          "tests/unit/themes.test.ts"
         ]
       },
       {
@@ -633,10 +643,106 @@
           "tests/integration/v03.test.ts",
           "tests/e2e/updates.mjs"
         ]
+      },
+      {
+        "id": "REQ-022",
+        "title": "标签文档缩放",
+        "task": "TASK-022",
+        "module": "MOD-010",
+        "tests": [
+          "TEST-401",
+          "TEST-404",
+          "TEST-405"
+        ],
+        "log": "LOG-20261229-002",
+        "adr": "ADR-013",
+        "release": "REL-004",
+        "status": "done",
+        "acceptance": "检查三种入口、上下限、拖动合并与重开恢复。",
+        "sources": [
+          "src/styles/app.css",
+          "src/styles/article.css",
+          "src/renderer/app.tsx",
+          "src/renderer/themes.tsx",
+          "src/shared/themes.ts",
+          "src/shared/types.ts",
+          "src/preload/bridge.ts",
+          "src/main/index.ts"
+        ],
+        "testPaths": [
+          "tests/e2e/run.mjs",
+          "tests/e2e/colors.mjs",
+          "tests/e2e/updates.mjs",
+          "tests/unit/themes.test.ts"
+        ]
+      },
+      {
+        "id": "REQ-023",
+        "title": "护眼主题和自由配色",
+        "task": "TASK-023",
+        "module": "MOD-010",
+        "tests": [
+          "TEST-402",
+          "TEST-404",
+          "TEST-406"
+        ],
+        "log": "LOG-20261229-002",
+        "adr": "ADR-013",
+        "release": "REL-004",
+        "status": "done",
+        "acceptance": "切换纸黄及绿豆沙主题，预览和还原分区颜色。",
+        "sources": [
+          "src/styles/app.css",
+          "src/styles/article.css",
+          "src/renderer/app.tsx",
+          "src/renderer/themes.tsx",
+          "src/shared/themes.ts",
+          "src/shared/types.ts",
+          "src/preload/bridge.ts",
+          "src/main/index.ts"
+        ],
+        "testPaths": [
+          "tests/e2e/run.mjs",
+          "tests/e2e/colors.mjs",
+          "tests/e2e/updates.mjs",
+          "tests/unit/themes.test.ts"
+        ]
+      },
+      {
+        "id": "REQ-024",
+        "title": "多主题管理和 JSON 交换",
+        "task": "TASK-024",
+        "module": "MOD-010",
+        "tests": [
+          "TEST-403",
+          "TEST-405",
+          "TEST-407"
+        ],
+        "log": "LOG-20261229-002",
+        "adr": "ADR-013",
+        "release": "REL-004",
+        "status": "done",
+        "acceptance": "导出后导入同名副本，验证无效文件及重启恢复。",
+        "sources": [
+          "src/styles/app.css",
+          "src/styles/article.css",
+          "src/renderer/app.tsx",
+          "src/renderer/themes.tsx",
+          "src/shared/themes.ts",
+          "src/shared/types.ts",
+          "src/preload/bridge.ts",
+          "src/main/index.ts"
+        ],
+        "testPaths": [
+          "tests/e2e/run.mjs",
+          "tests/e2e/colors.mjs",
+          "tests/e2e/updates.mjs",
+          "tests/unit/themes.test.ts"
+        ]
       }
     ],
     "path": "docs/01-requirements/REQUIREMENTS.md",
-    "sha256": "46a7bf939bff0bf237683b44ad8fdb0f50843570c1f899d9aabaa490e5c299b0"
+    "sha256": "160f06a7727815cba597de592620c2375737106fe52325aedd67a21d5d757644"
   },
   {
     "id": "DOC-ARCH",
@@ -708,7 +814,7 @@
       "roadmap"
     ],
     "path": "docs/04-development/ROADMAP.md",
-    "sha256": "6d559c32ac20ab2d5c53c3f1a38b636e38349afca4e73f547d24ffb51a51a3a3"
+    "sha256": "c6467b22def89db912ca2517a0eeac1847857fa6f9bcbc0a18002a2339ffe344"
   },
   {
     "id": "MOD-003",
@@ -1042,22 +1148,35 @@
     "status": "active",
     "version": "0.1.0",
     "created": "2026-12-21",
-    "updated": "2026-12-21",
+    "updated": "2026-12-29",
     "related_requirements": [
-      "REQ-010"
+      "REQ-010",
+      "REQ-022",
+      "REQ-023",
+      "REQ-024"
     ],
     "related_modules": [],
     "source_paths": [
-      "src/styles/app.css"
+      "src/styles/app.css",
+      "src/styles/article.css",
+      "src/renderer/app.tsx",
+      "src/renderer/themes.tsx",
+      "src/shared/themes.ts",
+      "src/shared/types.ts",
+      "src/preload/bridge.ts",
+      "src/main/index.ts"
     ],
     "test_paths": [
-      "tests/e2e/run.mjs"
+      "tests/e2e/run.mjs",
+      "tests/e2e/colors.mjs",
+      "tests/e2e/updates.mjs",
+      "tests/unit/themes.test.ts"
     ],
     "tags": [
       "module"
     ],
     "path": "docs/05-modules/theme.md",
-    "sha256": "437f41733307780fc8f4203ce2c6012131520e012654d167a667896b156f2086"
+    "sha256": "fc6ddf99c4091e8e2c83aadc535650d4dd76a84e0e5bd7d020020e5595eb9031"
   },
   {
     "id": "MOD-013",
@@ -1113,7 +1232,7 @@
       "api"
     ],
     "path": "docs/06-api/BRIDGE.md",
-    "sha256": "4c037af02c69091ec5b81b4900ac574373c8f46415b1ef9cdc3e9288a52084b9"
+    "sha256": "e896970454676382621cc4747935327595f528981e8ec1747decdd50ea0c1503"
   },
   {
     "id": "DOC-TEST",
@@ -1138,7 +1257,7 @@
       "testing"
     ],
     "path": "docs/07-testing/TEST_PLAN.md",
-    "sha256": "3396806d86819ac22a1810e1df50c74a3b411f42067146f531a2229ad949cc2e"
+    "sha256": "dca7ffc3d97fda1145082559094d64132c071a2183ab3106e449ccf7399f924e"
   },
   {
     "id": "DOC-BUILD",
@@ -1193,7 +1312,7 @@
       "guide"
     ],
     "path": "docs/09-user-guide/USER_GUIDE.md",
-    "sha256": "ca3e7416665e2098f4a13ab0818bab040fdc18ccb958bab2c1c9d623b9f41c5e"
+    "sha256": "56d4ed6ef176a731344c37c0a0627283dbe6c7d3d95f66d5db288a00839621f0"
   },
   {
     "id": "DOC-BUG",
@@ -1461,6 +1580,30 @@
     ],
     "path": "docs/adr/ADR-012.md",
     "sha256": "3bf47073b31c733755a066daf9a4de78dcd188d226662b34efa1ce64271599aa"
+  },
+  {
+    "id": "ADR-013",
+    "title": "分离标签缩放、调色草稿和已保存主题",
+    "type": "decision",
+    "status": "accepted",
+    "version": "0.3.0",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "related_requirements": [
+      "REQ-022",
+      "REQ-023",
+      "REQ-024"
+    ],
+    "related_modules": [
+      "MOD-010"
+    ],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "decision"
+    ],
+    "path": "docs/adr/ADR-013.md",
+    "sha256": "4701ef42b5f0e9f2ad9afe377dbb63914d6cec1243c5781ccc9b04629fd80204"
   },
   {
     "id": "LOG-20261221-001",
@@ -1738,6 +1881,30 @@
     "sha256": "c5c89778d297af2d5a75c91ef56d7c21dd779fd8d55f6a709e51cf055b34e395"
   },
   {
+    "id": "LOG-20261229-002",
+    "title": "缩放、护眼主题和主题交换",
+    "type": "log",
+    "status": "active",
+    "version": "0.3.0",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "related_requirements": [
+      "REQ-022",
+      "REQ-023",
+      "REQ-024"
+    ],
+    "related_modules": [
+      "MOD-010"
+    ],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "log"
+    ],
+    "path": "docs/devlog/2026-12/2026-12-29-002-reading.md",
+    "sha256": "fb6c5313478620c78f569b66a9dd90bcf32700c06229b52c7efadc52f32f6d35"
+  },
+  {
     "id": "RPT-002",
     "title": "v0.2.0 独立复现与校验",
     "type": "report",
@@ -1781,6 +1948,30 @@
     ],
     "path": "docs/releases/REPRODUCTION.md",
     "sha256": "97fc197991f3b57c192ade0c1d36021bbc3410e8b4e05e475bfb20fb7c24232d"
+  },
+  {
+    "id": "REL-004",
+    "title": "未发布的阅读设置更新",
+    "type": "release",
+    "status": "active",
+    "version": "0.3.0",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "related_requirements": [
+      "REQ-022",
+      "REQ-023",
+      "REQ-024"
+    ],
+    "related_modules": [
+      "MOD-010"
+    ],
+    "source_paths": [],
+    "test_paths": [],
+    "tags": [
+      "release"
+    ],
+    "path": "docs/releases/reading-settings.md",
+    "sha256": "60eae06d5936b1b667aaf70e97c6be584d0e1d9d0fe4dbd56216e502a62f4219"
   },
   {
     "id": "REL-001",

@@ -331,22 +331,35 @@
     "status": "active",
     "version": "0.1.0",
     "created": "2026-12-21",
-    "updated": "2026-12-21",
+    "updated": "2026-12-29",
     "related_requirements": [
-      "REQ-010"
+      "REQ-010",
+      "REQ-022",
+      "REQ-023",
+      "REQ-024"
     ],
     "related_modules": [],
     "source_paths": [
-      "src/styles/app.css"
+      "src/styles/app.css",
+      "src/styles/article.css",
+      "src/renderer/app.tsx",
+      "src/renderer/themes.tsx",
+      "src/shared/themes.ts",
+      "src/shared/types.ts",
+      "src/preload/bridge.ts",
+      "src/main/index.ts"
     ],
     "test_paths": [
-      "tests/e2e/run.mjs"
+      "tests/e2e/run.mjs",
+      "tests/e2e/colors.mjs",
+      "tests/e2e/updates.mjs",
+      "tests/unit/themes.test.ts"
     ],
     "tags": [
       "module"
     ],
     "path": "docs/05-modules/theme.md",
-    "sha256": "437f41733307780fc8f4203ce2c6012131520e012654d167a667896b156f2086"
+    "sha256": "fc6ddf99c4091e8e2c83aadc535650d4dd76a84e0e5bd7d020020e5595eb9031"
   },
   {
     "id": "MOD-013",
