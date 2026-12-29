@@ -353,9 +353,9 @@
     "title": "窗口、标签与文档归属",
     "type": "module",
     "status": "active",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "created": "2026-12-28",
-    "updated": "2026-12-28",
+    "updated": "2026-12-29",
     "related_requirements": [
       "REQ-014",
       "REQ-015"
@@ -379,6 +379,6 @@
       "module"
     ],
     "path": "docs/05-modules/workspace.md",
-    "sha256": "a961a600ae618dc46177570e128a58c2400282aead5d3c2e06815e028be7579e"
+    "sha256": "6907cdbaceba7d6185daa71c1ca1da1367a9de9db0c4a469ed2cd70757d36208"
   }
 ]

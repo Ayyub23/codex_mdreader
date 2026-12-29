@@ -3,9 +3,9 @@ id: "MOD-013"
 title: "窗口、标签与文档归属"
 type: "module"
 status: "active"
-version: "0.2.0"
+version: "0.3.0"
 created: "2026-12-28"
-updated: "2026-12-28"
+updated: "2026-12-29"
 related_requirements: ["REQ-014","REQ-015"]
 related_modules: ["MOD-003","MOD-005","MOD-006"]
 source_paths: ["src/services/workspace.ts","src/renderer/app.tsx","src/main/index.ts","src/editor/create.ts"]
@@ -71,8 +71,10 @@ sequenceDiagram
 
 ## 11. 限制
 
-仅支持移到新窗口；不支持同一文档多处同步编辑。重启保留阅读位置，进程内撤销记录不会持久化。大量标签会占用额外内存。
+支持拖出拆窗和拖回标签栏合并。同一文档仍只归一个窗口编辑。重启保留阅读位置，进程内撤销记录不会持久化。大量标签会占用额外内存。
 
 ## 12. 修改历史
+
+v0.3.0 合并到已有窗口时失败只撤回待移入标签。见[移交流程](navigation-math.md)，用例 TEST-303、304。
 
 v0.2.0 引入。决策 ADR-010，日志 LOG-20261228-002，提交 3e353b1。
