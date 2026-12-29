@@ -1,3 +1,4 @@
+import type { Config, MathState, Request, Source } from "./math";
 export type Position = { mode: number; last: number; top: number; ratio: number };
 export type Doc = Position & {
   id: string;
@@ -7,12 +8,15 @@ export type Doc = Position & {
   dirty: boolean;
   baseline: string | null;
   revision: number;
+  custom?: Config;
 };
 export type Session = {
+  math: MathState;
   docs: Doc[];
   active: string;
   recent: string[];
   theme: string;
+  nonce?: string;
   transfer?: unknown;
   message?: string;
 };
@@ -35,6 +39,7 @@ export type Action =
   | "quit"
   | "select";
 export type Bridge = {
+  math(id: string, request: Request): Promise<Source[] | undefined>;
   tree(id: string, up: number, expanded: string[], query: string): Promise<TreeResult>;
   strip(value: Strip): void;
   hover(point: Point | null): void;
@@ -44,7 +49,7 @@ export type Bridge = {
   edit(id: string, text: string, revision: number): void;
   position(id: string, value: Position, flush: boolean): void;
   session(fn: (s: Session) => void): void;
-  ready(id: string): void;
+  ready(id: string, nonce: string): void;
   theme(value: string): void;
   fullscreen(): void;
   export(id: string, kind: "pdf" | "html", html: string): Promise<boolean>;

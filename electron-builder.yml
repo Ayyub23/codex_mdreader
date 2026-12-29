@@ -1,14 +1,22 @@
 appId: cn.mdreader.desktop
 productName: MDReader
 directories:
-  output: release
+  output: release/v0.3.0
 files:
   - dist/**/*
 extraResources:
   - examples
 win:
-  target: zip
+  target: [zip, nsis]
   signAndEditExecutable: false
 artifactName: MDReader-Windows-x64.zip
+nsis:
+  artifactName: MDReader-Setup-0.3.0-x64.exe
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  perMachine: false
+  allowElevation: false
+  shortcutName: MDReader（安装版）
+  differentialPackage: false
 npmRebuild: false
 electronDist: node_modules/electron/dist

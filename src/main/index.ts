@@ -1,6 +1,7 @@
+import { mathAction, stateFor, initMath, migrate } from "./math";
 import { listMarkdown, member } from "../services/tree";
 import type { Strip, Point } from "../shared/types";
-import { app, BrowserWindow, dialog, ipcMain, net, protocol, shell, session } from "electron";
+import { screen, app, BrowserWindow, dialog, ipcMain, net, protocol, shell, session } from "electron";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -40,7 +41,15 @@ type Desk = {
   initialized: boolean;
   message?: string;
 };
-type Move = { index?: number; from: Desk; to: Desk; doc: Doc; state: unknown; timer: NodeJS.Timeout };
+type Move = {
+  nonce: string;
+  index?: number;
+  from: Desk;
+  to: Desk;
+  doc: Doc;
+  state: unknown;
+  timer: NodeJS.Timeout;
+};
 let moving: Move | undefined;
 const desks = new Map<number, Desk>();
 let last: Desk | undefined,
@@ -69,8 +78,10 @@ function snapshot(w: Desk): Session {
   if (stage) docs.splice(stage.index!, 0, stage.doc);
   return {
     ...settings,
+    math: stateFor(stage?.doc ?? find(w, w.active)!),
     docs,
     active: stage?.doc.id ?? w.active,
+    nonce: w === moving?.to ? moving.nonce : undefined,
     transfer: w === moving?.to ? moving.state : undefined,
     message,
   };
@@ -163,6 +174,7 @@ function save(w: Desk, d: Doc, as = false) {
       return false;
   }
   write(file, d.text);
+  guard(() => migrate(d, file));
   if (isWeb(d.path) !== isWeb(file)) d.mode = d.last = isWeb(file) ? 2 : 0;
   d.path = file;
   d.title = path.basename(file);
@@ -264,6 +276,7 @@ function restore(w: Desk) {
           d = documentFor(item.path, item.text);
           add(w, d);
         }
+        d.custom = item.custom;
         d.text = item.text;
         d.baseline = null;
         d.dirty = true;
@@ -385,15 +398,36 @@ function drag(w: Desk, d: Doc, arg: { point: Point; state: unknown }) {
     return;
   }
   flush();
-  moving = { from: w, to: target, doc: d, state: arg.state, index, timer: setTimeout(abortMove, 15000) };
+  moving = {
+    nonce: randomUUID(),
+    from: w,
+    to: target,
+    doc: d,
+    state: arg.state,
+    index,
+    timer: setTimeout(abortMove, 15000),
+  };
   send(target);
 }
 function split(w: Desk, d: Doc, state: unknown, point?: Point) {
   flush();
   const to = desk();
-  if (point) to.win.setPosition(Math.round(point.x - 100), Math.round(point.y - 45));
+  if (point) {
+    const area = screen.getDisplayNearestPoint({
+      x: Math.round(point.x),
+      y: Math.round(point.y),
+    }).workArea;
+    const width = Math.min(1000, area.width),
+      height = Math.min(760, area.height);
+    to.win.setBounds({
+      width,
+      height,
+      x: Math.round(Math.max(area.x, Math.min(area.x + area.width - width, point.x - 100))),
+      y: Math.round(Math.max(area.y, Math.min(area.y + area.height - height, point.y - 45))),
+    });
+  }
   add(to, d);
-  moving = { from: w, to, doc: d, state, timer: setTimeout(abortMove, 15000) };
+  moving = { nonce: randomUUID(), from: w, to, doc: d, state, timer: setTimeout(abortMove, 15000) };
   launch(to);
 }
 function argumentsFor(argv: string[], cwd = process.cwd()) {
@@ -457,13 +491,29 @@ else {
             dest && "target" in dest && dest.target === t ? dest.line : null,
           );
     });
+    guard(initMath);
+    ipcMain.handle("math", (e, id, r) => {
+      const w = owner(e.sender.id),
+        d = find(w, id);
+      if (!d || moving || quitting || w.active !== id) throw Error("请等待标签切换完成");
+      return mathAction(w.win, d, r, () => {
+        guard(flush);
+        for (const t of windows()) send(t);
+      });
+    });
     ipcMain.handle("init", (e) => {
       const w = owner(e.sender.id);
       w.initialized = true;
       return snapshot(w);
     });
-    ipcMain.on("ready", (e, id) => {
-      if (!moving || moving.to.win.webContents !== e.sender || id !== moving.doc.id) return;
+    ipcMain.on("ready", (e, id, nonce) => {
+      if (
+        !moving ||
+        moving.nonce !== nonce ||
+        moving.to.win.webContents !== e.sender ||
+        id !== moving.doc.id
+      )
+        return;
       const { from, to, doc, timer } = moving;
       clearTimeout(timer);
       if (moving.index !== undefined) {

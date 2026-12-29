@@ -1,3 +1,8 @@
+import { Manager } from "./manager";
+import { applyMath } from "../markdown/science";
+import { detect } from "../markdown/parser";
+import { refreshMath } from "../editor/live";
+import { group, initial, effective } from "../shared/math";
 import { Tree } from "./tree";
 import { useLayoutEffect, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -106,6 +111,23 @@ function App() {
   const dark = theme === "深色" || (theme === "系统" && system),
     web = isHTML(doc.path);
   const timer = useRef(0);
+  const [manager, setManager] = useState(false),
+    [math, setMath] = useState(initial),
+    [missing, setMissing] = useState<string[]>([]),
+    [warning, setWarning] = useState(""),
+    [ignored, ignore] = useState(""),
+    [installing, setInstalling] = useState(false);
+  const token = doc.id + missing.join() + warning;
+  async function install() {
+    setInstalling(true);
+    try {
+      await api.math(doc.id, { op: "install", names: missing });
+    } catch (e) {
+      tell(String(e));
+    } finally {
+      setInstalling(false);
+    }
+  }
   function tell(message: string) {
     setNotice(message);
     clearTimeout(timer.current);
@@ -133,6 +155,13 @@ function App() {
     const d = s.docs.find((t) => t.id === s.active)!;
     const old = view.current;
     const switching = prev.id !== d.id;
+    applyMath(s.math);
+    setMath(s.math);
+    if (switching) {
+      setMissing([]);
+      setWarning("");
+      setManager(false);
+    } else old?.dispatch({ effects: refreshMath.of(null) });
     if (old && switching) {
       if (s.docs.some((t) => t.id === prev.id)) {
         remember(true);
@@ -175,7 +204,7 @@ function App() {
       cache.current.delete(d.id);
       view.current = v;
       v.focus();
-      if (s.transfer) api.ready(d.id);
+      if (s.transfer && s.nonce) api.ready(d.id, s.nonce);
       const top = saved?.top ?? d.top;
       v.scrollDOM.addEventListener("scroll", () => {
         if (view.current === v) remember();
@@ -274,7 +303,24 @@ function App() {
               };
             }),
           );
-        } else setOutline(headings(doc.text));
+        } else {
+          setOutline(headings(doc.text));
+          const { names, ambiguous } = detect(doc.text),
+            cfg = effective(math);
+          const disabled = names.filter((n) => !cfg.enabled[n]);
+          setMissing(names.filter((n) => cfg.enabled[n] && !math.installed[group(n)]));
+          setWarning(
+            ambiguous
+              ? "无法判断 \\qty，请检查单位或括号"
+              : disabled.length
+                ? "已禁用 " + disabled.join("、")
+                : "",
+          );
+        }
+        if (web) {
+          setWarning("");
+          setMissing([]);
+        }
         if (mode === 2) {
           const src = await page(doc.text, web, dark, doc.id);
           if (!stale && frame.current) frame.current.srcdoc = src;
@@ -287,7 +333,7 @@ function App() {
       stale = true;
       clearTimeout(t);
     };
-  }, [doc.id, doc.text, doc.path, mode, dark]);
+  }, [doc.id, doc.text, doc.path, mode, dark, math]);
   const keyHandler = useRef<(e: KeyboardEvent) => void>(() => {});
   function loaded() {
     const el = frame.current,
@@ -546,6 +592,7 @@ function App() {
       )}
       {menu && (
         <section>
+          <button onClick={() => setManager(true)}>LaTeX 扩展与宏</button>
           <button onClick={() => file("window")}>
             新建窗口 <small>Ctrl+Shift+N</small>
           </button>
@@ -564,6 +611,22 @@ function App() {
             退出全部窗口 <small>Ctrl+Q</small>
           </button>
         </section>
+      )}
+      {manager && <Manager id={doc.id} state={math} close={() => setManager(false)} />}
+      {!web && (missing.length > 0 || warning) && ignored !== token && (
+        <div className="missing">
+          <span>
+            {missing.length ? "缺少 " + missing.join("、") + "  " : ""}
+            {warning}
+          </span>
+          {!!missing.length && (
+            <button disabled={installing} onClick={install}>
+              {installing ? "安装中…" : "一键安装"}
+            </button>
+          )}
+          <button onClick={() => setManager(true)}>管理扩展</button>
+          <button onClick={() => ignore(token)}>忽略</button>
+        </div>
       )}
       <main>
         {side && (

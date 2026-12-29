@@ -1,4 +1,4 @@
-import { StateField, type EditorState } from "@codemirror/state";
+import { StateEffect, StateField, type EditorState } from "@codemirror/state";
 import { Decoration, EditorView, WidgetType } from "@codemirror/view";
 import { blocks } from "../markdown/parser";
 import { interact, clean, diagrams } from "../preview/render";
@@ -38,9 +38,14 @@ function decorate(state: EditorState, parts = blocks(state.doc.toString())) {
   }
   return { parts, set: Decoration.set(items) };
 }
+export const refreshMath = StateEffect.define<null>();
 export const live = StateField.define({
   create: (s) => decorate(s),
   update: (prev, tr) =>
-    tr.docChanged ? decorate(tr.state) : tr.selection ? decorate(tr.state, prev.parts) : prev,
+    tr.docChanged || tr.effects.some((e) => e.is(refreshMath))
+      ? decorate(tr.state)
+      : tr.selection
+        ? decorate(tr.state, prev.parts)
+        : prev,
   provide: (field) => EditorView.decorations.from(field, (v) => v.set),
 });

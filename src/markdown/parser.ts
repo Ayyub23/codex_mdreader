@@ -1,4 +1,5 @@
-import { formula } from "./formula";
+import { needs } from "./science";
+import { formula, wrapFence } from "./formula";
 import MarkdownIt from "markdown-it";
 import footnote from "markdown-it-footnote";
 import tasks from "markdown-it-task-lists";
@@ -18,6 +19,26 @@ export const md = new MarkdownIt({
     throwOnError: false,
   })
   .use(formula);
+export function detect(text: string) {
+  const names = new Set<string>();
+  let ambiguous = false;
+  for (const t of md.parse(text, {})) {
+    for (const item of [t, ...(t.children ?? [])]) {
+      const lang = item.info?.trim();
+      const src =
+        item.type === "fence" && ["math", "tikz", "chemfig"].includes(lang)
+          ? wrapFence(lang, item.content)
+          : ["math_inline", "math_inline_block", "display_formula", "slash_formula"].includes(item.type)
+            ? item.content
+            : "";
+      if (!src) continue;
+      for (const n of needs(src)) names.add(n);
+      if (/\\qty\b/.test(src) && !needs(src).some((x) => x === "siunitx" || x === "physics"))
+        ambiguous = true;
+    }
+  }
+  return { names: [...names], ambiguous };
+}
 export function headings(text: string) {
   const tokens = md.parse(text, {});
   return tokens.flatMap((t, i) =>

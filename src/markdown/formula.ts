@@ -1,4 +1,5 @@
 import type MarkdownIt from "markdown-it";
+import { prepare } from "./science";
 import katex from "katex";
 
 function closing(s: string, delimiter: string, start: number) {
@@ -15,15 +16,26 @@ function closing(s: string, delimiter: string, start: number) {
 export function formula(md: InstanceType<typeof MarkdownIt>) {
   function render(src: string, displayMode: boolean, raw: string) {
     try {
-      return katex.renderToString(src, {
+      const item = prepare(src);
+      if (item.html) return item.html;
+      return katex.renderToString(item.src, {
+        macros: item.macros,
+        maxExpand: 500,
         displayMode,
         trust: false,
         throwOnError: true,
         strict: "ignore",
         maxSize: 30,
       });
-    } catch {
-      return '<code class="math-source">' + md.utils.escapeHtml(raw) + "</code>";
+    } catch (error) {
+      const reason = error instanceof Error ? error.message : "语法不支持";
+      return (
+        '<code class="math-source" title="' +
+        md.utils.escapeHtml(reason) +
+        '">' +
+        md.utils.escapeHtml(raw) +
+        "</code>"
+      );
     }
   }
   // Keep the dollar tokenizer for prose. Only a paired terminator can own a block.
@@ -78,7 +90,13 @@ export function formula(md: InstanceType<typeof MarkdownIt>) {
     render(ts[i].content, true, "$$" + ts[i].content + "$$");
   const fence = md.renderer.rules.fence!;
   md.renderer.rules.fence = (ts, i, opts, env, self) =>
-    ts[i].info.trim() === "math"
-      ? render(ts[i].content, true, ts[i].content)
+    ["math", "tikz", "chemfig"].includes(ts[i].info.trim())
+      ? render(wrapFence(ts[i].info.trim(), ts[i].content), true, ts[i].content)
       : fence(ts, i, opts, env, self);
+}
+export function wrapFence(lang: string, src: string) {
+  if (lang === "tikz" && !src.includes("\\begin{tikzpicture}"))
+    return "\\begin{tikzpicture}" + src + "\\end{tikzpicture}";
+  if (lang === "chemfig" && !src.includes("\\chemfig")) return "\\chemfig{" + src.trim() + "}";
+  return src;
 }

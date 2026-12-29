@@ -1,5 +1,5 @@
 import { _electron } from "playwright";
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import assert from "node:assert/strict";
@@ -76,6 +76,84 @@ export async function updates(exe, pass) {
     await p.locator("footer .changed").waitFor({ state: "hidden" });
     assert.equal(readFileSync(a, "utf8"), "# 入口\n\n正文");
     pass("TEST-303");
+    await p.locator(".cm-content").focus();
+    await p.keyboard.press("Control+a");
+    await p.keyboard.insertText(
+      "# 实验\n\n$\\ce{H2O}$ 和 $\\myenergy$\n\n$$\\chemfig{CH_3-CH_2-OH}$$\n\n$$\\qty{300}{\\kelvin}+\\dv{f}{x}$$",
+    );
+    await p.locator(".missing").waitFor();
+    const open = async () => {
+      await p.getByTitle("更多", { exact: true }).click();
+      await p.getByText("LaTeX 扩展与宏", { exact: true }).click();
+    };
+    const choose = (files) =>
+      app.evaluate(({ dialog }, names) => {
+        dialog.showOpenDialogSync = () => names;
+      }, files);
+    await choose(
+      ["mhchem", "physics", "siunitx", "drawing"].map((x) =>
+        path.resolve("release/v0.3.0/extensions/" + x + ".mdrpkg"),
+      ),
+    );
+    await p.getByText("管理扩展").click();
+    await p.getByText("本地安装").click();
+    await p.getByText("卸载 0.3.0").first().waitFor();
+    await p.locator(".missing").waitFor({ state: "hidden" });
+    pass("TEST-306");
+    const tex = path.join(root, "a.tex"),
+      json = path.join(root, "b.json");
+    writeFileSync(tex, "\\newcommand{\\myenergy}{E}");
+    writeFileSync(json, JSON.stringify({ "\\myenergy": "\\Delta G" }));
+    await choose([tex, json]);
+    await p.getByText("导入 .tex / JSON").click();
+    await p.getByText("全部采用新定义").click();
+    await p.getByText("确认导入").click();
+    await p.getByText("设置已保存").waitFor();
+    await p.screenshot({ path: "reports/extensions.png" });
+    const exported = path.join(root, "config.json");
+    await app.evaluate(({ dialog }, target) => {
+      dialog.showSaveDialogSync = () => target;
+    }, exported);
+    await p.getByText("导出完整 JSON").click();
+    await p.getByTitle("关闭设置").click();
+    await p.keyboard.press("Control+3");
+    const f = p.frameLocator("iframe");
+    await f.locator("svg.science").waitFor();
+    await f.locator(".katex").nth(2).waitFor();
+    assert.equal(await f.locator(".math-source").count(), 0);
+    assert.equal(JSON.parse(readFileSync(exported, "utf8")).macros["\\myenergy"], "\\Delta G");
+    pass("TEST-309");
+    await open();
+    await p.getByLabel("chemfig 状态").selectOption("false");
+    await p.getByText("设置已保存").waitFor();
+    await p.getByTitle("关闭设置").click();
+    await f.locator(".math-source").waitFor();
+    await open();
+    await p.getByLabel("chemfig 状态").selectOption("inherit");
+    await p.getByText("设置已保存").waitFor();
+    await p.getByTitle("关闭设置").click();
+    await f.locator("svg.science").waitFor();
+    assert.equal(readFileSync(a, "utf8"), "# 入口\n\n正文");
+    await p.locator(".cm-content").focus();
+    await p.keyboard.press("Control+a");
+    await p.keyboard.insertText(readFileSync(path.resolve("examples/科研扩展.md"), "utf8"));
+    await f.locator(".science").nth(1).waitFor();
+    assert.equal(await f.locator(".math-source").count(), 0);
+    for (const ext of ["html", "pdf"]) {
+      const target = path.join(root, "export." + ext);
+      await app.evaluate(({ dialog }, destination) => {
+        dialog.showSaveDialogSync = () => destination;
+      }, target);
+      await p.getByTitle("更多", { exact: true }).click();
+      await p.getByText("导出 " + ext.toUpperCase(), { exact: true }).click();
+      for (let n = 0; n < 80 && !existsSync(target); n++) await p.waitForTimeout(150);
+      const bytes = readFileSync(target);
+      if (ext === "html") {
+        assert.ok(bytes.toString().includes("polyline"));
+        assert.ok(bytes.toString().includes("CH₃"));
+      } else assert.equal(bytes.subarray(0, 4).toString(), "%PDF");
+    }
+    pass("TEST-313");
   } finally {
     await app.evaluate(({ app }) => app.exit(0)).catch(() => {});
     await app.close().catch(() => {});

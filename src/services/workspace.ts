@@ -33,7 +33,7 @@ export function bookmark(d: Doc, active = false): Saved {
   const { path, mode, last, top, ratio } = d;
   return { path, mode, last, top, ratio, active };
 }
-export function readDrafts(file: string): Pick<Doc, "path" | "text" | "title">[] {
+export function readDrafts(file: string): Pick<Doc, "path" | "text" | "title" | "custom">[] {
   if (!fs.existsSync(file)) return [];
   const raw = JSON.parse(fs.readFileSync(file, "utf8"));
   const list = raw.version === 2 ? raw.docs : [raw];
@@ -45,7 +45,9 @@ export function readDrafts(file: string): Pick<Doc, "path" | "text" | "title">[]
   return list;
 }
 export function writeDrafts(file: string, docs: Doc[]) {
-  const dirty = docs.filter((d) => d.dirty).map(({ path, text, title }) => ({ path, text, title }));
+  const dirty = docs
+    .filter((d) => d.dirty)
+    .map(({ path, text, title, custom }) => ({ path, text, title, custom }));
   if (dirty.length) write(file, JSON.stringify({ version: 2, docs: dirty }));
   else fs.rmSync(file, { force: true });
 }
