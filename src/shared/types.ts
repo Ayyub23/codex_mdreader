@@ -1,5 +1,5 @@
 import type { Config, MathState, Request, Source } from "./math";
-export type Position = { mode: number; last: number; top: number; ratio: number };
+export type Position = { zoom?: number; mode: number; last: number; top: number; ratio: number };
 export type Doc = Position & {
   id: string;
   path: string;

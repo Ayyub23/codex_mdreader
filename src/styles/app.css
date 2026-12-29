@@ -560,3 +560,16 @@ dialog select {
 .math-source {
   border-bottom: 1px dotted #c26b32;
 }
+
+.zoom-controls {
+  display: flex;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.zoom-controls button {
+  padding: 4px 8px;
+  justify-content: center;
+}
+.zoom-controls button:nth-child(2) {
+  min-width: 53px;
+}

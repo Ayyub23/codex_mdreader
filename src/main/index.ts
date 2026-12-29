@@ -536,6 +536,7 @@ else {
       d.last = p.last;
       d.top = p.top;
       d.ratio = p.ratio;
+      d.zoom = p.zoom;
       if (persist) guard(flush);
     });
     ipcMain.on("edit", (e, id, text, revision) => {

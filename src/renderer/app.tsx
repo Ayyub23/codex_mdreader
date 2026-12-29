@@ -139,8 +139,25 @@ function App() {
       d = current.current;
     if (!v || !d.id) return;
     d.top = v.scrollDOM.scrollTop;
-    api.position(d.id, { mode: d.mode, last: d.last, top: d.top, ratio: d.ratio }, flush);
+    api.position(d.id, { mode: d.mode, last: d.last, top: d.top, ratio: d.ratio, zoom: d.zoom }, flush);
   }
+  function adjust(step: number) {
+    const d = current.current;
+    d.zoom = step ? Math.min(300, Math.max(50, (d.zoom ?? 100) + step)) : 100;
+    setZoom(d.zoom);
+    remember();
+    view.current?.requestMeasure();
+  }
+  function wheel(e: WheelEvent) {
+    if (!e.ctrlKey || e.altKey || !e.deltaY) return;
+    e.preventDefault();
+    adjust(e.deltaY < 0 ? 10 : -10);
+  }
+  useEffect(() => {
+    const el = host.current!;
+    el.addEventListener("wheel", wheel, { passive: false, capture: true });
+    return () => el.removeEventListener("wheel", wheel, true);
+  }, []);
   function changed(text: string) {
     const d = current.current;
     const next = { ...d, text, revision: d.revision + 1, dirty: text !== d.baseline };
@@ -185,6 +202,7 @@ function App() {
     setMode(d.mode);
     last.current = d.last;
     setRatio(d.ratio);
+    setZoom(d.zoom ?? 100);
     if (s.message) tell(s.message);
     if (busy.current && !switching) view.current?.focus();
     busy.current = false;
@@ -341,6 +359,7 @@ function App() {
       p = el?.contentDocument;
     if (!el || !p || !editor || !p.body) return;
     interact(p.body);
+    p.addEventListener("wheel", wheel, { passive: false, capture: true });
     p.onkeydown = (e) => keyHandler.current(e);
     const scroll = p.scrollingElement!;
     let source: Element | null = null,
@@ -417,10 +436,10 @@ function App() {
         f: () => (e.shiftKey ? setFocus(!focus) : find()),
         h: find,
         l: () => setSide(!side),
-        "=": () => setZoom(Math.min(160, zoom + 10)),
-        "+": () => setZoom(Math.min(160, zoom + 10)),
-        "-": () => setZoom(Math.max(70, zoom - 10)),
-        "0": () => setZoom(100),
+        "=": () => adjust(10),
+        "+": () => adjust(10),
+        "-": () => adjust(-10),
+        "0": () => adjust(0),
       };
       if (Object.hasOwn(actions, k)) {
         e.preventDefault();
@@ -727,7 +746,17 @@ function App() {
         <span style={{ flex: 1 }} />
         {doc.text.replace(/\s/g, "").length} 字<span>UTF-8</span>
         <span>{web ? "HTML" : "Markdown"}</span>
-        <button onClick={() => setZoom(100)}>{zoom}%</button>
+        <div className="zoom-controls">
+          <button title="缩小 Ctrl+-" disabled={zoom === 50} onClick={() => adjust(-10)}>
+            −
+          </button>
+          <button title="恢复 100% Ctrl+0" onClick={() => adjust(0)}>
+            {zoom}%
+          </button>
+          <button title="放大 Ctrl++" disabled={zoom === 300} onClick={() => adjust(10)}>
+            ＋
+          </button>
+        </div>
       </footer>
     </div>
   );
