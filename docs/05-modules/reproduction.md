@@ -61,3 +61,5 @@ TEST-008。执行 pnpm run reproduce。
 ## 12. 修改历史
 
 2026-12-21 · v0.1.0 · ADR-008 · LOG-20261221-009，首版实现。
+
+2026-12-29 · v0.4.0 · 复现脚本将输出、解压及对照路径切换到 release/v0.4.0。见[发行验证](../releases/reading-settings.md)。

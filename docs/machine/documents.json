@@ -51,7 +51,7 @@
       "status"
     ],
     "path": "PROJECT_STATUS.md",
-    "sha256": "076301a589f868e8971d91a96cd3e9717c5b11448c3660914068ed11ed0fb86e"
+    "sha256": "b9e63ec71458911daf9035a8c234a611b00d8f21f4284a1cb263b469990fc88c"
   },
   {
     "id": "DOC-README",
@@ -1091,7 +1091,7 @@
       "module"
     ],
     "path": "docs/05-modules/reproduction.md",
-    "sha256": "3330e20e626b9964095a97abc24809d599e1e3676822edfa133fe79f67436498"
+    "sha256": "99ad3e3c08d00cf64471485bb77306dbbf45fa7ed089f129a531cbc70553b74a"
   },
   {
     "id": "MOD-009",
@@ -1902,7 +1902,7 @@
       "log"
     ],
     "path": "docs/devlog/2026-12/2026-12-29-002-reading.md",
-    "sha256": "fb6c5313478620c78f569b66a9dd90bcf32700c06229b52c7efadc52f32f6d35"
+    "sha256": "02d4a2a0662b18d7de812eedb8f5c7fcd19ae03c266d790abd6279ef46a9664f"
   },
   {
     "id": "RPT-002",
@@ -1971,7 +1971,7 @@
       "release"
     ],
     "path": "docs/releases/reading-settings.md",
-    "sha256": "1a9b96d6d3d30613bde537ea48185ca882ae9b86956a79043d230dbb9b746021"
+    "sha256": "8f63f77a46e744a479baeb8f202201a27f13af6476c34b32010627e24f67e3ac"
   },
   {
     "id": "REL-001",
