@@ -1,3 +1,5 @@
+import { listMarkdown, member } from "../services/tree";
+import type { Strip, Point } from "../shared/types";
 import { app, BrowserWindow, dialog, ipcMain, net, protocol, shell, session } from "electron";
 import fs from "node:fs";
 import path from "node:path";
@@ -28,14 +30,23 @@ const prefs = local("prefs"),
   draft = local("draft"),
   resume = local("session");
 let settings: { recent: string[]; theme: string } = { recent: [], theme: "系统" };
-type Desk = { win: BrowserWindow; docs: Doc[]; active: string; initialized: boolean; message?: string };
-type Move = { from: Desk; to: Desk; doc: Doc; state: unknown; timer: NodeJS.Timeout };
+type Desk = {
+  strip?: Strip;
+  scan?: number;
+  order?: number;
+  win: BrowserWindow;
+  docs: Doc[];
+  active: string;
+  initialized: boolean;
+  message?: string;
+};
+type Move = { index?: number; from: Desk; to: Desk; doc: Doc; state: unknown; timer: NodeJS.Timeout };
 let moving: Move | undefined;
 const desks = new Map<number, Desk>();
 let last: Desk | undefined,
   quitting = false,
   dirtyTimer: NodeJS.Timeout | undefined;
-const windows = () => [...desks.values()].filter((w) => w !== moving?.to);
+const windows = () => [...desks.values()].filter((w) => moving?.index !== undefined || w !== moving?.to);
 const all = () => windows().flatMap((w) => w.docs);
 const owner = (id: number) => {
   const w = desks.get(id);
@@ -53,10 +64,13 @@ function locate(file: string) {
 function snapshot(w: Desk): Session {
   const message = w.message;
   w.message = undefined;
+  const stage = moving?.to === w && moving.index !== undefined ? moving : undefined;
+  const docs = w.docs.slice();
+  if (stage) docs.splice(stage.index!, 0, stage.doc);
   return {
     ...settings,
-    docs: w.docs,
-    active: w.active,
+    docs,
+    active: stage?.doc.id ?? w.active,
     transfer: w === moving?.to ? moving.state : undefined,
     message,
   };
@@ -290,6 +304,7 @@ function desk() {
   win.removeMenu();
   lock(win);
   win.on("focus", () => {
+    w.order = ++focusOrder;
     if (moving?.to !== w) last = w;
   });
   win.on("close", (e) => {
@@ -316,18 +331,67 @@ function launch(w: Desk) {
 }
 function abortMove() {
   if (!moving) return;
-  const { from, to, timer } = moving;
+  const { from, to, timer, index } = moving;
   clearTimeout(timer);
   moving = undefined;
-  destroy(to);
+  if (index === undefined) destroy(to);
+  else send(to);
   from.message = "移到新窗口失败，文档已保留";
   send(from);
   show(from);
   if (queued.length) openFiles(from, queued.splice(0));
 }
-function split(w: Desk, d: Doc, state: unknown) {
+let focusOrder = 0;
+function rootFor(d: Doc, up: number) {
+  if (!d.path || !Number.isInteger(up) || up < 0 || up > 1024) throw Error("无效目录");
+  let dir = fs.realpathSync.native(path.dirname(d.path));
+  while (up-- > 0) dir = path.dirname(dir);
+  return dir;
+}
+function hit(w: Desk, p: Point) {
+  const base = w.win.getContentBounds(),
+    x = base.x + p.x,
+    y = base.y + p.y;
+  for (const target of windows().sort((a, b) => (b.order ?? 0) - (a.order ?? 0))) {
+    if (!target.win.isVisible() || target.win.isMinimized()) continue;
+    const bounds = target.win.getBounds();
+    if (x < bounds.x || x >= bounds.x + bounds.width || y < bounds.y || y >= bounds.y + bounds.height)
+      continue;
+    const r = target.win.getContentBounds(),
+      strip = target.strip;
+    if (!strip || y - r.y < strip.top || y - r.y >= strip.bottom) return null;
+    const i = strip.edges.findIndex(([l, h]) => x - r.x < (l + h) / 2);
+    const index = i < 0 ? strip.edges.length : i;
+    return { target, index, line: strip.edges[index]?.[0] ?? strip.edges.at(-1)?.[1] ?? 12 };
+  }
+  return { x, y };
+}
+function drag(w: Desk, d: Doc, arg: { point: Point; state: unknown }) {
+  const dest = hit(w, arg.point);
+  if (!dest) {
+    send(w);
+    return;
+  }
+  if (dest.x !== undefined) {
+    split(w, d, arg.state, dest);
+    return;
+  }
+  const { target, index } = dest;
+  if (target === w) {
+    const old = w.docs.indexOf(d);
+    w.docs.splice(old, 1);
+    w.docs.splice(old < index ? index - 1 : index, 0, d);
+    send(w);
+    return;
+  }
+  flush();
+  moving = { from: w, to: target, doc: d, state: arg.state, index, timer: setTimeout(abortMove, 15000) };
+  send(target);
+}
+function split(w: Desk, d: Doc, state: unknown, point?: Point) {
   flush();
   const to = desk();
+  if (point) to.win.setPosition(Math.round(point.x - 100), Math.round(point.y - 45));
   add(to, d);
   moving = { from: w, to, doc: d, state, timer: setTimeout(abortMove, 15000) };
   launch(to);
@@ -367,6 +431,32 @@ else {
       } catch {}
       return new Response("不可访问", { status: 404 });
     });
+    ipcMain.handle("tree", async (e, id, up, expanded, query) => {
+      const w = owner(e.sender.id),
+        d = find(w, id);
+      if (!d) throw Error("文档已关闭");
+      const scan = (w.scan = (w.scan ?? 0) + 1);
+      return listMarkdown(
+        rootFor(d, up),
+        expanded,
+        query,
+        () => w.scan !== scan || w.active !== id || w.win.isDestroyed(),
+      );
+    });
+    ipcMain.on("strip", (e, strip) => {
+      const w = desks.get(e.sender.id);
+      if (w) w.strip = strip;
+    });
+    ipcMain.on("hover", (e, point) => {
+      const w = desks.get(e.sender.id);
+      const dest = w && point ? hit(w, point) : null;
+      for (const t of windows())
+        if (t.initialized)
+          t.win.webContents.send(
+            "marker",
+            dest && "target" in dest && dest.target === t ? dest.line : null,
+          );
+    });
     ipcMain.handle("init", (e) => {
       const w = owner(e.sender.id);
       w.initialized = true;
@@ -376,6 +466,10 @@ else {
       if (!moving || moving.to.win.webContents !== e.sender || id !== moving.doc.id) return;
       const { from, to, doc, timer } = moving;
       clearTimeout(timer);
+      if (moving.index !== undefined) {
+        to.docs.splice(moving.index, 0, doc);
+        to.active = doc.id;
+      }
       removeDoc(from, doc);
       moving = undefined;
       if (from.docs.length) send(from);
@@ -385,7 +479,7 @@ else {
     });
     ipcMain.on("position", (e, id, p: Position, persist: boolean) => {
       const w = desks.get(e.sender.id);
-      if (!w || moving?.to === w || moving?.doc.id === id) return;
+      if (!w || moving?.doc.id === id) return;
       const d = find(w, id);
       if (!d) return;
       d.mode = p.mode;
@@ -396,7 +490,7 @@ else {
     });
     ipcMain.on("edit", (e, id, text, revision) => {
       const w = desks.get(e.sender.id);
-      if (!w || moving?.to === w || moving?.doc.id === id) return;
+      if (!w || moving?.doc.id === id) return;
       const d = find(w, id);
       if (!d || revision <= d.revision) return;
       d.revision = revision;
@@ -428,11 +522,20 @@ else {
       )
         void shell.openExternal(url);
     });
-    ipcMain.handle("file", (e, action: Action, id: string, arg) => {
+    ipcMain.handle("file", async (e, action: Action, id: string, arg) => {
       const w = owner(e.sender.id),
         d = find(w, id);
       if (!d || moving || quitting) throw Error("窗口状态已变更，请稍后重试");
       switch (action) {
+        case "tree": {
+          const file = await member(rootFor(d, arg.up), arg.relative);
+          if (!moving && !quitting && w.active === id && /\.(md|markdown)$/i.test(file))
+            openFiles(w, [file]);
+          return;
+        }
+        case "drag":
+          drag(w, d, arg);
+          return;
         case "window": {
           const next = desk();
           blank(next);

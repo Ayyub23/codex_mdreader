@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { Tree } from "./tree";
+import { useLayoutEffect, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Plus,
@@ -59,6 +60,35 @@ function App() {
     [side, setSide] = useState(true),
     [focus, setFocus] = useState(false),
     [menu, setMenu] = useState(false);
+  const [tree, setTree] = useState(false),
+    [marker, setMarker] = useState<number | null>(null);
+  const pointer = useRef<{ x: number; y: number; drag: boolean; id: string } | null>(null);
+  const strip = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = strip.current!;
+    function measure() {
+      const { top, bottom } = el.getBoundingClientRect();
+      api.strip({
+        top,
+        bottom,
+        edges: Array.from(el.querySelectorAll(".tab"), (t) => {
+          const { left, right } = t.getBoundingClientRect();
+          return [left, right];
+        }),
+      });
+    }
+    measure();
+    window.addEventListener("resize", measure);
+    el.addEventListener("scroll", measure, true);
+    return () => {
+      window.removeEventListener("resize", measure);
+      el.removeEventListener("scroll", measure, true);
+    };
+  });
+  function cancelDrag() {
+    if (pointer.current) api.hover(null);
+    pointer.current = null;
+  }
   const [tabs, setTabs] = useState<Doc[]>([]),
     [context, setContext] = useState<{ id: string; x: number; y: number } | null>(null),
     [moving, setMoving] = useState(false);
@@ -168,9 +198,10 @@ function App() {
     setContext(null);
     try {
       remember(true);
-      if (action === "move") {
-        arg =
+      if (action === "move" || action === "drag") {
+        const state =
           id === current.current.id ? capture(view.current!) : (cache.current.get(id)?.state ?? true);
+        arg = action === "drag" ? { point: arg, state } : state;
         busy.current = true;
         setMoving(true);
         view.current?.contentDOM.blur();
@@ -211,6 +242,7 @@ function App() {
     }
   }
   useEffect(() => {
+    api.marker(setMarker);
     api.session(accept);
     api
       .init()
@@ -291,12 +323,14 @@ function App() {
   }
   useEffect(() => {
     function press(e: KeyboardEvent) {
+      if (e.target instanceof Element && e.target.closest("input,textarea,dialog")) return;
       if (busy.current) {
         e.preventDefault();
         return;
       }
       const k = e.key.toLowerCase();
       if (k === "escape") {
+        cancelDrag();
         setContext(null);
         setFocus(false);
         setMenu(false);
@@ -427,7 +461,8 @@ function App() {
           <Ellipsis />
         </button>
       </header>
-      <div className="tabbar">
+      <div className="tabbar" ref={strip}>
+        {marker !== null && <div className="insert-line" style={{ left: marker }} />}
         <div
           className="tabs"
           role="tablist"
@@ -453,7 +488,29 @@ function App() {
                 role="tab"
                 aria-selected={doc.id === t.id}
                 title={t.path || t.title}
-                onClick={() => select(t.id)}
+                onPointerDown={(e) => {
+                  if (e.button !== 0) return;
+                  pointer.current = { x: e.clientX, y: e.clientY, id: t.id, drag: false };
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                }}
+                onPointerMove={(e) => {
+                  const p = pointer.current;
+                  if (!p || p.id !== t.id || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
+                  if (!p.drag && Math.hypot(e.clientX - p.x, e.clientY - p.y) < 7) return;
+                  p.drag = true;
+                  api.hover({ x: e.clientX, y: e.clientY });
+                }}
+                onPointerCancel={cancelDrag}
+                onLostPointerCapture={cancelDrag}
+                onPointerUp={(e) => {
+                  const p = pointer.current;
+                  cancelDrag();
+                  if (p?.drag) void file("drag", { x: e.clientX, y: e.clientY }, p.id);
+                  else if (p) select(p.id);
+                }}
+                onClick={(e) => {
+                  if (!e.detail) select(t.id);
+                }}
               >
                 {isHTML(t.path) ? <CodeXml /> : <FileText />}
                 <span>
@@ -511,25 +568,39 @@ function App() {
       <main>
         {side && (
           <aside>
-            <b>
-              <ChevronDown />
-              文档大纲
-            </b>
-            <div className="list">
-              {outline.length ? (
-                outline.map((h) => (
-                  <button
-                    key={h.line + h.label}
-                    style={{ paddingLeft: 10 + Math.min(h.level - 1, 4) * 13 }}
-                    onClick={() => jump(h.line)}
-                  >
-                    <span>{h.label}</span>
-                  </button>
-                ))
-              ) : (
-                <p>添加标题后在这里导航</p>
-              )}
+            <div className="switches">
+              <button className={tree ? "chosen" : ""} onClick={() => setTree(true)}>
+                文件
+              </button>
+              <button className={!tree ? "chosen" : ""} onClick={() => setTree(false)}>
+                大纲
+              </button>
             </div>
+            {tree ? (
+              <Tree key={doc.id + doc.path} doc={doc} />
+            ) : (
+              <>
+                <b>
+                  <ChevronDown />
+                  文档大纲
+                </b>
+                <div className="list">
+                  {outline.length ? (
+                    outline.map((h) => (
+                      <button
+                        key={h.line + h.label}
+                        style={{ paddingLeft: 10 + Math.min(h.level - 1, 4) * 13 }}
+                        onClick={() => jump(h.line)}
+                      >
+                        <span>{h.label}</span>
+                      </button>
+                    ))
+                  ) : (
+                    <p>添加标题后在这里导航</p>
+                  )}
+                </div>
+              </>
+            )}
             <b>
               <History />
               最近打开

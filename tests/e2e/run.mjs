@@ -143,5 +143,7 @@ if (!exe) {
   }
 }
 await tabTests(exe, pass);
+const { updates } = await import("./updates.mjs");
+await updates(exe, pass);
 const summary = exe ? "reports/packed.json" : "reports/e2e.json";
 writeFileSync(summary, JSON.stringify({ ...JSON.parse(readFileSync(summary, "utf8")), records }));

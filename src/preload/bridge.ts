@@ -1,6 +1,10 @@
 import { contextBridge, ipcRenderer as ipc, webUtils } from "electron";
 import type { Bridge } from "../shared/types";
 const api: Bridge = {
+  tree: (...args) => ipc.invoke("tree", ...args),
+  strip: (value) => ipc.send("strip", value),
+  hover: (point) => ipc.send("hover", point),
+  marker: (fn) => ipc.on("marker", (_, x) => fn(x)),
   init: () => ipc.invoke("init"),
   file: (action, id, arg) =>
     ipc.invoke(
